@@ -183,12 +183,16 @@ button { font: inherit; color: inherit; cursor: pointer; border: 0; background: 
 .reel-open { position: absolute; inset: 0; z-index: 2; }
 .reel-product {
   position: absolute; z-index: 3; left: 8px; right: 8px; bottom: 8px;
-  display: grid; grid-template-columns: 40px 1fr 34px; gap: 8px; align-items: center;
+  display: grid; grid-template-columns: 40px minmax(0, 1fr) 34px; gap: 8px; align-items: center;
   background: rgba(255,255,255,.95); color: var(--ink); border-radius: 12px; padding: 6px;
 }
+.reel-product > div { min-width: 0; }
 .reel-product img { width: 40px; height: 40px; border-radius: 8px; object-fit: cover; }
-.reel-product small { display: block; font-size: 11.5px; line-height: 1.2; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.reel-product b { font-size: 13px; }
+.reel-product small {
+  font-size: 11.5px; line-height: 1.25; overflow: hidden;
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical;
+}
+.reel-product b { display: block; font-size: 13px; margin-top: 1px; }
 
 /* ---------- Product cards ---------- */
 .products { grid-auto-columns: 46%; }
