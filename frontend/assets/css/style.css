@@ -319,7 +319,12 @@ button { font: inherit; color: inherit; cursor: pointer; border: 0; background: 
 .trust li:nth-child(2) { background: var(--pink); }
 .trust li:nth-child(3) { background: var(--butter); }
 .trust li:nth-child(4) { background: var(--lilac); }
-.trust .em { display: block; font-size: 22px; margin-bottom: 6px; }
+.trust .t-ic {
+  width: 42px; height: 42px; border-radius: 50%; background: #fff; color: var(--ink);
+  display: grid; place-items: center; margin-bottom: 10px; box-shadow: 0 2px 6px rgba(23, 18, 26, .08);
+}
+.trust .t-ic svg { width: 22px; height: 22px; }
+.trust li:nth-child(4) .t-ic { color: #1fa855; }
 .trust strong { display: block; font-size: 14.5px; font-weight: 700; }
 
 /* ---------- Footer ---------- */
