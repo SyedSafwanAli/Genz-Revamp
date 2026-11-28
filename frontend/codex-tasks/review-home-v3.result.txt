@@ -1,0 +1,13 @@
+Found 4 real issues; no files changed.
+
+1. `assets/css/style.css:296` — The add-to-bag toast has no width constraint, so longer product names overflow/clamp on 360px screens.  
+   Fix: add `max-width: calc(100vw - 24px)` and allow its text area to wrap.
+
+2. `assets/js/main.js:158-160` — Rapidly clicking an Add to bag button races its restoration timers, leaving the button permanently labelled “Added ✓”.  
+   Fix: keep/clear one timeout per button before scheduling the label reset.
+
+3. `assets/css/style.css:220-223` — The auto-scrolling review rows run indefinitely and only pause on mouse hover, so keyboard/touch users cannot pause moving content.  
+   Fix: provide a pause control and pause on `:focus-within` (or remove the automatic marquee).
+
+4. `assets/css/style.css:197-202` — Three hotspot buttons animate an infinite box-shadow pulse, causing continuous repainting and motion with no user pause option.  
+   Fix: use a non-animated indicator by default, or add a pause control and limit the animation duration.

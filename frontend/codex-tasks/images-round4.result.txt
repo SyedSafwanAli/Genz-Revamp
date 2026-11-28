@@ -1,0 +1,8 @@
+Generated and saved all requested PNGs:
+
+- [hero-v3-desktop.png](C:\xampp\htdocs\Genz-Revamp\frontend\assets\img\generated\hero-v3-desktop.png) — 1817 × 866
+- [hero-v3-mobile.png](C:\xampp\htdocs\Genz-Revamp\frontend\assets\img\generated\hero-v3-mobile.png) — 1122 × 1402
+- [col-new.png](C:\xampp\htdocs\Genz-Revamp\frontend\assets\img\generated\col-new.png) — 1122 × 1402
+- [col-men.png](C:\xampp\htdocs\Genz-Revamp\frontend\assets\img\generated\col-men.png) — 1122 × 1402
+- [col-women.png](C:\xampp\htdocs\Genz-Revamp\frontend\assets\img\generated\col-women.png) — 1122 × 1402
+- [editorial.png](C:\xampp\htdocs\Genz-Revamp\frontend\assets\img\generated\editorial.png) — 1672 × 941

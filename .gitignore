@@ -1,0 +1,10 @@
+# Large source PNGs from Codex image generation (the site uses the .webp versions)
+frontend/assets/img/generated/*.png
+
+# Codex run logs
+frontend/codex-tasks/*.log
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/

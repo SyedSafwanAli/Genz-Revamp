@@ -1,0 +1,5 @@
+1. `assets/js/main.js:34` — Opening the bag from a story overwrites the original trigger focus; closing the bag returns focus to the now-hidden story dialog. Fix: preserve `lastFocus` when switching panels (`closePanel(true)`), rather than recapturing the active element.
+
+2. `index.html:524` — Quick-add confirmations are written to a live region inside the hidden bag panel, so screen-reader users get no feedback when a `.quick` button silently adds an item. Fix: move the live region outside hidden panels (or make the cart count/status live).
+
+3. `assets/js/main.js:233` — Escape does not close the expanded search disclosure; it only calls `closePanel()`, which ignores `#search`. Fix: close `.search.open`, update its `aria-expanded`, and restore focus before/alongside panel handling.

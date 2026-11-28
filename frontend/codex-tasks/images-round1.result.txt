@@ -1,0 +1,8 @@
+Created the requested PNG assets:
+
+- [hero-desktop.png](C:\xampp\htdocs\Genz-Revamp\frontend\assets\img\generated\hero-desktop.png) — 1672×941
+- [hero-mobile.png](C:\xampp\htdocs\Genz-Revamp\frontend\assets\img\generated\hero-mobile.png) — 1122×1402
+- [cat-women.png](C:\xampp\htdocs\Genz-Revamp\frontend\assets\img\generated\cat-women.png) — 1122×1402
+- [cat-men.png](C:\xampp\htdocs\Genz-Revamp\frontend\assets\img\generated\cat-men.png) — 1122×1402
+- [cat-islamic.png](C:\xampp\htdocs\Genz-Revamp\frontend\assets\img\generated\cat-islamic.png) — 1122×1402
+- [cat-gifts.png](C:\xampp\htdocs\Genz-Revamp\frontend\assets\img\generated\cat-gifts.png) — 1122×1402

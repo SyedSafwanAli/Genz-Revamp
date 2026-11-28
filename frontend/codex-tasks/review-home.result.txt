@@ -1,0 +1,17 @@
+- `assets/js/main.js:7-14` — The bag exists only in `localStorage`, so it never creates a WooCommerce cart/session and the customer’s items cannot reach real checkout; replace this with WooCommerce add-to-cart/Store API calls and cart-fragment updates.
+
+- `index.html:350` — Checkout points to static `checkout.html`, not WooCommerce’s checkout endpoint, so the primary conversion CTA will fail after integration; output WooCommerce’s checkout URL dynamically.
+
+- `assets/js/main.js:25-42` — The menu and bag dialogs do not trap focus or mark themselves modal, allowing keyboard users to tab into obscured page controls; add `aria-modal="true"` and a focus trap (or use native `<dialog>`).
+
+- `index.html:23,38,40` / `assets/js/main.js:29-30,52` — Menu, search, and bag triggers never expose their expanded state or controlled element to assistive technology; add `aria-controls` and keep `aria-expanded` in sync when opening/closing.
+
+- `index.html:18,46,333` / `assets/js/main.js:79,111` — Visible text contains mojibake (`A�`, `�?�`, `Ac`, and broken add/decrement symbols), which makes trust and cart feedback look corrupted; save the files as UTF-8 and replace the intended symbols with valid characters/entities.
+
+- `index.html:11` — The external Google Fonts stylesheet is render-blocking and its late swap can move hero/product text; self-host/preload the critical font (or use a metric-compatible fallback) and load noncritical weights asynchronously.
+
+- `index.html:129` and equivalent `.add` buttons — “Add to bag” is JavaScript-only and has no form/link fallback, so customers with failed/blocked JavaScript cannot add anything; render WooCommerce add-to-cart forms/links with progressive enhancement.
+
+- `assets/js/main.js:103-120` — Cart updates are not announced to screen readers; add a polite live region for add/remove/quantity/subtotal feedback.
+
+- `index.html:357` — The entire cart and navigation interaction depends on a single custom script while its UI is rendered as interactive controls; ensure WooCommerce’s cart behavior and checkout links work without this prototype script before launch.

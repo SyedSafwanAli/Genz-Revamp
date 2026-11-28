@@ -1,0 +1,8 @@
+Created and saved all six requested PNGs:
+
+- [hero-v2.png](/C:/xampp/htdocs/Genz-Revamp/frontend/assets/img/generated/hero-v2.png) — 1122×1402
+- [reel-1.png](/C:/xampp/htdocs/Genz-Revamp/frontend/assets/img/generated/reel-1.png) — 941×1672
+- [reel-2.png](/C:/xampp/htdocs/Genz-Revamp/frontend/assets/img/generated/reel-2.png) — 941×1672
+- [reel-3.png](/C:/xampp/htdocs/Genz-Revamp/frontend/assets/img/generated/reel-3.png) — 941×1672
+- [reel-4.png](/C:/xampp/htdocs/Genz-Revamp/frontend/assets/img/generated/reel-4.png) — 941×1672
+- [look.png](/C:/xampp/htdocs/Genz-Revamp/frontend/assets/img/generated/look.png) — 1122×1402
