@@ -1,0 +1,65 @@
+"""Design B homepage: mix-and-match look builder.
+Each slot shows the chosen piece being worn (on-model close-up); app.js re-renders on every pick."""
+from .common import PRODUCTS, I, e, rs
+
+LOOKS = {
+    "her": {"label": "Her look", "slots": [
+        {"key": "neck", "label": "Necklace", "options": [240, 242, 241, 243]},
+        {"key": "ears", "label": "Earrings", "options": [244, 245]},
+        {"key": "wrist", "label": "Bracelet", "options": [249, 247, 250, 248, 246]}]},
+    "his": {"label": "His look", "slots": [
+        {"key": "neck", "label": "Chain", "options": [232, 230, 228, 234, 237]},
+        {"key": "wrist", "label": "Bracelet", "options": [233, 231, 229, 239]}]},
+}
+
+
+def tile_img(pid):
+    p = PRODUCTS[pid]
+    close = [w for w in p["worn"] if w.endswith("-close.webp")]
+    return (close or p["worn"] or [p["img"]])[0]
+
+
+def _slot(ctx, s, pid):
+    p = PRODUCTS[pid]
+    opts = "".join(
+        f'<button class="lb-opt{" on" if o == pid else ""}" type="button" role="radio" aria-checked="{"true" if o == pid else "false"}" '
+        f'data-pick="{s["key"]}:{o}" aria-label="{e(PRODUCTS[o]["name"])}, {rs(PRODUCTS[o]["price"])}">'
+        f'<img src="{ctx.A}{PRODUCTS[o]["img"]}" alt="" width="52" height="52" loading="lazy"></button>' for o in s["options"])
+    return (f'<div class="lb-slot" data-slot="{s["key"]}"><div class="lb-sel">'
+            f'<span class="lb-label">{e(s["label"])}</span>'
+            f'<a class="lb-name" href="{ctx.p(pid)}">{e(p["name"])}</a>'
+            f'<span class="lb-price">{rs(p["price"])}</span>'
+            f'<button class="lb-add" type="button" data-add="{pid}">{I["bag"]} Add</button></div>'
+            f'<div class="lb-opts" role="radiogroup" aria-label="Choose {e(s["label"]).lower()}">{opts}</div></div>')
+
+
+def look_builder(ctx):
+    look = LOOKS["her"]
+    sel = {s["key"]: s["options"][0] for s in look["slots"]}
+    tiles = "".join(
+        f'<figure class="lb-tile lb-{s["key"]}"><img src="{ctx.A}{tile_img(sel[s["key"]])}" alt="{e(PRODUCTS[sel[s["key"]]]["name"])} worn" '
+        f'width="500" height="625" loading="lazy" decoding="async"><figcaption>{e(s["label"])}</figcaption></figure>' for s in look["slots"])
+    slots = "".join(_slot(ctx, s, sel[s["key"]]) for s in look["slots"])
+    total = sum(PRODUCTS[v]["price"] for v in sel.values())
+    reg = sum(PRODUCTS[v]["regular"] for v in sel.values())
+    ids = ",".join(str(v) for v in sel.values())
+    return f'''    <section class="section look-builder" id="look-builder" style="padding-top:0">
+      <div class="wrap">
+        <div class="lb-head reveal">
+          <div><span class="dash"></span><h2 class="display">Build your look</h2>
+            <p>Pick a piece for each spot, see it worn, then add one piece or the whole look.</p></div>
+          <div class="lb-switch" role="tablist" aria-label="Look">
+            <button class="on" type="button" role="tab" aria-selected="true" data-look-set="her">Her look</button>
+            <button type="button" role="tab" aria-selected="false" data-look-set="his">His look</button>
+          </div>
+        </div>
+        <div class="lb-grid">
+          <div class="lb-tiles lb-n{len(look["slots"])}" id="lb-tiles">{tiles}</div>
+          <div class="lb-panel">
+            <div id="lb-slots">{slots}</div>
+            <div class="lb-total"><span>Full look</span><span><del id="lb-reg">{rs(reg)}</del><b id="lb-sum">{rs(total)}</b></span></div>
+            <button class="btn btn-dark btn-block" type="button" id="lb-all" data-add-many="{ids}">{I["bag"]} Add full look to bag</button>
+          </div>
+        </div>
+      </div>
+    </section>'''

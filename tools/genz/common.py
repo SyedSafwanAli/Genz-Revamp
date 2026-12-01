@@ -101,7 +101,7 @@ BY_NEWEST = sorted(PRODUCTS, reverse=True)
 
 def products_js():
     """window.GENZ_PRODUCTS for the browser (image paths relative to assets/)."""
-    data = {pid: {k: p[k] for k in ("name", "slug", "price", "regular", "img", "filters")} for pid, p in PRODUCTS.items()}
+    data = {pid: {k: p[k] for k in ("name", "slug", "price", "regular", "img", "filters", "worn")} for pid, p in PRODUCTS.items()}
     return "window.GENZ_PRODUCTS=" + json.dumps(data, ensure_ascii=False, separators=(",", ":")) + ";\n"
 
 

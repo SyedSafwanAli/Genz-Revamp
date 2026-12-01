@@ -1,5 +1,6 @@
 """Design B — "bold" (black / white / gold, Anton + Poppins). Was index-v3.html."""
 import json
+from .look_builder import LOOKS, look_builder
 from .common import PRODUCTS, STORE, I, e, rs
 
 name = "bold"
@@ -235,7 +236,7 @@ def home(ctx):
         stories[key] = {"label": n, "thumb": A + img, "items": story_items[key], "all": R + h}
         circ += (f'<button class="circle{c}" type="button" data-story="{key}" aria-label="View {e(n)} story">'
                  f'<span class="circle-img"><img src="{A}{img}" alt="" width="74" height="74" decoding="async"></span>{n}</button>')
-    story_json = json.dumps({"stories": stories}, ensure_ascii=False).replace("</", "<\\/")
+    story_json = json.dumps({"stories": stories, "looks": LOOKS}, ensure_ascii=False).replace("</", "<\\/")
     look_sale = sum(PRODUCTS[i]["price"] for i in LOOK)
     look_reg = sum(PRODUCTS[i]["regular"] for i in LOOK)
     spots = "".join(f'<button class="spot" type="button" style="left:{HOTSPOTS[pid][0]}%;top:{HOTSPOTS[pid][1]}%" data-spot="{pid}" aria-label="{e(PRODUCTS[pid]["name"])}">{n}</button>' for n, pid in enumerate(LOOK, 1))
@@ -293,22 +294,7 @@ def home(ctx):
 
 {_rail(ctx, "rail-women", "Women", "Pendants, studs &amp; bangles.", WOMEN, "shop.html?c=women", ' style="padding-top:0"')}
 
-    <section class="section" style="padding-top:0">
-      <div class="wrap look">
-        <div class="look-media reveal">
-          <img src="{A}img/generated/look.webp" alt="Model wearing the onyx pendant, onyx studs and Roman numeral bangle" width="800" height="1000" loading="lazy" decoding="async">
-          {spots}
-        </div>
-        <div class="look-copy reveal">
-          <span class="dash"></span>
-          <h2 class="display">Shop the look</h2>
-          <p>Three pieces that go with everything. Add the full set in one tap.</p>
-          <ul class="look-items">{look_items}</ul>
-          <div class="look-total"><span>Full look</span><span><del>{rs(look_reg)}</del><b>{rs(look_sale)}</b></span></div>
-          <button class="btn btn-dark btn-block" type="button" data-add-many="{",".join(map(str, LOOK))}">Add full look to bag</button>
-        </div>
-      </div>
-    </section>
+{look_builder(ctx)}
 
     <section class="section reviews">
       <h2 class="display reveal">Our customers love us</h2>

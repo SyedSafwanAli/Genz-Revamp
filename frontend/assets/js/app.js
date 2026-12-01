@@ -144,7 +144,7 @@
       btn._t = setTimeout(function () { btn.classList.remove("added"); }, 1200);
       return;
     }
-    if (!btn.classList.contains("add")) return;
+    if (!btn.classList.contains("add") && !btn.classList.contains("lb-add")) return;
     if (!btn._label) btn._label = btn.innerHTML;
     clearTimeout(btn._t);
     btn.classList.add("added"); btn.textContent = "Added ✓";
@@ -413,6 +413,53 @@
     var text = "Hi Gen Z! I'm " + n + (ph ? " (" + ph + ")" : "") + ".\n" + m;
     window.open("https://wa.me/923353210988?text=" + encodeURIComponent(text), "_blank", "noopener");
   });
+
+  /* ======================= Look builder (design B home) ======================= */
+  var LB = $("#look-builder"), lbState = { look: "her", sel: {} };
+  function tileImg(id) {
+    var w = P[id].worn || [], c = w.filter(function (x) { return /-close\.webp$/.test(x); });
+    return ASSETS + (c[0] || w[0] || P[id].img);
+  }
+  function renderLook() {
+    var look = HOME.looks[lbState.look];
+    look.slots.forEach(function (s) { if (s.options.indexOf(lbState.sel[s.key]) < 0) lbState.sel[s.key] = s.options[0]; });
+    var tiles = $("#lb-tiles");
+    tiles.className = "lb-tiles lb-n" + look.slots.length;
+    tiles.innerHTML = look.slots.map(function (s) {
+      var id = lbState.sel[s.key];
+      return '<figure class="lb-tile lb-' + s.key + '"><img src="' + esc(tileImg(id)) + '" alt="' + esc(P[id].name) + ' worn" width="500" height="625">' +
+        '<figcaption>' + esc(s.label) + '</figcaption></figure>';
+    }).join("");
+    $("#lb-slots").innerHTML = look.slots.map(function (s) {
+      var id = lbState.sel[s.key], p = P[id];
+      return '<div class="lb-slot" data-slot="' + s.key + '"><div class="lb-sel">' +
+        '<span class="lb-label">' + esc(s.label) + '</span>' +
+        '<a class="lb-name" href="' + purl(id) + '">' + esc(p.name) + '</a>' +
+        '<span class="lb-price">' + rs(p.price) + '</span>' +
+        '<button class="lb-add" type="button" data-add="' + id + '">' + ($(".lb-add svg") ? $(".lb-add svg").outerHTML : "") + ' Add</button></div>' +
+        '<div class="lb-opts" role="radiogroup" aria-label="Choose ' + esc(s.label.toLowerCase()) + '">' +
+        s.options.map(function (o) {
+          var on = o === id;
+          return '<button class="lb-opt' + (on ? " on" : "") + '" type="button" role="radio" aria-checked="' + on + '" data-pick="' + s.key + ':' + o + '" aria-label="' +
+            esc(P[o].name) + ', ' + rs(P[o].price) + '"><img src="' + esc(ASSETS + P[o].img) + '" alt="" width="52" height="52"></button>';
+        }).join("") + '</div></div>';
+    }).join("");
+    var ids = look.slots.map(function (s) { return lbState.sel[s.key]; });
+    $("#lb-sum").textContent = rs(ids.reduce(function (n, i) { return n + P[i].price; }, 0));
+    $("#lb-reg").textContent = rs(ids.reduce(function (n, i) { return n + (P[i].regular || P[i].price); }, 0));
+    $("#lb-all").setAttribute("data-add-many", ids.join(","));
+    $$("[data-look-set]").forEach(function (b) { var on = b.getAttribute("data-look-set") === lbState.look; b.classList.toggle("on", on); b.setAttribute("aria-selected", on); });
+  }
+  if (LB && HOME.looks) {
+    LB.addEventListener("click", function (e) {
+      var t = e.target.closest("[data-pick],[data-look-set]");
+      if (!t) return;
+      if (t.hasAttribute("data-look-set")) { lbState.look = t.getAttribute("data-look-set"); renderLook(); return; }
+      var kv = t.getAttribute("data-pick").split(":");
+      lbState.sel[kv[0]] = +kv[1]; renderLook();
+      var again = $('[data-pick="' + kv[0] + ':' + kv[1] + '"]'); if (again) again.focus();
+    });
+  }
 
   /* ======================= Home widgets ======================= */
   $$(".rail[id]").forEach(function (r) {
