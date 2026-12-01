@@ -1,0 +1,8 @@
+Generated with the built-in image generator and saved exactly as requested:
+
+- [hero-v3-2-desktop.png](C:\xampp\htdocs\Genz-Revamp\frontend\assets\img\generated\hero-v3-2-desktop.png) — 1821×864
+- [hero-v3-2-mobile.png](C:\xampp\htdocs\Genz-Revamp\frontend\assets\img\generated\hero-v3-2-mobile.png) — 1122×1402
+- [hero-v3-3-desktop.png](C:\xampp\htdocs\Genz-Revamp\frontend\assets\img\generated\hero-v3-3-desktop.png) — 1774×887
+- [hero-v3-3-mobile.png](C:\xampp\htdocs\Genz-Revamp\frontend\assets\img\generated\hero-v3-3-mobile.png) — 1122×1402
+
+Prompts used the supplied images as campaign-style and approved-jewellery references, with the requested model poses, negative space, black studio lighting, and no text/logos.

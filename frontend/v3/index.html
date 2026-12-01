@@ -59,20 +59,53 @@
     <nav class="circles" aria-label="Category stories"><div class="circles-row"><button class="circle" type="button" data-story="new" aria-label="View New in story"><span class="circle-img"><img src="../assets/img/generated/col-new-thumb.webp" alt="" width="74" height="74" decoding="async"></span>New in</button><button class="circle" type="button" data-story="women" aria-label="View Women story"><span class="circle-img"><img src="../assets/img/products/p247.webp" alt="" width="74" height="74" decoding="async"></span>Women</button><button class="circle" type="button" data-story="men" aria-label="View Men story"><span class="circle-img"><img src="../assets/img/products/p232.webp" alt="" width="74" height="74" decoding="async"></span>Men</button><button class="circle" type="button" data-story="islamic" aria-label="View Islamic story"><span class="circle-img"><img src="../assets/img/products/p237.webp" alt="" width="74" height="74" decoding="async"></span>Islamic</button><button class="circle" type="button" data-story="earrings" aria-label="View Earrings story"><span class="circle-img"><img src="../assets/img/products/p244.webp" alt="" width="74" height="74" decoding="async"></span>Earrings</button><button class="circle" type="button" data-story="bracelets" aria-label="View Bracelets story"><span class="circle-img"><img src="../assets/img/products/p233.webp" alt="" width="74" height="74" decoding="async"></span>Bracelets</button><button class="circle" type="button" data-story="necklaces" aria-label="View Necklaces story"><span class="circle-img"><img src="../assets/img/products/p243.webp" alt="" width="74" height="74" decoding="async"></span>Necklaces</button><button class="circle sale" type="button" data-story="sale" aria-label="View Sale story"><span class="circle-img"><img src="../assets/img/products/p250.webp" alt="" width="74" height="74" decoding="async"></span>Sale</button></div></nav>
     <script type="application/json" id="genz-data">{"stories": {"new": {"label": "New in", "thumb": "../assets/img/generated/col-new-thumb.webp", "items": [250, 249, 248, 247, 246, 245], "all": "new-arrivals/"}, "women": {"label": "Women", "thumb": "../assets/img/products/p247.webp", "items": [247, 240, 244, 242, 250, 248], "all": "women/"}, "men": {"label": "Men", "thumb": "../assets/img/products/p232.webp", "items": [232, 230, 233, 231, 228], "all": "men/"}, "islamic": {"label": "Islamic", "thumb": "../assets/img/products/p237.webp", "items": [237, 236, 234], "all": "islamic/"}, "earrings": {"label": "Earrings", "thumb": "../assets/img/products/p244.webp", "items": [244, 245], "all": "earrings/"}, "bracelets": {"label": "Bracelets", "thumb": "../assets/img/products/p233.webp", "items": [233, 231, 229, 250, 247, 246], "all": "bracelets/"}, "necklaces": {"label": "Necklaces", "thumb": "../assets/img/products/p243.webp", "items": [243, 240, 242, 241, 232, 230], "all": "necklaces/"}, "sale": {"label": "Sale", "thumb": "../assets/img/products/p250.webp", "items": [250, 239, 237, 236, 234, 233], "all": "sale/"}}, "looks": {"her": {"label": "Her look", "slots": [{"key": "neck", "label": "Necklace", "options": [240, 242, 241, 243]}, {"key": "ears", "label": "Earrings", "options": [244, 245]}, {"key": "wrist", "label": "Bracelet", "options": [249, 247, 250, 248, 246]}]}, "his": {"label": "His look", "slots": [{"key": "neck", "label": "Chain", "options": [232, 230, 228, 234, 237]}, {"key": "wrist", "label": "Bracelet", "options": [233, 231, 229, 239]}]}}}</script>
 
-    <section class="hero">
-      <picture>
-        <source media="(min-width: 700px)" srcset="../assets/img/generated/hero-v3-desktop.webp" width="1920" height="823">
-        <img src="../assets/img/generated/hero-v3-mobile.webp" alt="Two models wearing Gen Z gold and silver jewellery" width="900" height="1125" fetchpriority="high">
-      </picture>
-      <div class="hero-text">
-        <div>
-          <span class="dash"></span>
-          <span class="hero-kicker">New collection</span>
-          <h1 class="display">Made for<br><em>Gen Z</em></h1>
-          <p>Trendy gold &amp; silver jewellery from Rs 400. Cash on delivery all over Pakistan.</p>
-          <a class="btn btn-accent" href="new-arrivals/">Shop now <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    <section class="hero" data-hero-slider aria-roledescription="carousel" aria-label="Featured collections">
+      <div class="hs-track">
+        <div class="hero-slide" role="group" aria-roledescription="slide" aria-label="1 of 3">
+          <picture>
+            <source media="(min-width: 700px)" srcset="../assets/img/generated/hero-v3-desktop.webp" width="1920" height="823">
+            <img src="../assets/img/generated/hero-v3-mobile.webp" alt="Two models wearing Gen Z gold and silver jewellery" width="900" height="1125" fetchpriority="high">
+          </picture>
+          <div class="hero-text">
+            <div>
+              <span class="dash"></span>
+              <span class="hero-kicker">New collection</span>
+              <h1 class="display">Made for<br><em>Gen Z</em></h1>
+              <p>Trendy gold &amp; silver jewellery from Rs 400. Cash on delivery all over Pakistan.</p>
+              <a class="btn btn-accent" href="new-arrivals/">Shop now <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+            </div>
+          </div>
+        </div><div class="hero-slide" role="group" aria-roledescription="slide" aria-label="2 of 3" aria-hidden="true">
+          <picture>
+            <source media="(min-width: 700px)" srcset="../assets/img/generated/hero-v3-2-desktop.webp" width="1920" height="823">
+            <img src="../assets/img/generated/hero-v3-2-mobile.webp" alt="Model wearing a green emerald pendant necklace and gold stud earrings" width="900" height="1125" loading="lazy" decoding="async">
+          </picture>
+          <div class="hero-text">
+            <div>
+              <span class="dash"></span>
+              <span class="hero-kicker">For her</span>
+              <h2 class="display">Shine<br><em>every day</em></h2>
+              <p>Necklaces, earrings and bangles that go with everything. Cash on delivery all over Pakistan.</p>
+              <a class="btn btn-accent" href="women/" tabindex="-1">Shop women <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+            </div>
+          </div>
+        </div><div class="hero-slide" role="group" aria-roledescription="slide" aria-label="3 of 3" aria-hidden="true">
+          <picture>
+            <source media="(min-width: 700px)" srcset="../assets/img/generated/hero-v3-3-desktop.webp" width="1920" height="823">
+            <img src="../assets/img/generated/hero-v3-3-mobile.webp" alt="Model wearing layered silver chains and a silver chain bracelet" width="900" height="1125" loading="lazy" decoding="async">
+          </picture>
+          <div class="hero-text">
+            <div>
+              <span class="dash"></span>
+              <span class="hero-kicker">For him</span>
+              <h2 class="display">Bold in<br><em>silver</em></h2>
+              <p>Chains and bracelets for men, made to layer. Free delivery all over Pakistan.</p>
+              <a class="btn btn-accent" href="men/" tabindex="-1">Shop men <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+            </div>
+          </div>
         </div>
       </div>
+      <div class="hs-dots"><button type="button" class="hs-dot on" aria-label="Show slide 1" aria-current="true"></button><button type="button" class="hs-dot" aria-label="Show slide 2"></button><button type="button" class="hs-dot" aria-label="Show slide 3"></button></div>
       <span class="hero-tag">@genzjewellery_</span>
     </section>
 

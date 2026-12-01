@@ -221,6 +221,50 @@ def _rail(ctx, rid, title, sub, ids, link, style=""):
     </section>'''
 
 
+HERO_SLIDES = [
+    # (image stem, alt, kicker, line 1, line 2 (gold), text, button, shop link)
+    ("hero-v3", "Two models wearing Gen Z gold and silver jewellery", "New collection", "Made for", "Gen Z",
+     "Trendy gold &amp; silver jewellery from Rs 400. Cash on delivery all over Pakistan.", "Shop now", "shop.html?c=new"),
+    ("hero-v3-2", "Model wearing a green emerald pendant necklace and gold stud earrings", "For her", "Shine", "every day",
+     "Necklaces, earrings and bangles that go with everything. Cash on delivery all over Pakistan.", "Shop women", "shop.html?c=women"),
+    ("hero-v3-3", "Model wearing layered silver chains and a silver chain bracelet", "For him", "Bold in", "silver",
+     "Chains and bracelets for men, made to layer. Free delivery all over Pakistan.", "Shop men", "shop.html?c=men"),
+]
+
+
+def hero_slider(R, A):
+    """Full-width hero banner as an auto-playing slider: swipe or dots only, no arrows. Only slide 1 holds the page's h1."""
+    slides, dots, n = [], [], len(HERO_SLIDES)
+    for i, (img, alt, kick, l1, l2, txt, cta, href) in enumerate(HERO_SLIDES):
+        first = i == 0
+        load = 'fetchpriority="high"' if first else 'loading="lazy" decoding="async"'
+        tag = "h1" if first else "h2"
+        slides.append(f'''<div class="hero-slide" role="group" aria-roledescription="slide" aria-label="{i + 1} of {n}"{"" if first else ' aria-hidden="true"'}>
+          <picture>
+            <source media="(min-width: 700px)" srcset="{A}img/generated/{img}-desktop.webp" width="1920" height="823">
+            <img src="{A}img/generated/{img}-mobile.webp" alt="{alt}" width="900" height="1125" {load}>
+          </picture>
+          <div class="hero-text">
+            <div>
+              <span class="dash"></span>
+              <span class="hero-kicker">{kick}</span>
+              <{tag} class="display">{l1}<br><em>{l2}</em></{tag}>
+              <p>{txt}</p>
+              <a class="btn btn-accent" href="{R}{href}"{"" if first else ' tabindex="-1"'}>{cta} {I["arrow"]}</a>
+            </div>
+          </div>
+        </div>''')
+        cur = ' aria-current="true"' if first else ""
+        dots.append(f'<button type="button" class="hs-dot{" on" if first else ""}" aria-label="Show slide {i + 1}"{cur}></button>')
+    return f'''<section class="hero" data-hero-slider aria-roledescription="carousel" aria-label="Featured collections">
+      <div class="hs-track">
+        {"".join(slides)}
+      </div>
+      <div class="hs-dots">{"".join(dots)}</div>
+      <span class="hero-tag">@genzjewellery_</span>
+    </section>'''
+
+
 def home(ctx):
     R, A = ctx.R, ctx.A
     circles = [("New in", "shop.html?c=new", "img/generated/col-new-thumb.webp", ""),
@@ -257,22 +301,7 @@ def home(ctx):
     <nav class="circles" aria-label="Category stories"><div class="circles-row">{circ}</div></nav>
     <script type="application/json" id="genz-data">{story_json}</script>
 
-    <section class="hero">
-      <picture>
-        <source media="(min-width: 700px)" srcset="{A}img/generated/hero-v3-desktop.webp" width="1920" height="823">
-        <img src="{A}img/generated/hero-v3-mobile.webp" alt="Two models wearing Gen Z gold and silver jewellery" width="900" height="1125" fetchpriority="high">
-      </picture>
-      <div class="hero-text">
-        <div>
-          <span class="dash"></span>
-          <span class="hero-kicker">New collection</span>
-          <h1 class="display">Made for<br><em>Gen Z</em></h1>
-          <p>Trendy gold &amp; silver jewellery from Rs 400. Cash on delivery all over Pakistan.</p>
-          <a class="btn btn-accent" href="{R}shop.html?c=new">Shop now {I["arrow"]}</a>
-        </div>
-      </div>
-      <span class="hero-tag">@genzjewellery_</span>
-    </section>
+    {hero_slider(R, A)}
 
     <section class="trust" aria-label="Why shop with us">
       <ul>

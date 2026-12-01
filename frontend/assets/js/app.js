@@ -535,6 +535,39 @@
     b.textContent = open ? "Read more ↓" : "Show less ↑"; b.setAttribute("aria-expanded", open ? "false" : "true");
   });
 
+  /* ======================= Hero slider (dots only, swipe, auto-play) ======================= */
+  $$("[data-hero-slider]").forEach(function (box) {
+    var track = $(".hs-track", box), slides = $$(".hero-slide", box), dots = $$(".hs-dot", box);
+    if (slides.length < 2) return;
+    var cur = 0, timer = null, paused = false, DELAY = 5500, raf;
+    function mark(i) {
+      cur = i;
+      dots.forEach(function (d, k) { d.classList.toggle("on", k === i); if (k === i) d.setAttribute("aria-current", "true"); else d.removeAttribute("aria-current"); });
+      slides.forEach(function (sl, k) {
+        if (k === i) sl.removeAttribute("aria-hidden"); else sl.setAttribute("aria-hidden", "true");
+        $$("a", sl).forEach(function (a) { if (k === i) a.removeAttribute("tabindex"); else a.setAttribute("tabindex", "-1"); });
+      });
+    }
+    function go(i) { track.scrollTo({ left: slides[i].offsetLeft, behavior: reduceMotion ? "auto" : "smooth" }); mark(i); }
+    function next() { if (!paused && !document.hidden) go((cur + 1) % slides.length); }
+    function start() { if (reduceMotion) return; clearInterval(timer); timer = setInterval(next, DELAY); }
+    dots.forEach(function (d, k) { d.addEventListener("click", function () { go(k); start(); }); });
+    track.addEventListener("scroll", function () {
+      cancelAnimationFrame(raf);
+      raf = requestAnimationFrame(function () {
+        var i = Math.round(track.scrollLeft / track.clientWidth);
+        if (i !== cur && slides[i]) mark(i);
+      });
+    }, { passive: true });
+    box.addEventListener("mouseenter", function () { paused = true; });
+    box.addEventListener("mouseleave", function () { paused = false; });
+    box.addEventListener("focusin", function () { paused = true; });
+    box.addEventListener("focusout", function () { paused = false; });
+    track.addEventListener("touchstart", start, { passive: true });
+    window.addEventListener("resize", function () { track.scrollTo({ left: slides[cur].offsetLeft, behavior: "auto" }); });
+    start();
+  });
+
   /* ======================= Shop page ======================= */
   var shopState = { c: "all", q: "", sort: "featured" };
   var FILTER_TESTS = {
