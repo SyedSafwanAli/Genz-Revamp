@@ -519,24 +519,57 @@
     });
   }
 
-  /* ======================= Thank you ======================= */
+  /* ======================= Thank you / receipt ======================= */
+  function setText(sel, v) { var el = $(sel); if (el) el.textContent = v; }
   if ($("#ty")) {
     var o = load("genz_last_order", null);
     if (o) {
-      $("#ty-number").textContent = "#" + o.number;
-      $("#ty-name").textContent = o.name ? ", " + o.name.split(" ")[0] : "";
-      $("#ty-pay").textContent = o.payment === "easypaisa" ? "EasyPaisa" : "Cash on Delivery";
-      $("#ty-total").textContent = rs(o.total);
-      $("#ty-addr").textContent = o.address + ", " + o.city;
-      $("#ty-phone").textContent = o.phone;
-      if (o.gift && o.gift.label) { $("#ty-gift-wrap").hidden = false; $("#ty-gift").textContent = o.gift.label + (o.gift.note ? " — “" + o.gift.note + "”" : ""); }
-      $("#ty-lines").innerHTML = o.items.filter(validLine).map(normLine).map(coLineHTML).join("");
+      var items = (o.items || []).filter(validLine).map(normLine);
+      var sub = 0, reg = 0;
+      var rows = items.map(function (i) {
+        var Li = lineInfo(i); sub += Li.price * i.qty; reg += Li.regular * i.qty;
+        if (i.type === "set") {
+          var inner = i.items.map(function (x) { return '<li><span>' + esc(P[x].name) + '</span><span>' + rs(P[x].price) + '</span></li>'; }).join("") +
+            (Li.gift ? '<li><span>🎁 ' + esc(Li.pack.label) + '</span><span>' + (Li.pack.price ? rs(Li.pack.price) : "Free") + '</span></li>' : "");
+          return '<div class="rc-row"><img src="' + esc(Li.img) + '" alt="" width="56" height="56"><div class="rc-name"><b>' + (Li.gift ? "🎁 Gift set" : "✦ Your look") +
+            '</b> · ' + i.items.length + ' pieces</div><span class="rc-qty">× ' + i.qty + '</span><b class="rc-price">' + rs(Li.price * i.qty) + '</b><ul class="rc-sub">' + inner + '</ul></div>';
+        }
+        return '<div class="rc-row"><img src="' + esc(Li.img) + '" alt="" width="56" height="56"><div class="rc-name"><b>' + esc(Li.name) + '</b>' +
+          '<small>' + rs(Li.price) + ' each' + (Li.regular > Li.price ? ' · <del>' + rs(Li.regular) + '</del>' : "") + '</small></div>' +
+          '<span class="rc-qty">× ' + i.qty + '</span><b class="rc-price">' + rs(Li.price * i.qty) + '</b></div>';
+      }).join("");
+      var gp = (o.gift && o.gift.price) || 0, isEP = o.payment === "easypaisa";
+      setText("#ty-number", "#" + o.number);
+      setText("#ty-date", new Date(o.date).toLocaleString("en-PK", { day: "numeric", month: "short", year: "numeric", hour: "numeric", minute: "2-digit" }));
+      setText("#ty-name", o.name ? ", " + o.name.split(" ")[0] : "");
+      setText("#ty-phone-top", o.phone);
+      setText("#ty-cust", o.name); setText("#ty-addr", o.address + ", " + o.city); setText("#ty-phone", o.phone);
+      if (o.email) { $("#ty-email-wrap").hidden = false; setText("#ty-email", o.email); }
+      if (o.notes) { $("#ty-notes-wrap").hidden = false; setText("#ty-notes", o.notes); }
+      setText("#ty-pay", isEP ? "EasyPaisa" : "Cash on Delivery");
+      setText("#ty-pay-note", isEP ? "Pay from your EasyPaisa account" : "Pay in cash when your order arrives");
+      setText("#ty-pay-status", isEP ? "Payment via EasyPaisa" : "Pay cash when your order arrives");
+      setText("#ty-total-note", isEP ? "via EasyPaisa" : "to pay on delivery");
+      $("#ty-items").innerHTML = rows;
+      setText("#ty-sub", rs(sub));
+      if (gp) { $("#ty-giftrow").hidden = false; setText("#ty-giftrow-label", "Gift packaging (" + GIFT_BY[o.gift.pack].label + ")"); setText("#ty-giftrow-val", rs(gp)); }
+      if (reg > sub) { $("#ty-saverow").hidden = false; setText("#ty-saved", rs(reg - sub)); }
+      setText("#ty-total", rs(o.total));
+      if (o.gift && (o.gift.label || o.gift.note)) {
+        $("#ty-gift-wrap").hidden = false;
+        setText("#ty-gift-pack", o.gift.pack && o.gift.pack !== "none" ? "Packed in: " + GIFT_BY[o.gift.pack].label : "Standard packaging");
+        if (o.gift.note) {
+          $("#ty-card").hidden = false;
+          setText("#ty-card-to", o.gift.to || "…"); setText("#ty-card-note", o.gift.note); setText("#ty-card-from", o.gift.from || "…");
+        }
+      }
     } else {
       $("#ty").innerHTML = '<div class="empty big"><h1 class="pg-title">No recent order</h1>' +
         '<p>We couldn\'t find an order placed from this browser.</p>' +
         '<a class="btn btn-dark" href="shop.html">Shop jewellery</a></div>';
     }
   }
+  document.addEventListener("click", function (e) { if (e.target.closest("[data-print]")) window.print(); });
 
   /* ======================= Account / track / contact ======================= */
   function showTab(k) {

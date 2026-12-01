@@ -299,32 +299,86 @@ def checkout(T, ctx):
 
 # ---------------------------------------------------------------- Thank you
 def thank_you(T, ctx):
+    printer = ('<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'
+               '<path d="M6 9V3h12v6"/><rect x="3" y="9" width="18" height="8" rx="2"/><path d="M7 14h10v7H7z"/></svg>')
     body = f'''
   <div class="wrap pg">
     <div class="ty" id="ty">
-      <span class="ty-ic">{I["check"]}</span>
-      <h1 class="pg-title">Thank you<span id="ty-name"></span>!</h1>
-      <p class="pg-sub">Your order <b id="ty-number">#—</b> has been placed.</p>
-      <div class="ty-card">
-        <div class="ty-grid">
-          <div><small>Payment</small><b id="ty-pay">Cash on Delivery</b></div>
-          <div><small>Total</small><b id="ty-total">Rs 0</b></div>
-          <div><small>Deliver to</small><b id="ty-addr">—</b></div>
-          <div><small>Phone</small><b id="ty-phone">—</b></div>
-          <div id="ty-gift-wrap" hidden><small>Gift</small><b id="ty-gift">—</b></div>
+      <div class="ty-hero no-print">
+        <span class="ty-ic">{I["check"]}</span>
+        <h1 class="pg-title">Thank you<span id="ty-name"></span>!</h1>
+        <p class="pg-sub">Your order has been placed. We'll keep you posted on <b id="ty-phone-top">your phone</b>.</p>
+        <div class="ty-actions">
+          <button class="{T.btn["primary"]}" type="button" data-print>{printer} Print / Save as PDF</button>
+          <a class="{T.btn["secondary"]}" href="shop.html">Continue shopping</a>
         </div>
-        <div class="co-lines" id="ty-lines"></div>
       </div>
-      <ol class="ty-steps">
+
+      <article class="receipt" id="receipt" aria-label="Order receipt">
+        <header class="rc-head">
+          <div class="rc-brand"><span class="rc-logo">GEN <b>Z</b></span><small>JEWELLERY</small></div>
+          <div class="rc-meta">
+            <span class="rc-tag">Order receipt</span>
+            <b id="ty-number">#—</b>
+            <small id="ty-date">—</small>
+          </div>
+        </header>
+
+        <div class="rc-status no-print-hide">
+          <span class="rc-dot"></span> <b>Order placed</b> · <span id="ty-pay-status">Pay cash when your order arrives</span>
+        </div>
+
+        <div class="rc-grid">
+          <section><h3>Deliver to</h3>
+            <p><b id="ty-cust">—</b><br><span id="ty-addr">—</span><br><span id="ty-phone">—</span><span id="ty-email-wrap" hidden><br><span id="ty-email"></span></span></p>
+            <p class="rc-notes" id="ty-notes-wrap" hidden><small>Notes:</small> <span id="ty-notes"></span></p>
+          </section>
+          <section><h3>Payment</h3>
+            <p><b id="ty-pay">Cash on Delivery</b><br><span id="ty-pay-note">Pay in cash when your order arrives</span></p>
+            <h3>Delivery</h3>
+            <p>Free delivery · {STORE["delivery_days"]}</p>
+          </section>
+        </div>
+
+        <section class="rc-items">
+          <h3>Items</h3>
+          <div id="ty-items"></div>
+        </section>
+
+        <section class="rc-gift" id="ty-gift-wrap" hidden>
+          <h3>Gift</h3>
+          <p id="ty-gift-pack"></p>
+          <div class="gn-card rc-card" id="ty-card" hidden>
+            <span class="gn-to">To <b id="ty-card-to">…</b></span>
+            <p id="ty-card-note"></p>
+            <span class="gn-from">— <b id="ty-card-from">…</b></span>
+          </div>
+        </section>
+
+        <section class="rc-totals">
+          <div><span>Subtotal</span><b id="ty-sub">Rs 0</b></div>
+          <div><span>Delivery</span><b>Free</b></div>
+          <div id="ty-giftrow" hidden><span id="ty-giftrow-label">Gift packaging</span><b id="ty-giftrow-val"></b></div>
+          <div class="rc-save" id="ty-saverow" hidden><span>You saved</span><b id="ty-saved"></b></div>
+          <div class="rc-total"><span>Total <small id="ty-total-note">to pay on delivery</small></span><b id="ty-total">Rs 0</b></div>
+        </section>
+
+        <footer class="rc-foot">
+          <p>Questions about your order? WhatsApp <b>{STORE["phone"]}</b> or email <b>{STORE["email"]}</b>.</p>
+          <p>Returns accepted within {STORE["return_days"]} days of delivery for unused items in original packaging.</p>
+        </footer>
+      </article>
+
+      <ol class="ty-steps no-print">
         <li><b>Order placed</b><span>We've received your order.</span></li>
         <li><b>Packed with care</b><span>Quality-checked and packed for delivery.</span></li>
         <li><b>On its way</b><span>Delivered to your door in {STORE["delivery_days"]}.</span></li>
       </ol>
-      <div class="ty-actions">
-        <a class="{T.btn["primary"]}" href="shop.html">Continue shopping</a>
+      <div class="ty-actions no-print">
         <a class="{T.btn["secondary"]}" href="https://wa.me/{STORE["wa"]}" rel="noopener">{I["wa"]} Questions? WhatsApp us</a>
+        <a class="{T.btn["secondary"]}" href="track-order.html">Track order</a>
       </div>
-      <p class="demo-note">Prototype: this order is saved only in your browser. Real orders will go to WooCommerce.</p>
+      <p class="demo-note no-print">Prototype: this order is saved only in your browser. Real orders will go to WooCommerce.</p>
     </div>
   </div>'''
     return dict(title="Order placed | Gen Z Jewellery", desc="Thank you for your order.", body=body, cls="page-thanks", noindex=True)
