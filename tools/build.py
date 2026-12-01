@@ -3,17 +3,18 @@
     python tools/build.py            # builds every design
     python tools/build.py bold       # builds one design
 
-Design B ("bold") is written to frontend/v3/.
+Design A ("social") is written to frontend/ (site root); design B ("bold") to frontend/v3/.
 """
 import os
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from genz import common, pages, theme_bold  # noqa: E402
+from genz import common, pages, theme_bold, theme_social  # noqa: E402
 from genz.common import Ctx, PRODUCTS, e  # noqa: E402
 
 THEMES = {
-    "bold": (theme_bold, "v3"),
+    "social": (theme_social, ""),   # design A at the site root
+    "bold": (theme_bold, "v3"),     # design B
 }
 
 
@@ -61,10 +62,12 @@ def write(path, text):
 
 def build_theme(key):
     T, folder = THEMES[key]
-    out = os.path.join(common.FRONTEND, folder)
+    out = os.path.join(common.FRONTEND, folder) if folder else common.FRONTEND
     site = common.STORE["site"]
-    root = Ctx("", "../assets/", None, f"{site}/{folder}/", f"{site}/assets/")
-    sub = Ctx("../", "../../assets/", None, f"{site}/{folder}/", f"{site}/assets/")
+    up = "../" if folder else ""
+    abs_root = f"{site}/{folder}/" if folder else f"{site}/"
+    root = Ctx("", up + "assets/", None, abs_root, f"{site}/assets/")
+    sub = Ctx("../", "../" + up + "assets/", None, abs_root, f"{site}/assets/")
 
     home = dict(title="Gen Z Jewellery | Trendy Jewellery Online in Pakistan | Cash on Delivery",
                 desc="Trendy gold & silver-tone jewellery for Gen Z. Necklaces, bracelets, earrings & Islamic pendants from Rs 400. Cash on delivery all over Pakistan.",
@@ -88,7 +91,7 @@ def build_theme(key):
         write(os.path.join(out, name), doc(T, root, pg))
     for pid, p in PRODUCTS.items():
         write(os.path.join(out, "product", p["slug"] + ".html"), doc(T, sub, pages.product(T, sub, pid)))
-    print(f"{key}: {len(pages_out)} pages + {len(PRODUCTS)} product pages -> frontend/{folder}/")
+    print(f"{key}: {len(pages_out)} pages + {len(PRODUCTS)} product pages -> frontend/{folder + '/' if folder else ''}")
 
 
 def main():
