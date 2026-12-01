@@ -420,6 +420,30 @@
 
   /* ======================= Shop page ======================= */
   var shopState = { c: "all", q: "", sort: "featured" };
+  var FILTER_TESTS = {
+    disc: { d60: function (d) { return d.off >= 60; }, d40: function (d) { return d.off >= 40 && d.off < 60; },
+            d20: function (d) { return d.off >= 20 && d.off < 40; }, d10: function (d) { return d.off >= 10 && d.off < 20; } },
+    price: { p1: function (d) { return d.price < 1000; }, p2: function (d) { return d.price >= 1000 && d.price < 1250; },
+             p3: function (d) { return d.price >= 1250 && d.price < 1500; }, p4: function (d) { return d.price >= 1500; } },
+    cat: "filters", who: "filters", tone: "tone"
+  };
+  // filters last for this browsing session only
+  var fsel = (function () { try { return JSON.parse(sessionStorage.getItem("genz_shop_filters")) || null; } catch (e) { return null; } })() ||
+    { disc: [], price: [], cat: [], who: [], tone: [] };
+  Object.keys(FILTER_TESTS).forEach(function (g) { if (!Array.isArray(fsel[g])) fsel[g] = []; });
+  function itemData(it) {
+    return { price: +it.getAttribute("data-price"), off: +it.getAttribute("data-off"), tone: it.getAttribute("data-tone") || "",
+      filters: " " + it.getAttribute("data-filters") + " " };
+  }
+  function optMatch(g, key, d) {
+    var t = FILTER_TESTS[g];
+    if (typeof t === "object") return t[key](d);
+    if (t === "tone") return d.tone === key;
+    return d.filters.indexOf(" " + key + " ") > -1;
+  }
+  function groupMatch(g, d, list) { list = list || fsel[g]; return !list.length || list.some(function (k) { return optMatch(g, k, d); }); }
+  function fMatch(d, except) { return Object.keys(FILTER_TESTS).every(function (g) { return g === except || groupMatch(g, d); }); }
+  function fActiveCount() { return Object.keys(fsel).reduce(function (n, g) { return n + fsel[g].length; }, 0); }
   var LABELS = { all: "All jewellery", "new": "New arrivals", women: "Women", men: "Men", islamic: "Islamic", necklaces: "Necklaces",
     chains: "Chains", bracelets: "Bracelets", bangles: "Bangles", earrings: "Earrings", gemstone: "Gemstone", under999: "Under Rs 999", sale: "Sale" };
   function applyShop(push) {
@@ -430,8 +454,11 @@
       var f = " " + it.getAttribute("data-filters") + " ", price = +it.getAttribute("data-price"), off = +it.getAttribute("data-off"), rank = +it.getAttribute("data-rank");
       var ok = c === "all" || (c === "new" ? rank < 8 : c === "under999" ? price < 1000 : c === "sale" ? off > 0 : f.indexOf(" " + c + " ") > -1);
       if (ok && q) ok = q.split(/\s+/).every(function (w) { return it.getAttribute("data-name").indexOf(w) > -1; });
+      it._base = ok;
+      if (ok) ok = fMatch(itemData(it));
       it.hidden = !ok; if (ok) shown++;
     });
+    paintFilters(items, shown);
     var key = { featured: function (x) { return +x.getAttribute("data-rank"); }, "price-asc": function (x) { return +x.getAttribute("data-price"); },
       "price-desc": function (x) { return -x.getAttribute("data-price"); }, off: function (x) { return -x.getAttribute("data-off"); } }[shopState.sort];
     items.sort(function (a, b) { return key(a) - key(b) || (+a.getAttribute("data-rank")) - (+b.getAttribute("data-rank")); }).forEach(function (x) { grid.appendChild(x); });
@@ -449,6 +476,42 @@
       } catch (err) { /* file:// in some browsers */ }
     }
   }
+  var F_LABEL = {};
+  $$("[data-fopt]").forEach(function (b) { F_LABEL[b.getAttribute("data-fopt")] = (b.querySelector("b, span") || b).textContent.trim(); });
+  function paintFilters(items, shown) {
+    if (!$("#filters")) return;
+    // live counts: for each option, how many items match the other groups + this option
+    $$("[data-fn]").forEach(function (n) {
+      var kv = n.getAttribute("data-fn").split(":"), g = kv[0], k = kv[1], c = 0;
+      items.forEach(function (it) { if (!it._base) return; var d = itemData(it); if (fMatch(d, g) && optMatch(g, k, d)) c++; });
+      n.textContent = c;
+      var b = n.closest(".fopt"), on = fsel[g].indexOf(k) > -1;
+      b.classList.toggle("on", on); b.setAttribute("aria-pressed", on ? "true" : "false");
+      b.classList.toggle("zero", c === 0 && !on);
+    });
+    $$("[data-fmatch]").forEach(function (m) { m.textContent = shown; });
+    var n = fActiveCount();
+    $$("[data-fcount]").forEach(function (c) { c.textContent = n; c.hidden = !n; });
+    var af = $("#active-filters");
+    var chips = [];
+    Object.keys(fsel).forEach(function (g) { fsel[g].forEach(function (k) {
+      chips.push('<button class="af-chip" type="button" data-fopt="' + g + ':' + k + '">' + esc(F_LABEL[g + ":" + k] || k) + ' <span aria-hidden="true">×</span></button>');
+    }); });
+    af.innerHTML = chips.join("") + (chips.length ? '<button class="af-clear" type="button" data-fclear>Clear all</button>' : "");
+    af.hidden = !chips.length;
+  }
+  document.addEventListener("click", function (e) {
+    var t = e.target.closest("[data-fopt],[data-fclear]");
+    if (!t || !$("#shop-grid")) return;
+    if (t.hasAttribute("data-fclear")) { Object.keys(fsel).forEach(function (g) { fsel[g] = []; }); }
+    else {
+      var kv = t.getAttribute("data-fopt").split(":"), list = fsel[kv[0]], i = list.indexOf(kv[1]);
+      if (i > -1) list.splice(i, 1); else list.push(kv[1]);
+    }
+    try { sessionStorage.setItem("genz_shop_filters", JSON.stringify(fsel)); } catch (err) {}
+    applyShop(false);
+  });
+
   if ($("#shop-grid")) {
     var sp0 = params(); shopState.c = sp0.get("c") || "all"; shopState.q = sp0.get("q") || "";
     $("#shop-sort").addEventListener("change", function () { shopState.sort = this.value; applyShop(false); });

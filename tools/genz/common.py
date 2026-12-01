@@ -68,6 +68,12 @@ LIFESTYLE = {
 WORN_SKIP = {"img/worn/p236-close.webp"}
 
 
+# Metal tone for the "Colour" filter (checked against the product photos)
+TONE = {250: "gold", 249: "gold", 248: "gold", 247: "gold", 246: "silver", 245: "gold", 244: "gold", 243: "gold", 242: "gold",
+        241: "gold", 240: "gold", 239: "leather", 237: "silver", 236: "silver", 234: "silver", 233: "silver", 232: "silver",
+        231: "silver", 230: "silver", 229: "silver", 228: "silver"}
+
+
 def _load_products():
     raw = json.load(open(os.path.join(DATA, "products.json"), encoding="utf-8"))
     out = {}
@@ -98,6 +104,7 @@ def _load_products():
             "short": p["short_description"].strip(),
             "desc": p["description"].strip(),
             "in_stock": p.get("is_in_stock", True),
+            "tone": TONE.get(pid, ""),
         }
     return out
 

@@ -50,6 +50,7 @@
     <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><span aria-hidden="true">/</span><span aria-current="page">Shop</span></nav>
     <header class="pg-head"><h1 class="pg-title"><span id="shop-title">All jewellery</span></h1><p class="pg-sub"><span id="shop-count">{len(PRODUCTS)}</span> pieces · Cash on Delivery all over Pakistan</p></header>
     <div class="shop-bar">
+      <button class="filter-btn" type="button" aria-controls="filters" aria-expanded="false" data-open="filters"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M7 12h10M10 18h4"/></svg> Filter <span class="fb-count" data-fcount hidden>0</span></button>
       <div class="chips" role="group" aria-label="Filter by category"><button class="chip-filter" type="button" data-filter="all" aria-pressed="false">All</button><button class="chip-filter" type="button" data-filter="new" aria-pressed="false">New in</button><button class="chip-filter" type="button" data-filter="women" aria-pressed="false">Women</button><button class="chip-filter" type="button" data-filter="men" aria-pressed="false">Men</button><button class="chip-filter" type="button" data-filter="islamic" aria-pressed="false">Islamic</button><button class="chip-filter" type="button" data-filter="necklaces" aria-pressed="false">Necklaces</button><button class="chip-filter" type="button" data-filter="chains" aria-pressed="false">Chains</button><button class="chip-filter" type="button" data-filter="bracelets" aria-pressed="false">Bracelets</button><button class="chip-filter" type="button" data-filter="bangles" aria-pressed="false">Bangles</button><button class="chip-filter" type="button" data-filter="earrings" aria-pressed="false">Earrings</button><button class="chip-filter" type="button" data-filter="gemstone" aria-pressed="false">Gemstone</button><button class="chip-filter" type="button" data-filter="under999" aria-pressed="false">Under Rs 999</button><button class="chip-filter" type="button" data-filter="sale" aria-pressed="false">Sale</button></div>
       <label class="sort"><span>Sort</span>
         <select id="shop-sort" aria-label="Sort products">
@@ -60,9 +61,10 @@
         </select>
       </label>
     </div>
+    <div class="active-filters" id="active-filters" hidden></div>
     <p class="search-note" id="search-note" hidden></p>
     <div class="shop-grid" id="shop-grid">
-<div class="shop-item" data-id="250" data-price="1000" data-off="60" data-rank="0" data-filters="bracelets women" data-name="golden radiance chain bracelet"><article class="card">
+<div class="shop-item" data-id="250" data-price="1000" data-off="60" data-rank="0" data-tone="gold" data-filters="bracelets women" data-name="golden radiance chain bracelet"><article class="card">
             <div class="card-media">
               <a class="card-img" href="product/golden-radiance-chain-bracelet.html">
                 <img src="../assets/img/products/p250.webp" alt="Golden Radiance Chain Bracelet" width="500" height="600" loading="lazy" decoding="async">
@@ -77,7 +79,7 @@
               <button class="add" type="button" data-add="250"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1 13H6L5 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg> Add to bag</button>
             </div>
           </article></div>
-<div class="shop-item" data-id="249" data-price="1375" data-off="45" data-rank="1" data-filters="bangles bracelets men women" data-name="timeless roman numeral bangle"><article class="card">
+<div class="shop-item" data-id="249" data-price="1375" data-off="45" data-rank="1" data-tone="gold" data-filters="bangles bracelets men women" data-name="timeless roman numeral bangle"><article class="card">
             <div class="card-media">
               <a class="card-img" href="product/timeless-roman-numeral-bangle.html">
                 <img src="../assets/img/products/p249.webp" alt="Timeless Roman Numeral Bangle" width="500" height="600" loading="lazy" decoding="async">
@@ -92,7 +94,7 @@
               <button class="add" type="button" data-add="249"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1 13H6L5 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg> Add to bag</button>
             </div>
           </article></div>
-<div class="shop-item" data-id="248" data-price="1200" data-off="50" data-rank="2" data-filters="bangles bracelets women" data-name="midnight swan bangle"><article class="card">
+<div class="shop-item" data-id="248" data-price="1200" data-off="50" data-rank="2" data-tone="gold" data-filters="bangles bracelets women" data-name="midnight swan bangle"><article class="card">
             <div class="card-media">
               <a class="card-img" href="product/midnight-swan-bangle.html">
                 <img src="../assets/img/products/p248.webp" alt="Midnight Swan Bangle" width="500" height="600" loading="lazy" decoding="async">
@@ -107,7 +109,7 @@
               <button class="add" type="button" data-add="248"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1 13H6L5 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg> Add to bag</button>
             </div>
           </article></div>
-<div class="shop-item" data-id="247" data-price="1250" data-off="50" data-rank="3" data-filters="bracelets gemstone women" data-name="violet solitaire gold bracelet"><article class="card">
+<div class="shop-item" data-id="247" data-price="1250" data-off="50" data-rank="3" data-tone="gold" data-filters="bracelets gemstone women" data-name="violet solitaire gold bracelet"><article class="card">
             <div class="card-media">
               <a class="card-img" href="product/violet-solitaire-gold-bracelet.html">
                 <img src="../assets/img/products/p247.webp" alt="Violet Solitaire Gold Bracelet" width="500" height="600" loading="lazy" decoding="async">
@@ -122,7 +124,7 @@
               <button class="add" type="button" data-add="247"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1 13H6L5 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg> Add to bag</button>
             </div>
           </article></div>
-<div class="shop-item" data-id="246" data-price="750" data-off="40" data-rank="4" data-filters="bracelets men women" data-name="sleek tory bracelet"><article class="card">
+<div class="shop-item" data-id="246" data-price="750" data-off="40" data-rank="4" data-tone="silver" data-filters="bracelets men women" data-name="sleek tory bracelet"><article class="card">
             <div class="card-media">
               <a class="card-img" href="product/sleek-tory-bracelet.html">
                 <img src="../assets/img/products/p246.webp" alt="Sleek Tory Bracelet" width="500" height="600" loading="lazy" decoding="async">
@@ -137,7 +139,7 @@
               <button class="add" type="button" data-add="246"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1 13H6L5 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg> Add to bag</button>
             </div>
           </article></div>
-<div class="shop-item" data-id="245" data-price="720" data-off="40" data-rank="5" data-filters="earrings men women" data-name="tory stud earrings"><article class="card">
+<div class="shop-item" data-id="245" data-price="720" data-off="40" data-rank="5" data-tone="gold" data-filters="earrings men women" data-name="tory stud earrings"><article class="card">
             <div class="card-media">
               <a class="card-img" href="product/tory-stud-earrings.html">
                 <img src="../assets/img/products/p245.webp" alt="Tory Stud Earrings" width="500" height="600" loading="lazy" decoding="async">
@@ -152,7 +154,7 @@
               <button class="add" type="button" data-add="245"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1 13H6L5 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg> Add to bag</button>
             </div>
           </article></div>
-<div class="shop-item" data-id="244" data-price="750" data-off="40" data-rank="6" data-filters="earrings gemstone women" data-name="gold onyx square stud earrings"><article class="card">
+<div class="shop-item" data-id="244" data-price="750" data-off="40" data-rank="6" data-tone="gold" data-filters="earrings gemstone women" data-name="gold onyx square stud earrings"><article class="card">
             <div class="card-media">
               <a class="card-img" href="product/gold-onyx-square-stud-earrings.html">
                 <img src="../assets/img/products/p244.webp" alt="Gold Onyx Square Stud Earrings" width="500" height="600" loading="lazy" decoding="async">
@@ -167,7 +169,7 @@
               <button class="add" type="button" data-add="244"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1 13H6L5 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg> Add to bag</button>
             </div>
           </article></div>
-<div class="shop-item" data-id="243" data-price="1250" data-off="50" data-rank="7" data-filters="gemstone men necklaces women" data-name="black onyx pendant necklace"><article class="card">
+<div class="shop-item" data-id="243" data-price="1250" data-off="50" data-rank="7" data-tone="gold" data-filters="gemstone men necklaces women" data-name="black onyx pendant necklace"><article class="card">
             <div class="card-media">
               <a class="card-img" href="product/black-onyx-pendant-necklace.html">
                 <img src="../assets/img/products/p243.webp" alt="Black Onyx Pendant Necklace" width="500" height="600" loading="lazy" decoding="async">
@@ -182,7 +184,7 @@
               <button class="add" type="button" data-add="243"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1 13H6L5 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg> Add to bag</button>
             </div>
           </article></div>
-<div class="shop-item" data-id="242" data-price="1150" data-off="50" data-rank="8" data-filters="necklaces women" data-name="ethereal glow pendant necklace"><article class="card">
+<div class="shop-item" data-id="242" data-price="1150" data-off="50" data-rank="8" data-tone="gold" data-filters="necklaces women" data-name="ethereal glow pendant necklace"><article class="card">
             <div class="card-media">
               <a class="card-img" href="product/ethereal-glow-pendant-necklace.html">
                 <img src="../assets/img/products/p242.webp" alt="Ethereal Glow Pendant Necklace" width="500" height="600" loading="lazy" decoding="async">
@@ -197,7 +199,7 @@
               <button class="add" type="button" data-add="242"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1 13H6L5 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg> Add to bag</button>
             </div>
           </article></div>
-<div class="shop-item" data-id="241" data-price="750" data-off="40" data-rank="9" data-filters="necklaces women" data-name="black swan pendant necklace"><article class="card">
+<div class="shop-item" data-id="241" data-price="750" data-off="40" data-rank="9" data-tone="gold" data-filters="necklaces women" data-name="black swan pendant necklace"><article class="card">
             <div class="card-media">
               <a class="card-img" href="product/black-swan-pendant-necklace.html">
                 <img src="../assets/img/products/p241.webp" alt="Black Swan Pendant Necklace" width="500" height="600" loading="lazy" decoding="async">
@@ -212,7 +214,7 @@
               <button class="add" type="button" data-add="241"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1 13H6L5 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg> Add to bag</button>
             </div>
           </article></div>
-<div class="shop-item" data-id="240" data-price="1380" data-off="40" data-rank="10" data-filters="gemstone necklaces women" data-name="green emerald square pendant necklace"><article class="card">
+<div class="shop-item" data-id="240" data-price="1380" data-off="40" data-rank="10" data-tone="gold" data-filters="gemstone necklaces women" data-name="green emerald square pendant necklace"><article class="card">
             <div class="card-media">
               <a class="card-img" href="product/green-emerald-square-pendant-necklace.html">
                 <img src="../assets/img/products/p240.webp" alt="Green Emerald Square Pendant Necklace" width="500" height="600" loading="lazy" decoding="async">
@@ -227,7 +229,7 @@
               <button class="add" type="button" data-add="240"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1 13H6L5 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg> Add to bag</button>
             </div>
           </article></div>
-<div class="shop-item" data-id="239" data-price="400" data-off="60" data-rank="11" data-filters="bracelets gemstone men" data-name="brown leather braided bracelet"><article class="card">
+<div class="shop-item" data-id="239" data-price="400" data-off="60" data-rank="11" data-tone="leather" data-filters="bracelets gemstone men" data-name="brown leather braided bracelet"><article class="card">
             <div class="card-media">
               <a class="card-img" href="product/brown-braided-bracelet.html">
                 <img src="../assets/img/products/p239.webp" alt="Brown Leather Braided Bracelet" width="500" height="600" loading="lazy" decoding="async">
@@ -242,7 +244,7 @@
               <button class="add" type="button" data-add="239"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1 13H6L5 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg> Add to bag</button>
             </div>
           </article></div>
-<div class="shop-item" data-id="237" data-price="800" data-off="60" data-rank="12" data-filters="islamic men necklaces" data-name="allah / ayatul kursi pendant necklace"><article class="card">
+<div class="shop-item" data-id="237" data-price="800" data-off="60" data-rank="12" data-tone="silver" data-filters="islamic men necklaces" data-name="allah / ayatul kursi pendant necklace"><article class="card">
             <div class="card-media">
               <a class="card-img" href="product/allah-ayatul-kursi-pendant-necklace.html">
                 <img src="../assets/img/products/p237.webp" alt="Allah / Ayatul Kursi Pendant Necklace" width="500" height="600" loading="lazy" decoding="async">
@@ -257,7 +259,7 @@
               <button class="add" type="button" data-add="237"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1 13H6L5 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg> Add to bag</button>
             </div>
           </article></div>
-<div class="shop-item" data-id="236" data-price="800" data-off="60" data-rank="13" data-filters="islamic men necklaces" data-name="ya hussain / naad-e-ali pendant necklace"><article class="card">
+<div class="shop-item" data-id="236" data-price="800" data-off="60" data-rank="13" data-tone="silver" data-filters="islamic men necklaces" data-name="ya hussain / naad-e-ali pendant necklace"><article class="card">
             <div class="card-media">
               <a class="card-img" href="product/ya-hussain-naad-e-ali-pendant-necklace.html">
                 <img src="../assets/img/products/p236.webp" alt="Ya Hussain / Naad-e-Ali Pendant Necklace" width="500" height="600" loading="lazy" decoding="async">
@@ -272,7 +274,7 @@
               <button class="add" type="button" data-add="236"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1 13H6L5 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg> Add to bag</button>
             </div>
           </article></div>
-<div class="shop-item" data-id="234" data-price="1000" data-off="60" data-rank="14" data-filters="chains islamic men necklaces" data-name="zulfiqar sword pendant chain"><article class="card">
+<div class="shop-item" data-id="234" data-price="1000" data-off="60" data-rank="14" data-tone="silver" data-filters="chains islamic men necklaces" data-name="zulfiqar sword pendant chain"><article class="card">
             <div class="card-media">
               <a class="card-img" href="product/zulfiqar-sword-pendant-chain.html">
                 <img src="../assets/img/products/p234.webp" alt="Zulfiqar Sword Pendant Chain" width="500" height="600" loading="lazy" decoding="async">
@@ -287,7 +289,7 @@
               <button class="add" type="button" data-add="234"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1 13H6L5 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg> Add to bag</button>
             </div>
           </article></div>
-<div class="shop-item" data-id="233" data-price="1200" data-off="60" data-rank="15" data-filters="bracelets men" data-name="braided chain bracelet"><article class="card">
+<div class="shop-item" data-id="233" data-price="1200" data-off="60" data-rank="15" data-tone="silver" data-filters="bracelets men" data-name="braided chain bracelet"><article class="card">
             <div class="card-media">
               <a class="card-img" href="product/braided-chain-bracelet.html">
                 <img src="../assets/img/products/p233.webp" alt="Braided Chain Bracelet" width="500" height="600" loading="lazy" decoding="async">
@@ -302,7 +304,7 @@
               <button class="add" type="button" data-add="233"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1 13H6L5 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg> Add to bag</button>
             </div>
           </article></div>
-<div class="shop-item" data-id="232" data-price="800" data-off="60" data-rank="16" data-filters="chains men necklaces" data-name="rope chain necklace"><article class="card">
+<div class="shop-item" data-id="232" data-price="800" data-off="60" data-rank="16" data-tone="silver" data-filters="chains men necklaces" data-name="rope chain necklace"><article class="card">
             <div class="card-media">
               <a class="card-img" href="product/rope-chain-necklace.html">
                 <img src="../assets/img/products/p232.webp" alt="Rope Chain Necklace" width="500" height="600" loading="lazy" decoding="async">
@@ -317,7 +319,7 @@
               <button class="add" type="button" data-add="232"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1 13H6L5 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg> Add to bag</button>
             </div>
           </article></div>
-<div class="shop-item" data-id="231" data-price="1040" data-off="60" data-rank="17" data-filters="bracelets men" data-name="snake chain bracelet"><article class="card">
+<div class="shop-item" data-id="231" data-price="1040" data-off="60" data-rank="17" data-tone="silver" data-filters="bracelets men" data-name="snake chain bracelet"><article class="card">
             <div class="card-media">
               <a class="card-img" href="product/snake-chain-bracelet.html">
                 <img src="../assets/img/products/p231.webp" alt="Snake Chain Bracelet" width="500" height="600" loading="lazy" decoding="async">
@@ -332,7 +334,7 @@
               <button class="add" type="button" data-add="231"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1 13H6L5 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg> Add to bag</button>
             </div>
           </article></div>
-<div class="shop-item" data-id="230" data-price="960" data-off="60" data-rank="18" data-filters="chains men necklaces" data-name="snake chain necklace"><article class="card">
+<div class="shop-item" data-id="230" data-price="960" data-off="60" data-rank="18" data-tone="silver" data-filters="chains men necklaces" data-name="snake chain necklace"><article class="card">
             <div class="card-media">
               <a class="card-img" href="product/snake-chain-necklace.html">
                 <img src="../assets/img/products/p230.webp" alt="Snake Chain Necklace" width="500" height="600" loading="lazy" decoding="async">
@@ -347,7 +349,7 @@
               <button class="add" type="button" data-add="230"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1 13H6L5 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg> Add to bag</button>
             </div>
           </article></div>
-<div class="shop-item" data-id="229" data-price="1040" data-off="60" data-rank="19" data-filters="bracelets men" data-name="foxtail chain bracelet"><article class="card">
+<div class="shop-item" data-id="229" data-price="1040" data-off="60" data-rank="19" data-tone="silver" data-filters="bracelets men" data-name="foxtail chain bracelet"><article class="card">
             <div class="card-media">
               <a class="card-img" href="product/foxtail-chain-bracelet.html">
                 <img src="../assets/img/products/p229.webp" alt="Foxtail Chain Bracelet" width="500" height="600" loading="lazy" decoding="async">
@@ -362,7 +364,7 @@
               <button class="add" type="button" data-add="229"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1 13H6L5 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg> Add to bag</button>
             </div>
           </article></div>
-<div class="shop-item" data-id="228" data-price="1040" data-off="60" data-rank="20" data-filters="chains men necklaces" data-name="foxtail chain necklace"><article class="card">
+<div class="shop-item" data-id="228" data-price="1040" data-off="60" data-rank="20" data-tone="silver" data-filters="chains men necklaces" data-name="foxtail chain necklace"><article class="card">
             <div class="card-media">
               <a class="card-img" href="product/foxtail-chain-necklace.html">
                 <img src="../assets/img/products/p228.webp" alt="Foxtail Chain Necklace" width="500" height="600" loading="lazy" decoding="async">
@@ -379,9 +381,28 @@
           </article></div>
     </div>
     <div class="empty" id="shop-empty" hidden>
-      <p><strong>No pieces found.</strong> Try another category or search.</p>
-      <a class="btn btn-outline" href="shop.html">See all jewellery</a>
+      <p><strong>No pieces found.</strong> Try removing a filter or another search.</p>
+      <button class="btn btn-outline" type="button" data-fclear>Clear filters</button>
     </div>
+  </div>
+  <div class="panel" id="filters" aria-hidden="true">
+    <div class="backdrop" data-close></div>
+    <aside class="sheet sheet-right fdrawer" role="dialog" aria-modal="true" aria-label="Filter products">
+      <div class="fd-head">
+        <div><h2>Filter</h2><p><b data-fmatch>0</b> products match</p></div>
+        <button class="fd-close" type="button" aria-label="Close filters" data-close><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+      </div>
+      <div class="fd-body"><details class="fsec" open><summary>Discount <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
+          <div class="fopts fopts-tiles"><button class="fopt fopt-tiles" type="button" data-fopt="disc:d60" aria-pressed="false"><b class="fo-big">60%+</b><small>and above</small><i class="fo-n" data-fn="disc:d60">0</i></button><button class="fopt fopt-tiles" type="button" data-fopt="disc:d40" aria-pressed="false"><b class="fo-big">40%</b><small>up to 59%</small><i class="fo-n" data-fn="disc:d40">0</i></button><button class="fopt fopt-tiles" type="button" data-fopt="disc:d20" aria-pressed="false"><b class="fo-big">20%</b><small>up to 39%</small><i class="fo-n" data-fn="disc:d20">0</i></button><button class="fopt fopt-tiles" type="button" data-fopt="disc:d10" aria-pressed="false"><b class="fo-big">10%</b><small>up to 19%</small><i class="fo-n" data-fn="disc:d10">0</i></button></div></details><details class="fsec" open><summary>Price <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
+          <div class="fopts fopts-tiles"><button class="fopt fopt-tiles" type="button" data-fopt="price:p1" aria-pressed="false"><b class="fo-mid">Under Rs 1,000</b><small></small><i class="fo-n" data-fn="price:p1">0</i></button><button class="fopt fopt-tiles" type="button" data-fopt="price:p2" aria-pressed="false"><b class="fo-mid">Rs 1,000 – 1,249</b><small></small><i class="fo-n" data-fn="price:p2">0</i></button><button class="fopt fopt-tiles" type="button" data-fopt="price:p3" aria-pressed="false"><b class="fo-mid">Rs 1,250 – 1,499</b><small></small><i class="fo-n" data-fn="price:p3">0</i></button><button class="fopt fopt-tiles" type="button" data-fopt="price:p4" aria-pressed="false"><b class="fo-mid">Rs 1,500+</b><small></small><i class="fo-n" data-fn="price:p4">0</i></button></div></details><details class="fsec" open><summary>Category <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
+          <div class="fopts fopts-cards"><button class="fopt fopt-cards" type="button" data-fopt="cat:necklaces" aria-pressed="false"><img src="../assets/img/products/p243.webp" alt="" width="44" height="44" loading="lazy"><span>Necklaces</span><i class="fo-n" data-fn="cat:necklaces">0</i></button><button class="fopt fopt-cards" type="button" data-fopt="cat:chains" aria-pressed="false"><img src="../assets/img/products/p232.webp" alt="" width="44" height="44" loading="lazy"><span>Chains</span><i class="fo-n" data-fn="cat:chains">0</i></button><button class="fopt fopt-cards" type="button" data-fopt="cat:bracelets" aria-pressed="false"><img src="../assets/img/products/p250.webp" alt="" width="44" height="44" loading="lazy"><span>Bracelets</span><i class="fo-n" data-fn="cat:bracelets">0</i></button><button class="fopt fopt-cards" type="button" data-fopt="cat:bangles" aria-pressed="false"><img src="../assets/img/products/p249.webp" alt="" width="44" height="44" loading="lazy"><span>Bangles</span><i class="fo-n" data-fn="cat:bangles">0</i></button><button class="fopt fopt-cards" type="button" data-fopt="cat:earrings" aria-pressed="false"><img src="../assets/img/products/p244.webp" alt="" width="44" height="44" loading="lazy"><span>Earrings</span><i class="fo-n" data-fn="cat:earrings">0</i></button><button class="fopt fopt-cards" type="button" data-fopt="cat:gemstone" aria-pressed="false"><img src="../assets/img/products/p240.webp" alt="" width="44" height="44" loading="lazy"><span>Gemstone</span><i class="fo-n" data-fn="cat:gemstone">0</i></button><button class="fopt fopt-cards" type="button" data-fopt="cat:islamic" aria-pressed="false"><img src="../assets/img/products/p237.webp" alt="" width="44" height="44" loading="lazy"><span>Islamic</span><i class="fo-n" data-fn="cat:islamic">0</i></button></div></details><details class="fsec" open><summary>Shop for <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
+          <div class="fopts fopts-pills"><button class="fopt fopt-pills" type="button" data-fopt="who:women" aria-pressed="false"><span>Women</span><i class="fo-n" data-fn="who:women">0</i></button><button class="fopt fopt-pills" type="button" data-fopt="who:men" aria-pressed="false"><span>Men</span><i class="fo-n" data-fn="who:men">0</i></button></div></details><details class="fsec" open><summary>Colour <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
+          <div class="fopts fopts-pills"><button class="fopt fopt-pills" type="button" data-fopt="tone:gold" aria-pressed="false"><span>Gold tone</span><i class="fo-n" data-fn="tone:gold">0</i></button><button class="fopt fopt-pills" type="button" data-fopt="tone:silver" aria-pressed="false"><span>Silver tone</span><i class="fo-n" data-fn="tone:silver">0</i></button><button class="fopt fopt-pills" type="button" data-fopt="tone:leather" aria-pressed="false"><span>Leather</span><i class="fo-n" data-fn="tone:leather">0</i></button></div></details></div>
+      <div class="fd-foot">
+        <button class="fd-clear" type="button" data-fclear>Clear all</button>
+        <button class="btn btn-dark fd-show" type="button" data-close>Show <span data-fmatch>0</span> products</button>
+      </div>
+    </aside>
   </div>
   </main>
 

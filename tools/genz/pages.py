@@ -35,13 +35,60 @@ def trust_list(compact=False):
 
 
 # ---------------------------------------------------------------- Shop
+FILTER_ICON = ('<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">'
+               '<path d="M4 6h16M7 12h10M10 18h4"/></svg>')
+
+# group, option key, label, sub label  (tests live in app.js: FILTER_TESTS)
+FILTER_GROUPS = [
+    ("disc", "Discount", "tiles", [("d60", "60%+", "and above"), ("d40", "40%", "up to 59%"), ("d20", "20%", "up to 39%"), ("d10", "10%", "up to 19%")]),
+    ("price", "Price", "tiles", [("p1", "Under Rs 1,000", ""), ("p2", "Rs 1,000 – 1,249", ""), ("p3", "Rs 1,250 – 1,499", ""), ("p4", "Rs 1,500+", "")]),
+    ("cat", "Category", "cards", [("necklaces", "Necklaces", 243), ("chains", "Chains", 232), ("bracelets", "Bracelets", 250), ("bangles", "Bangles", 249),
+                                  ("earrings", "Earrings", 244), ("gemstone", "Gemstone", 240), ("islamic", "Islamic", 237)]),
+    ("who", "Shop for", "pills", [("women", "Women", ""), ("men", "Men", "")]),
+    ("tone", "Colour", "pills", [("gold", "Gold tone", ""), ("silver", "Silver tone", ""), ("leather", "Leather", "")]),
+]
+
+
+def filter_drawer(T, ctx):
+    secs = []
+    for gk, title, kind, opts in FILTER_GROUPS:
+        btns = []
+        for o in opts:
+            key, label = o[0], o[1]
+            base = f'class="fopt fopt-{kind}" type="button" data-fopt="{gk}:{key}" aria-pressed="false"'
+            if kind == "tiles":
+                big = f'<b class="fo-big">{e(label)}</b>' if gk == "disc" else f'<b class="fo-mid">{e(label)}</b>'
+                btns.append(f'<button {base}>{big}<small>{e(o[2])}</small><i class="fo-n" data-fn="{gk}:{key}">0</i></button>')
+            elif kind == "cards":
+                btns.append(f'<button {base}><img src="{ctx.img(PRODUCTS[o[2]]["img"])}" alt="" width="44" height="44" loading="lazy">'
+                            f'<span>{e(label)}</span><i class="fo-n" data-fn="{gk}:{key}">0</i></button>')
+            else:
+                btns.append(f'<button {base}><span>{e(label)}</span><i class="fo-n" data-fn="{gk}:{key}">0</i></button>')
+        secs.append(f'''<details class="fsec" open><summary>{e(title)} {I["down"]}</summary>
+          <div class="fopts fopts-{kind}">{"".join(btns)}</div></details>''')
+    return f'''  <div class="panel" id="filters" aria-hidden="true">
+    <div class="backdrop" data-close></div>
+    <aside class="sheet sheet-right fdrawer" role="dialog" aria-modal="true" aria-label="Filter products">
+      <div class="fd-head">
+        <div><h2>Filter</h2><p><b data-fmatch>0</b> products match</p></div>
+        <button class="fd-close" type="button" aria-label="Close filters" data-close>{I["close"]}</button>
+      </div>
+      <div class="fd-body">{"".join(secs)}</div>
+      <div class="fd-foot">
+        <button class="fd-clear" type="button" data-fclear>Clear all</button>
+        <button class="{T.btn["primary"]} fd-show" type="button" data-close>Show <span data-fmatch>0</span> products</button>
+      </div>
+    </aside>
+  </div>'''
+
+
 def shop(T, ctx):
     chips = [("all", "All")] + [("new", "New in")] + [(k, l) for k, l, _ in FILTERS] + [("under999", "Under Rs 999"), ("sale", "Sale")]
     chip_html = "".join(f'<button class="chip-filter" type="button" data-filter="{k}" aria-pressed="false">{e(l)}</button>' for k, l in chips)
     cards = []
     for rank, pid in enumerate(BY_NEWEST):
         p = PRODUCTS[pid]
-        attrs = (f'data-id="{pid}" data-price="{p["price"]}" data-off="{p["off"]}" data-rank="{rank}" '
+        attrs = (f'data-id="{pid}" data-price="{p["price"]}" data-off="{p["off"]}" data-rank="{rank}" data-tone="{p["tone"]}" '
                  f'data-filters="{" ".join(p["filters"])}" data-name="{e(p["name"].lower())}"')
         cards.append(f'<div class="shop-item" {attrs}>{T.card(pid, ctx)}</div>')
     body = f'''
@@ -49,6 +96,7 @@ def shop(T, ctx):
     {crumbs(ctx, [("Shop", None)])}
     {page_head(T, '<span id="shop-title">All jewellery</span>', '<span id="shop-count">{len(PRODUCTS)}</span> pieces · Cash on Delivery all over Pakistan')}
     <div class="shop-bar">
+      <button class="filter-btn" type="button" aria-controls="filters" aria-expanded="false" data-open="filters">{FILTER_ICON} Filter <span class="fb-count" data-fcount hidden>0</span></button>
       <div class="chips" role="group" aria-label="Filter by category">{chip_html}</div>
       <label class="sort"><span>Sort</span>
         <select id="shop-sort" aria-label="Sort products">
@@ -59,15 +107,17 @@ def shop(T, ctx):
         </select>
       </label>
     </div>
+    <div class="active-filters" id="active-filters" hidden></div>
     <p class="search-note" id="search-note" hidden></p>
     <div class="shop-grid" id="shop-grid">
 {chr(10).join(cards)}
     </div>
     <div class="empty" id="shop-empty" hidden>
-      <p><strong>No pieces found.</strong> Try another category or search.</p>
-      <a class="{T.btn["secondary"]}" href="shop.html">See all jewellery</a>
+      <p><strong>No pieces found.</strong> Try removing a filter or another search.</p>
+      <button class="{T.btn["secondary"]}" type="button" data-fclear>Clear filters</button>
     </div>
-  </div>'''
+  </div>
+{filter_drawer(T, ctx)}'''
     return dict(title="Shop all jewellery | Gen Z Jewellery", desc="Shop trendy gold & silver-tone necklaces, bracelets, earrings and Islamic pendants. Cash on delivery all over Pakistan.",
                 body=body, cls="page-shop")
 
