@@ -429,3 +429,14 @@ html[data-theme="bold"] .lb-gift .lb-sel { grid-template-columns: 1fr auto; }
   .gift-opts { grid-template-columns: repeat(4, 1fr); }
   .gift-note { grid-template-columns: 1fr 1fr; align-items: start; }
 }
+
+/* look builder: skipped spot */
+.lb-tile.lb-empty { display: grid; place-items: center; min-height: 160px; background: repeating-linear-gradient(45deg, #f4f1ec, #f4f1ec 10px, #ece7df 10px, #ece7df 20px); }
+html[data-theme="bold"] .lb-tile.lb-empty { background: repeating-linear-gradient(45deg, #1a1a1a, #1a1a1a 10px, #222 10px, #222 20px); color: #bbb; }
+.lb-empty-in { display: flex; flex-direction: column; align-items: center; gap: 6px; font-size: 13px; font-weight: 600; color: #888; }
+.lb-empty-in svg { width: 28px; height: 28px; }
+.lb-n3 .lb-tile.lb-empty { aspect-ratio: 4 / 5; }
+.lb-slot.is-none .lb-sel { grid-template-columns: 1fr; }
+.lb-skip { color: #999; font-style: italic; font-weight: 500; }
+.lb-none-opt.on .lb-none { background: #fff; color: #e5262f; }
+#lb-all[disabled] { opacity: .5; cursor: not-allowed; }

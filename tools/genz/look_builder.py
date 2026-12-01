@@ -21,7 +21,9 @@ def tile_img(pid):
 
 def _slot(ctx, s, pid):
     p = PRODUCTS[pid]
-    opts = "".join(
+    none = (f'<button class="lb-opt lb-none-opt" type="button" role="radio" aria-checked="false" data-pick="{s["key"]}:0" '
+            f'aria-label="No {e(s["label"]).lower()}"><span class="lb-none">{I["close"]}</span></button>')
+    opts = none + "".join(
         f'<button class="lb-opt{" on" if o == pid else ""}" type="button" role="radio" aria-checked="{"true" if o == pid else "false"}" '
         f'data-pick="{s["key"]}:{o}" aria-label="{e(PRODUCTS[o]["name"])}, {rs(PRODUCTS[o]["price"])}">'
         f'<img src="{ctx.A}{PRODUCTS[o]["img"]}" alt="" width="52" height="52" loading="lazy"></button>' for o in s["options"])
