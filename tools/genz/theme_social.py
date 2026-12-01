@@ -1,6 +1,7 @@
 """Design A — "social" (pastel, Instagram/TikTok feel, Bricolage Grotesque). Was index-v2.html; lives at the site root."""
 import json
 from .common import PRODUCTS, STORE, I, e, rs
+from .look_builder import LOOKS, look_builder
 
 name = "social"
 css = ["css/style.css", "css/pages.css"]
@@ -216,7 +217,7 @@ def home(ctx):
         ("sale", "Sale", PRODUCTS[250]["img"], by_off[:6]),
     ]
     stories = {k: {"label": l, "thumb": A + t, "items": items, "all": f"{R}shop.html?c={k}"} for k, l, t, items in stories_def}
-    data = json.dumps({"stories": stories}, ensure_ascii=False).replace("</", "<\\/")
+    data = json.dumps({"stories": stories, "looks": LOOKS}, ensure_ascii=False).replace("</", "<\\/")
     story_btns = "".join(
         f'<button class="story" type="button" data-story="{k}" aria-label="View {e(l)} story"><span class="story-ring"><img src="{A}{t}" alt="" width="70" height="70" decoding="async"></span><span>{e(l)}</span></button>'
         for k, l, t, _ in stories_def)
@@ -298,24 +299,7 @@ def home(ctx):
       </div>
     </section>
 
-    <section class="section" style="padding-top:0">
-      <div class="wrap">
-        <div class="look reveal">
-          <div class="look-media">
-            <img src="{A}img/generated/look.webp" alt="Model wearing the onyx pendant, onyx studs and Roman numeral bangle" width="800" height="1000" loading="lazy" decoding="async">
-            {spots}
-          </div>
-          <div class="look-list">
-            <span class="chip">✦ Shop the look</span>
-            <h2>The everyday gold set</h2>
-            <p>Three pieces that go with everything. Add one, or the full look in one tap.</p>
-            <ul class="look-items">{look_items}</ul>
-            <div class="look-total"><span>Full look</span><span><s>{rs(look_reg)}</s><b>{rs(look_sale)}</b></span></div>
-            <button class="btn btn-ink btn-block" type="button" data-add-many="{",".join(map(str, LOOK))}">Add full look to bag</button>
-          </div>
-        </div>
-      </div>
-    </section>
+{look_builder(ctx, "social")}
 
     <section class="section" style="padding-top:0">
       <div class="wrap">

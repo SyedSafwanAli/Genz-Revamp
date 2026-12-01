@@ -33,7 +33,7 @@ def _slot(ctx, s, pid):
             f'<div class="lb-opts" role="radiogroup" aria-label="Choose {e(s["label"]).lower()}">{opts}</div></div>')
 
 
-def look_builder(ctx):
+def look_builder(ctx, style="bold"):
     look = LOOKS["her"]
     sel = {s["key"]: s["options"][0] for s in look["slots"]}
     tiles = "".join(
@@ -43,11 +43,18 @@ def look_builder(ctx):
     total = sum(PRODUCTS[v]["price"] for v in sel.values())
     reg = sum(PRODUCTS[v]["regular"] for v in sel.values())
     ids = ",".join(str(v) for v in sel.values())
-    return f'''    <section class="section look-builder" id="look-builder" style="padding-top:0">
-      <div class="wrap">
+    if style == "social":
+        head = ('<div><span class="chip">✦ Build your look</span><h2>Mix &amp; match your set</h2>'
+                '<p>Pick a piece for each spot, see it worn, then add one piece or the whole look.</p></div>')
+        btn = "btn btn-ink btn-block"
+    else:
+        head = ('<div><span class="dash"></span><h2 class="display">Build your look</h2>'
+                '<p>Pick a piece for each spot, see it worn, then add one piece or the whole look.</p></div>')
+        btn = "btn btn-dark btn-block"
+    return f'''    <section class="section look-builder lb-{style}" id="look-builder" style="padding-top:0">
+      <div class="wrap"><div class="lb-card">
         <div class="lb-head reveal">
-          <div><span class="dash"></span><h2 class="display">Build your look</h2>
-            <p>Pick a piece for each spot, see it worn, then add one piece or the whole look.</p></div>
+          {head}
           <div class="lb-switch" role="tablist" aria-label="Look">
             <button class="on" type="button" role="tab" aria-selected="true" data-look-set="her">Her look</button>
             <button type="button" role="tab" aria-selected="false" data-look-set="his">His look</button>
@@ -58,8 +65,8 @@ def look_builder(ctx):
           <div class="lb-panel">
             <div id="lb-slots">{slots}</div>
             <div class="lb-total"><span>Full look</span><span><del id="lb-reg">{rs(reg)}</del><b id="lb-sum">{rs(total)}</b></span></div>
-            <button class="btn btn-dark btn-block" type="button" id="lb-all" data-add-many="{ids}">{I["bag"]} Add full look to bag</button>
+            <button class="{btn}" type="button" id="lb-all" data-add-many="{ids}">{I["bag"]} Add full look to bag</button>
           </div>
         </div>
-      </div>
+      </div></div>
     </section>'''
