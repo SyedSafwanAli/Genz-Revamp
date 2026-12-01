@@ -1,0 +1,4 @@
+- [p243-close.png](C:/xampp/htdocs/Genz-Revamp/frontend/assets/img/worn/p243-close.png)
+- [p243-model.png](C:/xampp/htdocs/Genz-Revamp/frontend/assets/img/worn/p243-model.png)
+
+Confirmed: both images show a solid, glossy jet-black onyx stone—not an empty frame.

@@ -65,9 +65,7 @@ LIFESTYLE = {
 
 
 # AI photos not used: the close-up makes the Arabic calligraphy readable, and it can't be verified as correct.
-WORN_SKIP = {"img/worn/p236-close.webp",
-             # the onyx stone came out missing (empty frame) in two attempts
-             "img/worn/p243-model.webp", "img/worn/p243-close.webp"}
+WORN_SKIP = {"img/worn/p236-close.webp"}
 
 
 def _load_products():
