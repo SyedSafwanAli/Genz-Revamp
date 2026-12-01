@@ -1,0 +1,6 @@
+Created and replaced:
+
+- [p239-model.png](C:\xampp\htdocs\Genz-Revamp\frontend\assets\img\worn\p239-model.png)
+- [p239-close.png](C:\xampp\htdocs\Genz-Revamp\frontend\assets\img\worn\p239-close.png)
+
+Both depict the reference’s brown two-wrap woven leather bracelet with separate braided cord and sliding-knot ties, at realistic wrist scale.

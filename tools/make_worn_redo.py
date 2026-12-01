@@ -5,7 +5,11 @@ from make_worn_tasks import PLAN, STYLE, products, ROOT  # noqa: E402
 import html
 
 # pid: which images to redo, plus extra emphasis
+REDO_ONLY = None
 REDO = {
+    239: (["model", "close"], "It is a brown leather wrap bracelet: two wraps of woven/plaited brown leather plus one braided brown cord, with sliding knot ties. Show it at a REALISTIC size on a normal male wrist (about 1.5 cm wide per strand, not chunky). "
+          "POSE MUST BE NATURAL AND RELAXED: no raised fist, no punching or boxing pose, no hand in front of the face. For the model shot: he sits or stands relaxed, one forearm resting across his body or his hand lightly holding his sleeve cuff, wrist turned so the bracelet faces the camera. "
+          "For the close-up: the forearm rests on his knee or on a dark table, fingers relaxed and slightly open, all five fingers anatomically correct, the bracelet in sharp focus."),
     249: (["model", "close"], "It is a solid rigid BANGLE (a closed gold ring, not a chain): polished gold band with black Roman numerals engraved all around and a few tiny crystals."),
     248: (["model", "close"], "It is a solid rigid gold BANGLE (not a chain) with a hinge; on top sits a black pavé swan figure. The swan must be clearly visible."),
     247: (["model", "close"], "It is a thin gold tennis-style bracelet made of a single row of small clear crystals, with ONE square light-violet/pink stone in a crystal halo in the centre. No brown stones."),
