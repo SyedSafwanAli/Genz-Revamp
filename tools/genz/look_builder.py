@@ -38,7 +38,7 @@ def _slot(ctx, s, pid):
 def gift_row(ctx):
     btns = "".join(
         f'<button class="lb-opt lb-gift-opt{" on" if g["key"] == "none" else ""}" type="button" role="radio" aria-checked="{"true" if g["key"] == "none" else "false"}" '
-        f'data-gift-pick="{g["key"]}" aria-label="{e(g["label"])}{", " + rs(g["price"]) if g["price"] else ""}">'
+        f'data-lb-pack="{g["key"]}" aria-label="{e(g["label"])}{", " + rs(g["price"]) if g["price"] else ""}">'
         + (f'<img src="{ctx.A}{g["img"]}" alt="" width="50" height="50" loading="lazy">' if g["img"] else f'<span class="lb-none">{I["close"]}</span>')
         + '</button>' for g in GIFT)
     return (f'<div class="lb-slot lb-gift"><div class="lb-sel"><span class="lb-label">Gift packaging (optional)</span>'
@@ -79,8 +79,8 @@ def look_builder(ctx, style="bold"):
           <div class="lb-panel">
             <div id="lb-slots">{slots}</div>
             {gift_row(ctx)}
-            <div class="lb-total"><span>Full look</span><span><del id="lb-reg">{rs(reg)}</del><b id="lb-sum">{rs(total)}</b></span></div>
-            <button class="{btn}" type="button" id="lb-all" data-add-many="{ids}">{I["bag"]} Add full look to bag</button>
+            <div class="lb-total"><span id="lb-total-label">Full look</span><span><del id="lb-reg">{rs(reg)}</del><b id="lb-sum">{rs(total)}</b></span></div>
+            <button class="{btn}" type="button" id="lb-all" data-add-set="{ids}" data-pack="none">{I["bag"]} Add full look to bag</button>
           </div>
         </div>
       </div></div>
