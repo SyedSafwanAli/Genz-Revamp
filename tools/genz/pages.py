@@ -268,9 +268,9 @@ def checkout(T, ctx):
           <h2><span class="num">4</span> Payment</h2>
           <div class="pay-opts" role="radiogroup" aria-label="Payment method">
             <label class="pay-opt"><input type="radio" name="payment" value="cod" checked>
-              <span class="po-box"><span class="po-ic">{I["cash"]}</span><span><strong>Cash on Delivery</strong><small>Pay in cash when your order arrives</small></span></span></label>
+              <span class="po-box"><span class="po-ic po-cod">{I["cod"]}</span><span><strong>Cash on Delivery</strong><small>Pay in cash when your order arrives</small></span></span></label>
             <label class="pay-opt"><input type="radio" name="payment" value="easypaisa">
-              <span class="po-box"><span class="po-ic">{I["phone"]}</span><span><strong>EasyPaisa</strong><small>Pay from your EasyPaisa account</small></span></span></label>
+              <span class="po-box"><span class="po-ic po-ep">{I["mwallet"]}</span><span><strong>EasyPaisa</strong><small>Pay from your EasyPaisa account</small></span></span></label>
           </div>
         </section>
         <button class="{T.btn["primary"]} btn-block place" type="submit" id="place-order">Place order · <span data-sum="total">Rs 0</span></button>

@@ -171,6 +171,12 @@ I = {
     "shield": svg('<path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/>', "1.7"),
     "return": svg('<path d="M4 9h11a5 5 0 0 1 0 10H8"/><path d="M8 5L4 9l4 4"/>', "1.7"),
     "gift": svg('<rect x="3" y="8" width="18" height="13" rx="1.5"/><path d="M3 12h18M12 8v13"/><path d="M12 8c-2-3.5-6-3.5-6-1s3 1 6 1c3 0 6 1.5 6-1s-4-2.5-6 1z"/>', "1.7"),
+    "cod": ('<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'
+            '<rect x="1.8" y="5.5" width="20.4" height="13" rx="2.2"/><rect x="4.3" y="8" width="15.4" height="8" rx="1.2" stroke-width="1.1" opacity=".55"/>'
+            '<text x="12" y="14.6" font-size="6.6" font-weight="800" text-anchor="middle" fill="currentColor" stroke="none" font-family="Arial, sans-serif">Rs</text></svg>'),
+    "mwallet": ('<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'
+                '<rect x="5.5" y="2.5" width="11" height="19" rx="2.2"/><path d="M9.5 18.5h3"/>'
+                '<rect x="12" y="8.5" width="9.5" height="7" rx="1.6" fill="#fff"/><path d="M12 11h9.5"/><circle cx="18.6" cy="13.3" r=".9" fill="currentColor" stroke="none"/></svg>'),
     "phone": svg('<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/>', "1.7"),
     "mail": svg('<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>', "1.7"),
     "pin": svg('<path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/>', "1.7"),
