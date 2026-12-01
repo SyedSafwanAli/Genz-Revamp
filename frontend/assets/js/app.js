@@ -526,6 +526,12 @@
     document.addEventListener("click", function (e) { if (!form.contains(e.target)) close(); });
   });
 
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest("[data-seo-more]"); if (!b) return;
+    var g = b.parentNode.querySelector("[data-seo-cards]"), open = g.classList.toggle("collapsed");
+    b.textContent = open ? "Read more ↓" : "Show less ↑"; b.setAttribute("aria-expanded", open ? "false" : "true");
+  });
+
   /* ======================= Shop page ======================= */
   var shopState = { c: "all", q: "", sort: "featured" };
   var FILTER_TESTS = {

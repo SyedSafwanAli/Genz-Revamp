@@ -723,3 +723,42 @@ form.has-live, .sb-inner { position: relative; }
 .sp-empty { padding: 18px 12px; text-align: center; font-size: 13.5px; }
 .sp-empty span { display: block; margin-top: 4px; color: var(--pg-muted); }
 @media (max-width: 699px) { .search-pop { min-width: 0; max-height: 60vh; } }
+
+/* ---------- SEO block: cards layout (overrides the earlier text layout) ---------- */
+.seo-block { padding: 56px 0 64px; background: var(--pg-soft); border-top: 0; }
+.seo-head { text-align: center; max-width: 760px; margin: 0 auto 28px; }
+.seo-head .pg-title { font-size: 30px; line-height: 1.08; margin: 6px 0 0; }
+.seo-lead { margin-top: 12px; color: var(--pg-muted); font-size: 15px; }
+.seo-cards { display: grid; gap: 14px; }
+.seo-card { position: relative; background: #fff; border: 1px solid var(--pg-line); border-radius: var(--pg-radius-lg); padding: 22px 22px 18px; }
+.seo-num { display: inline-grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: var(--pg-ink); color: #fff; font-size: 12px; font-weight: 800; margin-bottom: 12px; }
+html[data-theme="bold"] .seo-num { background: var(--pg-accent); color: var(--pg-ink); }
+html[data-theme="social"] .seo-num { background: var(--pg-accent); }
+.seo-card h3 { margin: 0 0 8px; font-size: 17px; font-weight: 700; line-height: 1.3; }
+.seo-card p { margin: 0 0 8px; font-size: 14px; line-height: 1.65; color: #444; }
+.seo-card ul { margin: 0 0 8px; padding-left: 18px; font-size: 14px; color: #444; }
+.seo-card strong { color: var(--pg-ink); }
+.seo-links-wrap { margin: 28px 0 8px; text-align: center; }
+.seo-links-h { display: block; margin-bottom: 12px; font-size: 12px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--pg-muted); }
+.seo-links { justify-content: center; margin: 0; }
+.seo-links a { background: #fff; }
+.seo-faq { margin-top: 40px; }
+.seo-faq > .pg-title { text-align: center; margin-bottom: 18px; }
+.seo-faq-grid { display: grid; gap: 10px; }
+.seo-faq details { background: #fff; border: 1px solid var(--pg-line) !important; border-radius: var(--pg-radius-lg); padding: 0 18px; align-self: start; }
+.seo-faq summary { padding: 16px 0; }
+.seo-faq details[open] { box-shadow: 0 6px 20px rgba(0,0,0,.05); }
+@media (min-width: 800px) {
+  .seo-head .pg-title { font-size: 40px; }
+  .seo-cards { grid-template-columns: repeat(2, 1fr); gap: 18px; }
+  .seo-faq-grid { grid-template-columns: repeat(2, 1fr); gap: 12px 18px; }
+}
+@media (min-width: 1100px) {
+  .seo-cards:has(> .seo-card:nth-child(3):last-child) { grid-template-columns: repeat(3, 1fr); }
+}
+
+.seo-more { display: none; margin: 14px auto 0; padding: 10px 20px; border-radius: 999px; border: 1.5px solid var(--pg-ink); background: #fff; font-size: 13px; font-weight: 700; }
+@media (max-width: 799px) {
+  .seo-cards.collapsed .seo-card:nth-child(n+3) { display: none; }
+  .seo-more { display: block; }
+}

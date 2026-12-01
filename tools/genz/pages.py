@@ -104,24 +104,39 @@ def faq_html(faq):
 
 
 def seo_block(T, ctx, s, home=False):
-    """Readable SEO copy + FAQ under the products (or at the end of the home page)."""
+    """SEO copy shown as cards (one per <h2> section), category links and a 2-column FAQ."""
     if not s:
         return ""
-    links = ""
-    if home:
-        cats = [("new", "New arrivals"), ("women", "Women"), ("men", "Men"), ("islamic", "Islamic"), ("necklaces", "Necklaces"),
-                ("chains", "Chains"), ("bracelets", "Bracelets"), ("bangles", "Bangles"), ("earrings", "Earrings"), ("under999", "Under Rs 1,000"), ("sale", "Sale")]
-        links = '<nav class="seo-links" aria-label="Shop by category">' + "".join(
-            f'<a href="{ctx.R}shop.html?c={k}">{e(l)}</a>' for k, l in cats) + '</nav>'
-    h2 = f'<h2 class="pg-title sm">{e(s["h2"])}</h2>' if s.get("h2") else ""
-    faq = f'<div class="seo-faq"><h2 class="pg-title sm">Frequently asked questions</h2>{faq_html(s.get("faq", []))}</div>' if s.get("faq") else ""
+    body = s.get("body_html", "")
+    parts = re.split(r"<h2>(.*?)</h2>", body)
+    lead = parts[0].strip()
+    secs = [(parts[i], parts[i + 1].strip()) for i in range(1, len(parts) - 1, 2)]
+    cards = "".join(
+        f'<article class="seo-card"><span class="seo-num">{n:02d}</span><h3>{t}</h3>{c}</article>'
+        for n, (t, c) in enumerate(secs, 1))
+    title = s.get("h2") or ("About this collection" if not home else "About Gen Z Jewellery")
+    cats = [("new", "New arrivals"), ("women", "Women"), ("men", "Men"), ("islamic", "Islamic"), ("necklaces", "Necklaces"),
+            ("chains", "Chains"), ("bracelets", "Bracelets"), ("bangles", "Bangles"), ("earrings", "Earrings"),
+            ("under999", "Under Rs 1,000"), ("sale", "Sale")]
+    links = ('<div class="seo-links-wrap"><span class="seo-links-h">Shop by category</span><nav class="seo-links" aria-label="Shop by category">'
+             + "".join(f'<a href="{ctx.R}shop.html?c={k}">{e(l)}</a>' for k, l in cats) + '</nav></div>')
+    faq = s.get("faq", [])
+    faq_html_ = (f'''<div class="seo-faq">
+          <h2 class="pg-title sm">Frequently asked questions</h2>
+          <div class="seo-faq-grid">{faq_html(faq)}</div>
+        </div>''' if faq else "")
     return f'''
     <section class="seo-block">
       <div class="wrap">
-        <div class="seo-grid">
-          <div class="seo-text prose">{h2}{s.get("body_html", "")}{links}</div>
-          {faq}
-        </div>
+        <header class="seo-head">
+          <span class="pg-kicker">{"Gen Z Jewellery" if home else "Buying guide"}</span>
+          <h2 class="pg-title">{e(title)}</h2>
+          {f'<div class="seo-lead">{lead}</div>' if lead else ""}
+        </header>
+        <div class="seo-cards{" collapsed" if len(secs) > 2 else ""}" data-seo-cards>{cards}</div>
+        {'<button class="seo-more" type="button" data-seo-more aria-expanded="false">Read more ↓</button>' if len(secs) > 2 else ""}
+        {links}
+        {faq_html_}
       </div>
     </section>'''
 
