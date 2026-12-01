@@ -6,6 +6,16 @@
   "trailingSlash": true,
   "redirects": [
     {
+      "source": "/index-v2/",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/index-v3/",
+      "destination": "/v3/",
+      "permanent": true
+    },
+    {
       "source": "/about/",
       "destination": "/about-us/",
       "permanent": true
