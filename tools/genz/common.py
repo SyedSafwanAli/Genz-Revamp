@@ -64,6 +64,8 @@ def _load_products():
         sale, reg = int(pr["price"]) // d, int(pr["regular_price"]) // d
         pid = p["id"]
         img2 = f"img/products/p{pid}-2.webp"
+        worn = [w for w in (f"img/worn/p{pid}-model.webp", f"img/worn/p{pid}-close.webp")
+                if os.path.exists(os.path.join(FRONTEND, "assets", w))]
         cats = {c["slug"] for c in p["categories"]}
         out[pid] = {
             "id": pid,
@@ -76,6 +78,7 @@ def _load_products():
             "img": f"img/products/p{pid}.webp",
             "img2": img2 if os.path.exists(os.path.join(FRONTEND, "assets", img2)) else None,
             "life": LIFESTYLE.get(pid),
+            "worn": worn,
             "cats": sorted(cats),
             "cat_names": [html.unescape(c["name"]) for c in p["categories"]],
             "filters": sorted(k for k, _, slugs in FILTERS if cats & slugs),

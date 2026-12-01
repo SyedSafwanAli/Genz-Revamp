@@ -67,9 +67,9 @@ button { cursor: pointer; border: 0; background: none; padding: 0; }
 .hbtn:hover { background: var(--soft); }
 .count-wrap { position: relative; display: inline-flex; }
 .count {
-  position: absolute; top: -6px; right: -10px; min-width: 19px; height: 19px; padding: 0 5px; border-radius: 10px;
-  background: var(--accent); color: var(--ink); font-size: 11px; font-weight: 700; line-height: 19px; text-align: center;
-  border: 2px solid #fff; box-sizing: content-box;
+  position: absolute; top: -7px; right: -9px; min-width: 18px; height: 18px; padding: 0 4px; border-radius: 9px;
+  background: var(--ink); color: #fff; font-size: 10.5px; font-weight: 700; line-height: 14px; text-align: center;
+  border: 2px solid #fff; box-sizing: border-box; pointer-events: none;
 }
 .count[data-count="0"] { display: none; }
 .count.bump { animation: bump .4s ease; }
@@ -425,6 +425,7 @@ button { cursor: pointer; border: 0; background: none; padding: 0; }
   .h-right .search-bar { padding: 0; width: 230px; }
   .h-right { gap: 8px; }
   .hbtn { flex-direction: row; gap: 8px; font-size: 13.5px; padding: 8px 10px; }
+  .hbtn .count-wrap { margin-right: 7px; }
   .rail { grid-auto-columns: calc((100% - 48px) / 5); margin: 0; padding: 0 0 6px; scroll-padding-inline: 0; }
   .hero h1 { font-size: 120px; }
 }

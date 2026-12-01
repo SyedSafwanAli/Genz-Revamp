@@ -7,6 +7,8 @@ css = ["css/style-v3.css", "css/pages.css"]
 fonts = "https://fonts.googleapis.com/css2?family=Anton&family=Poppins:wght@400;500;600;700&display=swap"
 theme_color = "#0e0e0e"
 btn = {"primary": "btn btn-dark", "secondary": "btn btn-outline", "accent": "btn btn-accent"}
+use_lifestyle = False                       # pastel lifestyle shots belong to design A
+about_img = "img/generated/col-women.webp"
 
 NAV = [("New Arrivals", "shop.html?c=new", ""), ("Women", "shop.html?c=women", ""), ("Men", "shop.html?c=men", ""),
        ("Islamic", "shop.html?c=islamic", ""), ("Under Rs 999", "shop.html?c=under999", ""), ("Sale", "shop.html?c=sale", "hot")]
@@ -15,7 +17,8 @@ NAV = [("New Arrivals", "shop.html?c=new", ""), ("Women", "shop.html?c=women", "
 def card(pid, ctx):
     p = PRODUCTS[pid]
     url = ctx.p(pid)
-    img2 = f'<img class="img-2" src="{ctx.img(p["img2"])}" alt="" width="500" height="600" loading="lazy" decoding="async">' if p["img2"] else ""
+    hover = next((w for w in p["worn"] if w.endswith("-model.webp")), p["img2"])
+    img2 = f'<img class="img-2" src="{ctx.img(hover)}" alt="" width="500" height="600" loading="lazy" decoding="async">' if hover else ""
     badges = ('<span class="badge">Sale</span>' + f'<span class="badge off">-{p["off"]}%</span>') if p["off"] else ""
     reg = f'<del>{rs(p["regular"])}</del>' if p["off"] else ""
     return f'''<article class="card">

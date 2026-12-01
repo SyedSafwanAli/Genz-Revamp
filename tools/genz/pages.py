@@ -75,14 +75,20 @@ def shop(T, ctx):
 def product(T, ctx, pid):
     p = PRODUCTS[pid]
     gallery = [(ctx.img(p["img"]), p["name"])]
+    labels = {"model": " worn by a model", "close": " worn, close-up"}
+    for w in p["worn"]:
+        gallery.append((ctx.img(w), p["name"] + labels["model" if w.endswith("-model.webp") else "close"]))
     if p["img2"]:
         gallery.append((ctx.img(p["img2"]), p["name"] + " — second view"))
-    if p["life"]:
+    if p["life"] and getattr(T, "use_lifestyle", True):
         gallery.append((ctx.img(p["life"]), p["name"] + " worn"))
-    main_img = gallery[0]
     thumbs = "".join(
-        f'<button class="thumb{" on" if i == 0 else ""}" type="button" data-thumb="{src}" aria-label="Show image {i + 1}"><img src="{src}" alt="" width="80" height="96" loading="lazy"></button>'
+        f'<button class="thumb{" on" if i == 0 else ""}" type="button" data-thumb="{i}" aria-label="Show image {i + 1} of {len(gallery)}"><img src="{src}" alt="" width="80" height="100" loading="lazy"></button>'
         for i, (src, _) in enumerate(gallery)) if len(gallery) > 1 else ""
+    slides = "".join(
+        f'<div class="g-slide"><img src="{src}" alt="{e(alt)}" width="800" height="1000"{" fetchpriority=" + chr(34) + "high" + chr(34) if i == 0 else " loading=" + chr(34) + "lazy" + chr(34)}></div>'
+        for i, (src, alt) in enumerate(gallery))
+    dots = "".join(f'<i{" class=" + chr(34) + "on" + chr(34) if i == 0 else ""}></i>' for i in range(len(gallery))) if len(gallery) > 1 else ""
     first_filter = next((k for k in ("women", "men", "islamic", "necklaces", "bracelets", "earrings") if k in p["filters"]), "all")
     cat_label = FILTER_LABEL.get(first_filter, "Shop")
     save = f'<span class="save">Save {rs(p["regular"] - p["price"])} ({p["off"]}%)</span>' if p["off"] else ""
@@ -118,7 +124,9 @@ def product(T, ctx, pid):
     <div class="pdp" data-product="{pid}">
       <div class="gallery{"" if thumbs else " single"}">
         <div class="gallery-main">
-          <img id="gallery-main" src="{main_img[0]}" alt="{e(main_img[1])}" width="800" height="960" fetchpriority="high">
+          <div class="g-track" id="g-track" tabindex="0" aria-label="Product images, swipe for more">{slides}</div>
+          {f'<div class="g-dots" aria-hidden="true">{dots}</div>' if dots else ""}
+          {f'<span class="g-count" id="g-count">1 / {len(gallery)}</span>' if dots else ""}
           {f'<span class="pdp-off">-{p["off"]}%</span>' if p["off"] else ""}
           <button class="pdp-wish" type="button" data-wish="{pid}" aria-pressed="false" aria-label="Save to wishlist">{I["heart"]}</button>
         </div>
@@ -435,7 +443,7 @@ def about(T, ctx):
     text = content("about.html") or ""
     body = f'''
   <div class="about-hero">
-    <img src="{ctx.img("img/generated/look.webp")}" alt="Model wearing Gen Z jewellery" width="800" height="1000">
+    <img src="{ctx.img(getattr(T, "about_img", "img/generated/look.webp"))}" alt="Model wearing Gen Z jewellery" width="800" height="1000">
     <div class="about-hero-text wrap">
       <span class="pg-kicker">Our story</span>
       <h1 class="pg-title">Jewellery for a new generation</h1>

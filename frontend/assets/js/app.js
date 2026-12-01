@@ -250,8 +250,9 @@
       return;
     }
     if (t.hasAttribute("data-thumb")) {
-      var m = $("#gallery-main"); m.src = t.getAttribute("data-thumb");
-      $$(".thumb").forEach(function (x) { x.classList.toggle("on", x === t); }); return;
+      var tr = $("#g-track"), k = +t.getAttribute("data-thumb");
+      if (tr) tr.scrollTo({ left: k * tr.clientWidth, behavior: reduceMotion ? "auto" : "smooth" });
+      return;
     }
     if (t.hasAttribute("data-filter")) { shopState.c = t.getAttribute("data-filter"); shopState.q = ""; return applyShop(true); }
     if (t.hasAttribute("data-tab")) return showTab(t.getAttribute("data-tab"));
@@ -311,6 +312,21 @@
   }
 
   /* ======================= Product page ======================= */
+  var track = $("#g-track");
+  if (track) {
+    var gPaint = function () {
+      var k = Math.round(track.scrollLeft / Math.max(1, track.clientWidth)), n = track.children.length;
+      $$(".thumb").forEach(function (x, j) { x.classList.toggle("on", j === k); });
+      $$(".g-dots i").forEach(function (x, j) { x.classList.toggle("on", j === k); });
+      var c = $("#g-count"); if (c) c.textContent = (k + 1) + " / " + n;
+    };
+    track.addEventListener("scroll", function () { clearTimeout(track._t); track._t = setTimeout(gPaint, 60); }, { passive: true });
+    track.addEventListener("keydown", function (e) {
+      if (e.key === "ArrowRight" || e.key === "ArrowLeft") {
+        e.preventDefault(); track.scrollBy({ left: (e.key === "ArrowRight" ? 1 : -1) * track.clientWidth, behavior: "smooth" });
+      }
+    });
+  }
   var buyRow = $(".buy-row"), sticky = $("#sticky-buy");
   if (buyRow && sticky && "IntersectionObserver" in window) {
     new IntersectionObserver(function (en) {
