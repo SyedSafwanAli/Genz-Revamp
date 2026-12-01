@@ -10,6 +10,7 @@ theme_color = "#ffd9e2"
 btn = {"primary": "btn btn-hot", "secondary": "btn btn-ghost", "accent": "btn btn-ink"}
 use_lifestyle = True
 about_img = "img/generated/hero-v2.webp"
+account_img = "img/generated/reel-1.webp"
 
 NAV = [("New in", "shop.html?c=new"), ("Women", "shop.html?c=women"), ("Men", "shop.html?c=men"),
        ("Islamic", "shop.html?c=islamic"), ("Under 999", "shop.html?c=under999"), ("Earrings", "shop.html?c=earrings"),
@@ -88,7 +89,7 @@ def footer(ctx, page):
     R = ctx.R
     if page.get("minimal"):
         return f'''  <footer class="footer footer-min"><div class="wrap footer-bottom">
-    <span>© 2026 Gen Z Jewellery</span>
+    <span>© 2026 Gen Z Jewellery · Developed by <a href="https://www.thetechio.com/" rel="noopener" target="_blank">The Tech IO</a></span>
     <span><a href="{R}refund-policy.html">Refund policy</a> · <a href="{R}privacy-policy.html">Privacy</a> · <a href="https://wa.me/{STORE["wa"]}">WhatsApp {STORE["phone"]}</a></span>
   </div></footer>'''
     return f'''  <footer class="footer">
@@ -113,6 +114,7 @@ def footer(ctx, page):
       </div>
       <div class="footer-bottom">
         <span>© 2026 Gen Z Jewellery · {STORE["city"]}</span>
+        <span class="dev-credit">Developed by <a href="https://www.thetechio.com/" rel="noopener" target="_blank">The Tech IO</a></span>
         <div class="pay"><span>Cash on Delivery</span><span>EasyPaisa</span></div>
       </div>
     </div>

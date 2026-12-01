@@ -404,41 +404,90 @@ def wishlist(T, ctx):
 
 # ---------------------------------------------------------------- Account
 def account(T, ctx):
+    eye = ('<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'
+           '<path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>')
+    visual = getattr(T, "account_img", "img/generated/col-women.webp")
+
+    def pw(fid, ac):
+        return (f'<div class="pw-wrap"><input id="{fid}" type="password" autocomplete="{ac}" required minlength="6">'
+                f'<button class="pw-eye" type="button" data-pw-toggle="{fid}" aria-label="Show password" aria-pressed="false">{eye}</button></div>')
+
     body = f'''
   <div class="wrap pg">
     {crumbs(ctx, [("My account", None)])}
     <h1 class="sr-only">My account</h1>
-    <div class="auth">
-      <div class="auth-card">
+
+    <section class="acct" id="acct-auth">
+      <div class="acct-visual">
+        <img src="{ctx.img(visual)}" alt="" width="800" height="1000" loading="lazy">
+        <div class="acct-visual-text">
+          <span class="pg-kicker">Gen Z club</span>
+          <h2 class="pg-title">Your jewellery, your account.</h2>
+          <ul class="ticks light">
+            <li>{I["check"]} Track every order in one place</li>
+            <li>{I["check"]} Faster checkout, address saved</li>
+            <li>{I["check"]} Wishlist on all your devices</li>
+            <li>{I["check"]} First to know about new drops</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="acct-card">
         <div class="tabs" role="tablist">
           <button class="tab on" type="button" role="tab" aria-selected="true" aria-controls="tab-login" id="t-login" data-tab="login">Log in</button>
           <button class="tab" type="button" role="tab" aria-selected="false" aria-controls="tab-register" id="t-register" data-tab="register">Create account</button>
         </div>
-        <form class="tab-panel" id="tab-login" role="tabpanel" aria-labelledby="t-login" data-demo-form>
-          <div class="field"><label for="l-user">Phone or email</label><input id="l-user" type="text" autocomplete="username" required></div>
-          <div class="field"><label for="l-pass">Password</label><input id="l-pass" type="password" autocomplete="current-password" required></div>
+
+        <form class="tab-panel" id="tab-login" role="tabpanel" aria-labelledby="t-login" data-acct-form="login" novalidate>
+          <h2 class="acct-h">Welcome back 👋</h2>
+          <p class="acct-sub">Log in with the mobile number you order with.</p>
+          <div class="field"><label for="l-user">Mobile number or email</label><input id="l-user" type="text" autocomplete="username" placeholder="03XX XXXXXXX" required></div>
+          <div class="field"><label for="l-pass">Password</label>{pw("l-pass", "current-password")}</div>
+          <div class="acct-row">
+            <label class="chk"><input type="checkbox" checked> Keep me logged in</label>
+            <button class="link-btn" type="button" data-forgot>Forgot password?</button>
+          </div>
           <button class="{T.btn["primary"]} btn-block" type="submit">Log in</button>
+          <p class="acct-err" data-acct-err hidden></p>
         </form>
-        <form class="tab-panel" id="tab-register" role="tabpanel" aria-labelledby="t-register" data-demo-form hidden>
+
+        <form class="tab-panel" id="tab-register" role="tabpanel" aria-labelledby="t-register" data-acct-form="register" novalidate hidden>
+          <h2 class="acct-h">Join Gen Z ✨</h2>
+          <p class="acct-sub">Takes 20 seconds. No spam, promise.</p>
           <div class="field"><label for="r-name">Full name</label><input id="r-name" type="text" autocomplete="name" required></div>
           <div class="field"><label for="r-phone">Mobile number</label><input id="r-phone" type="tel" autocomplete="tel" placeholder="03XX XXXXXXX" required></div>
           <div class="field"><label for="r-email">Email <span class="opt">(optional)</span></label><input id="r-email" type="email" autocomplete="email"></div>
-          <div class="field"><label for="r-pass">Password</label><input id="r-pass" type="password" autocomplete="new-password" required minlength="6"></div>
+          <div class="field"><label for="r-pass">Password <span class="opt">(6+ characters)</span></label>{pw("r-pass", "new-password")}</div>
           <button class="{T.btn["primary"]} btn-block" type="submit">Create account</button>
+          <p class="acct-err" data-acct-err hidden></p>
         </form>
-        <p class="notice" data-demo-notice hidden>This is a design prototype — log in and sign up will work once the site moves to WordPress.</p>
+
+        <div class="acct-or"><span>or</span></div>
+        <a class="wa-order" href="https://wa.me/{STORE["wa"]}" rel="noopener">{I["wa"]} Need help? WhatsApp us</a>
+        <p class="acct-guest">Just want to order? <a href="shop.html">Check out as a guest</a> — no account needed.</p>
+        <p class="notice" data-demo-notice hidden></p>
       </div>
-      <div class="auth-side">
-        <h2 class="pg-title sm">No account? No problem.</h2>
-        <p>You can check out as a guest with just your phone number. An account lets you:</p>
-        <ul class="ticks">
-          <li>{I["check"]} Track your orders in one place</li>
-          <li>{I["check"]} Check out faster next time</li>
-          <li>{I["check"]} Keep your wishlist on every device</li>
-        </ul>
-        <a class="{T.btn["secondary"]}" href="track-order.html">Track an order</a>
+    </section>
+
+    <section class="my-dash" id="acct-dash" hidden>
+      <div class="dash-head">
+        <div><span class="pg-kicker">My account</span><h2 class="pg-title">Hi, <span data-user-name>there</span>!</h2>
+          <p class="pg-sub" data-user-phone></p></div>
+        <button class="{T.btn["secondary"]}" type="button" data-logout>Log out</button>
       </div>
-    </div>
+      <div class="dash-grid">
+        <div class="dash-card dash-orders">
+          <h3>{I["box"]} Recent order</h3>
+          <div data-dash-order><p class="muted">No orders yet. <a href="shop.html">Start shopping</a></p></div>
+        </div>
+        <a class="dash-card dash-link" href="wishlist.html"><h3>{I["heart"]} Wishlist</h3><p><b data-dash-wish>0</b> saved pieces</p><span class="dash-go">View {I["arrow"]}</span></a>
+        <a class="dash-card dash-link" href="cart.html"><h3>{I["bag"]} Bag</h3><p><b data-dash-bag>0</b> <span data-dash-bag-word>items</span> waiting</p><span class="dash-go">Checkout {I["arrow"]}</span></a>
+        <div class="dash-card"><h3>{I["pin"]} Saved address</h3><p data-dash-addr class="muted">Your address will be saved after your first order.</p></div>
+        <a class="dash-card dash-link" href="track-order.html"><h3>{I["truck"]} Track an order</h3><p>Check where your parcel is.</p><span class="dash-go">Track {I["arrow"]}</span></a>
+        <a class="dash-card dash-link" href="https://wa.me/{STORE["wa"]}" rel="noopener"><h3>{I["wa"]} Help</h3><p>Chat with us on WhatsApp.</p><span class="dash-go">{STORE["phone"]} {I["arrow"]}</span></a>
+      </div>
+      <p class="demo-note">Prototype: this account lives only in your browser. Real accounts will use WooCommerce.</p>
+    </section>
   </div>'''
     return dict(title="My account | Gen Z Jewellery", desc="Log in or create an account.", body=body, cls="page-account", noindex=True)
 

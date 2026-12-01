@@ -576,9 +576,65 @@
     $$("[data-tab]").forEach(function (b) { var on = b.getAttribute("data-tab") === k; b.classList.toggle("on", on); b.setAttribute("aria-selected", on ? "true" : "false"); });
     $$(".tab-panel").forEach(function (p) { p.hidden = p.id !== "tab-" + k; });
   }
-  $$("[data-demo-form]").forEach(function (f) {
-    f.addEventListener("submit", function (e) { e.preventDefault(); var n = $("[data-demo-notice]"); n.hidden = false; n.focus && n.setAttribute("tabindex", "-1"); });
+  /* Account (prototype): demo login stored in this browser */
+  var USER = "genz_user";
+  function paintAccount() {
+    var auth = $("#acct-auth"), dash = $("#acct-dash");
+    if (!auth) return;
+    var u = load(USER, null);
+    auth.hidden = !!u; dash.hidden = !u;
+    if (!u) return;
+    setText2("[data-user-name]", (u.name || "there").split(" ")[0]);
+    setText2("[data-user-phone]", u.phone || "");
+    setText2("[data-dash-wish]", wish.length);
+    var bc = totals().count; setText2("[data-dash-bag]", bc); setText2("[data-dash-bag-word]", bc === 1 ? "item" : "items");
+    var o = load("genz_last_order", null), box = $("[data-dash-order]");
+    if (o && box) {
+      box.innerHTML = '<div class="dash-order"><b>#' + esc(o.number) + '</b><span>' + new Date(o.date).toLocaleDateString("en-PK", { day: "numeric", month: "short", year: "numeric" }) +
+        '</span><span class="dash-status">Order placed</span><b>' + rs(o.total) + '</b></div>' +
+        '<a class="dash-receipt" href="thank-you.html">View receipt</a>';
+      setText2("[data-dash-addr]", o.name + " · " + o.address + ", " + o.city + " · " + o.phone);
+      var a = $("[data-dash-addr]"); if (a) a.classList.remove("muted");
+    }
+  }
+  function setText2(sel, v) { $$(sel).forEach(function (el) { el.textContent = v; }); }
+  $$("[data-acct-form]").forEach(function (f) {
+    f.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var err = $("[data-acct-err]", f), kind = f.getAttribute("data-acct-form"), msg = "";
+      var phoneRe = /^(\+92|0092|0)?3\d{2}[ -]?\d{7}$/, emailRe = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+      if (kind === "login") {
+        var user = $("#l-user").value.trim(), pass = $("#l-pass").value;
+        if (!phoneRe.test(user) && !emailRe.test(user)) msg = "Enter your mobile number (03XX XXXXXXX) or email.";
+        else if (pass.length < 6) msg = "Password must be at least 6 characters.";
+        if (!msg) { var last = load("genz_last_order", null); save(USER, { name: last && last.name || "", phone: user }); }
+      } else {
+        var nm = $("#r-name").value.trim(), ph = $("#r-phone").value.trim(), em = $("#r-email").value.trim(), pw2 = $("#r-pass").value;
+        if (nm.length < 3) msg = "Please enter your full name.";
+        else if (!phoneRe.test(ph)) msg = "Enter a valid mobile number, e.g. 0335 3210988.";
+        else if (em && !emailRe.test(em)) msg = "Enter a valid email or leave it empty.";
+        else if (pw2.length < 6) msg = "Password must be at least 6 characters.";
+        if (!msg) save(USER, { name: nm, phone: ph, email: em });
+      }
+      err.hidden = !msg; err.textContent = msg;
+      if (!msg) { paintAccount(); window.scrollTo(0, 0); }
+    });
   });
+  document.addEventListener("click", function (e) {
+    var t = e.target.closest("[data-pw-toggle],[data-forgot],[data-logout]");
+    if (!t) return;
+    if (t.hasAttribute("data-pw-toggle")) {
+      var inp = document.getElementById(t.getAttribute("data-pw-toggle")), show = inp.type === "password";
+      inp.type = show ? "text" : "password"; t.setAttribute("aria-pressed", show); t.setAttribute("aria-label", show ? "Hide password" : "Show password");
+    } else if (t.hasAttribute("data-forgot")) {
+      var n = $("[data-demo-notice]"); n.hidden = false;
+      n.innerHTML = 'Forgot your password? WhatsApp us at <b>0335 3210988</b> and we\'ll help you reset it. (Prototype: automatic reset comes with WordPress.)';
+    } else if (t.hasAttribute("data-logout")) {
+      try { localStorage.removeItem(USER); } catch (err) {}
+      paintAccount();
+    }
+  });
+  paintAccount();
   var tf = $("#track-form");
   if (tf) tf.addEventListener("submit", function (e) {
     e.preventDefault();
