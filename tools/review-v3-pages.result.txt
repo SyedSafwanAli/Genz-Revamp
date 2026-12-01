@@ -1,0 +1,13 @@
+Found 6 real issues (all generated links/assets resolve correctly, and `app.js` passes syntax checking):
+
+- `frontend/assets/js/app.js:42` — A manually entered negative PDP quantity is accepted and added to the bag, producing negative totals. Fix: normalize `qty` to an integer in `1..9` inside `addToBag()`.
+
+- `frontend/assets/js/app.js:358` — Visiting `thank-you.html` without `genz_last_order` still displays a successful “order placed” confirmation with placeholder values. Fix: redirect to cart/shop or render an explicit “no recent order” state when no stored order exists.
+
+- `tools/genz/theme_bold.py:347` — “Forgot password?” points to `#` and has no handler, so it is a dead interactive link. Fix: remove it until implemented or replace it with a prototype notice/action.
+
+- `tools/genz/pages.py:334` — Account page has no `<h1>`, leaving the main landmark without a primary page heading. Fix: add a visible or visually-hidden `<h1>My account</h1>` before the auth tabs.
+
+- `tools/genz/pages.py:163` — Product meta descriptions double-escape entities from source content (for example, rendered metadata contains literal `&amp;`). Fix: HTML-unescape the stripped short description before passing it to `doc()` / JSON-LD.
+
+- `tools/genz/pages.py:95` — Product JSON-LD and Open Graph image values are relative paths, which are invalid/unreliable for crawlers and social scrapers. Fix: generate fully qualified production URLs for `image`, `og:image`, breadcrumb items, and offer/product URLs.

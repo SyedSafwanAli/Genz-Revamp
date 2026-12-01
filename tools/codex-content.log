@@ -1,0 +1,1030 @@
+OpenAI Codex v0.169.0
+--------
+workdir: c:\xampp\htdocs\Genz-Revamp
+model: gpt-5.6-terra
+provider: openai
+approval: never
+sandbox: workspace-write [workdir, /tmp, $TMPDIR]
+reasoning effort: low
+reasoning summaries: none
+session id: 01a23128-58ff-7932-b416-20af854a5f38
+--------
+user
+# Task: clean up the live site's page content into HTML fragments
+
+Input: the raw WordPress page HTML in `tools/data/live-pages/` (about-us, contact-us, privacy-policy, refund-policy, track-your-orders), downloaded from genzjewellery.com.
+
+Output: one clean HTML fragment per page in `tools/content/`, named `about.html`, `contact.html`, `privacy.html`, `refund.html`, `track-faq.html`. Do not edit any other file.
+
+Rules:
+- Keep the owner's wording. Do NOT invent, add or "improve" facts, numbers, promises or policies. You may fix obvious typos ("requesst") and broken characters (mojibake such as "�" that should be an en dash, em dash or apostrophe).
+- Fragment only: no <html>, <head>, <body>, no inline styles, no classes except those listed below, no scripts, no page builder wrappers, no images, no forms, no buttons, no social icon widgets.
+- Use only: <h2>, <h3>, <p>, <ul>, <ol>, <li>, <strong>, <em>, <a href="...">, <section class="block">.
+- Wrap each top-level section (each numbered policy section, each about-page section) in <section class="block">.
+- Drop the page's own top title (the page template prints it) and the "Last updated" line goes in a first <p class="updated"> (allowed class) if present.
+- Emails as mailto: links, phone numbers as tel: links (+923353210988 format).
+- about.html: keep the story, the four "What We Stand For" principles as <h3> + <p> each, the "Made for..." section and its bullet list. Drop the "Shop Now" call to action.
+- contact.html: only the contact details (address, email, phone, opening time) as a <ul class="contact-list"> (allowed class), one <li> each with a <strong> label. Drop the form.
+- track-faq.html: the page has FAQ content (also inside a JSON-LD script). Output ONLY the questions and answers as a list of <details><summary>Question</summary><p>Answer</p></details> (allowed tags here). Drop the JSON-LD and the tracking form.
+
+When finished, print a short list of anything inconsistent you noticed between the pages (for example different email addresses or different delivery times), quoting each.
+
+codex
+I’ll extract only the permitted content from the downloaded page HTML and write the five requested fragments, then cross-check wording for inconsistencies.
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command 'Get-ChildItem tools/data/live-pages -File | Select-Object Name,Length; rg -n -i "Last updated|What We Stand For|Made for|email|mailto|Delivery|FAQ|Frequently|Contact|Address|Phone|Opening|Return|Refund|Privacy|Track" tools/data/live-pages' in C:\xampp\htdocs\Genz-Revamp
+ succeeded in 507ms:
+
+tools/data/live-pages\about-us.html:3:<div class="et_pb_column_11 et_pb_column et-last-child et_flex_column et_pb_css_mix_blend_mode_passthrough et_flex_column_24_24 et_flex_column_24_24_tablet et_flex_column_24_24_phone">
+tools/data/live-pages\about-us.html:12:<div class="et_pb_column_12 et_pb_column et-last-child et_flex_column et_pb_css_mix_blend_mode_passthrough et_flex_column_24_24 et_flex_column_24_24_tablet et_flex_column_24_24_phone">
+tools/data/live-pages\about-us.html:24:<div class="et_pb_column_13 et_pb_column et-last-child et_flex_column et_pb_css_mix_blend_mode_passthrough et_flex_column_24_24 et_flex_column_24_24_tablet et_flex_column_24_24_phone">
+tools/data/live-pages\about-us.html:25:<div class="et_pb_text_10 et_pb_text et_pb_bg_layout_light et_pb_module et_flex_module"><div class="et_pb_text_inner"><h2 style="font-size:2rem;font-weight:700;color:#1a1a1a;text-align:center;margin:0 0 12px;">What We Stand For</h2>
+tools/data/live-pages\about-us.html:67:<p style="font-size:0.92rem;line-height:1.85;color:#4a4a4a;margin:0;">Every order is gift-wrapped, quality-checked, and dispatched within 24 hours. Standard delivery reaches you in 3–5 business days anywhere across Pakistan.</p>
+tools/data/live-pages\about-us.html:76:<div class="et_pb_column_18 et_pb_column et-last-child et_flex_column et_pb_css_mix_blend_mode_passthrough et_flex_column_24_24 et_flex_column_24_24_tablet et_flex_column_24_24_phone">
+tools/data/live-pages\about-us.html:77:<div class="et_pb_text_15 et_pb_text et_pb_bg_layout_light et_pb_module et_flex_module"><div class="et_pb_text_inner"><h2 style="font-size:2rem;font-weight:700;color:#1a1a1a;margin-bottom:20px;">Made for the Modern Pakistani Woman</h2>
+tools/data/live-pages\about-us.html:82:<li>7-day hassle-free returns</li>
+tools/data/live-pages\about-us.html:93:<div class="et_pb_column_19 et_pb_column et-last-child et_flex_column et_pb_css_mix_blend_mode_passthrough et_flex_column_24_24 et_flex_column_24_24_tablet et_flex_column_24_24_phone">
+tools/data/live-pages\track-your-orders.html:3:<div class="et_pb_column_4 et_pb_column et-last-child et_flex_column et_pb_css_mix_blend_mode_passthrough et_flex_column_24_24 et_flex_column_24_24_tablet et_flex_column_24_24_phone">
+tools/data/live-pages\track-your-orders.html:4:<div class="et_pb_text_4 et_pb_text et_pb_bg_layout_light et_pb_module et_flex_module"><div class="et_pb_text_inner"><p>Track Your Orders</p>
+tools/data/live-pages\track-your-orders.html:12:<div class="et_pb_column_5 et_pb_column et-last-child et_flex_column et_pb_css_mix_blend_mode_passthrough et_flex_column_24_24 et_flex_column_24_24_tablet et_flex_column_24_24_phone">
+tools/data/live-pages\track-your-orders.html:13:<div class="et_pb_code_0 et_pb_code et_pb_module"><div class="et_pb_code_inner"><script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://genzjewellery.com/"},{"@type":"ListItem","position":2,"name":"Track Your Order","item":"https://genzjewellery.com/track-your-orders/"}]}</script>
+tools/data/live-pages\track-your-orders.html:14:<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How do I track my order?","acceptedAnswer":{"@type":"Answer","text":"Enter your Order ID and the billing email address you used at checkout. Your Order ID can be found in your order confirmation email, prefixed with a # symbol (e.g. #1042)."}},{"@type":"Question","name":"How long does delivery take?","acceptedAnswer":{"@type":"Answer","text":"Orders are typically processed within 1–2 business days and delivered within 3–7 business days depending on your location. Express shipping options are available at checkout."}},{"@type":"Question","name":"What does \"Processing\" mean?","acceptedAnswer":{"@type":"Answer","text":"Processing means we have confirmed your payment and our team is carefully preparing and packaging your jewellery. This stage usually takes 1–2 business days before dispatch."}},{"@type":"Question","name":"Can I change or cancel my order?","acceptedAnswer":{"@type":"Answer","text":"Orders can be modified or cancelled within 2 hours of being placed. Please contact our support team immediately with your Order ID. Once processing begins, changes may not be possible."}},{"@type":"Question","name":"What if I entered the wrong shipping address?","acceptedAnswer":{"@type":"Answer","text":"Contact us as soon as possible with your Order ID and the correct address. If the order has not yet been dispatched we can update it at no extra charge."}}]}</script>
+tools/data/live-pages\track-your-orders.html:15:	<div class="wzp-ot" data-wzp-module="order-tracking">
+tools/data/live-pages\track-your-orders.html:26:						<h2 class="wzp-ot__form-title">Track Your Order</h2>
+tools/data/live-pages\track-your-orders.html:27:						<p class="wzp-ot__form-lead">Enter your Order ID and billing email to get real-time updates on your shipment.</p>
+tools/data/live-pages\track-your-orders.html:31:					<form class="wzp-ot__form" method="GET" action="https://genzjewellery.com/track-your-orders/">
+tools/data/live-pages\track-your-orders.html:55:								<label class="wzp-ot__label" for="wzp-ot-email">
+tools/data/live-pages\track-your-orders.html:56:									Billing Email								</label>
+tools/data/live-pages\track-your-orders.html:61:									<input type="email"
+tools/data/live-pages\track-your-orders.html:62:									       id="wzp-ot-email"
+tools/data/live-pages\track-your-orders.html:63:									       name="billing_email"
+tools/data/live-pages\track-your-orders.html:65:									       placeholder="you@email.com"
+tools/data/live-pages\track-your-orders.html:68:									       autocomplete="email">
+tools/data/live-pages\track-your-orders.html:70:								<span class="wzp-ot__hint">Email used when placing the order</span>
+tools/data/live-pages\track-your-orders.html:77:							Track My Order						</button>
+tools/data/live-pages\track-your-orders.html:109:							<strong>Easy Returns</strong>
+tools/data/live-pages\track-your-orders.html:118:			<!-- ── FAQ (always visible — SEO) ────────────────────────────────── -->
+tools/data/live-pages\track-your-orders.html:119:			<section class="wzp-ot__faq" aria-labelledby="wzp-ot-faq-heading">
+tools/data/live-pages\track-your-orders.html:120:				<div class="wzp-ot__faq-inner">
+tools/data/live-pages\track-your-orders.html:121:					<h2 class="wzp-ot__faq-heading" id="wzp-ot-faq-heading">
+tools/data/live-pages\track-your-orders.html:122:						Frequently Asked Questions					</h2>
+tools/data/live-pages\track-your-orders.html:123:					<div class="wzp-ot__faq-list">
+tools/data/live-pages\track-your-orders.html:124:												<details class="wzp-ot__faq-item">
+tools/data/live-pages\track-your-orders.html:125:							<summary class="wzp-ot__faq-q">
+tools/data/live-pages\track-your-orders.html:126:								<span>How do I track my order?</span>
+tools/data/live-pages\track-your-orders.html:127:								<span class="wzp-ot__faq-chevron" aria-hidden="true">
+tools/data/live-pages\track-your-orders.html:131:							<div class="wzp-ot__faq-a">
+tools/data/live-pages\track-your-orders.html:132:								Enter your Order ID and the billing email address you used at checkout. Your Order ID can be found in your order confirmation email, prefixed with a # symbol (e.g. #1042).							</div>
+tools/data/live-pages\track-your-orders.html:134:												<details class="wzp-ot__faq-item">
+tools/data/live-pages\track-your-orders.html:135:							<summary class="wzp-ot__faq-q">
+tools/data/live-pages\track-your-orders.html:136:								<span>How long does delivery take?</span>
+tools/data/live-pages\track-your-orders.html:137:								<span class="wzp-ot__faq-chevron" aria-hidden="true">
+tools/data/live-pages\track-your-orders.html:141:							<div class="wzp-ot__faq-a">
+tools/data/live-pages\track-your-orders.html:144:												<details class="wzp-ot__faq-item">
+tools/data/live-pages\track-your-orders.html:145:							<summary class="wzp-ot__faq-q">
+tools/data/live-pages\track-your-orders.html:147:								<span class="wzp-ot__faq-chevron" aria-hidden="true">
+tools/data/live-pages\track-your-orders.html:151:							<div class="wzp-ot__faq-a">
+tools/data/live-pages\track-your-orders.html:154:												<details class="wzp-ot__faq-item">
+tools/data/live-pages\track-your-orders.html:155:							<summary class="wzp-ot__faq-q">
+tools/data/live-pages\track-your-orders.html:157:								<span class="wzp-ot__faq-chevron" aria-hidden="true">
+tools/data/live-pages\track-your-orders.html:161:							<div class="wzp-ot__faq-a">
+tools/data/live-pages\track-your-orders.html:162:								Orders can be modified or cancelled within 2 hours of being placed. Please contact our support team immediately with your Order ID. Once processing begins, changes may not be possible.							</div>
+tools/data/live-pages\track-your-orders.html:164:												<details class="wzp-ot__faq-item">
+tools/data/live-pages\track-your-orders.html:165:							<summary class="wzp-ot__faq-q">
+tools/data/live-pages\track-your-orders.html:166:								<span>What if I entered the wrong shipping address?</span>
+tools/data/live-pages\track-your-orders.html:167:								<span class="wzp-ot__faq-chevron" aria-hidden="true">
+tools/data/live-pages\track-your-orders.html:171:							<div class="wzp-ot__faq-a">
+tools/data/live-pages\track-your-orders.html:172:								Contact us as soon as possible with your Order ID and the correct address. If the order has not yet been dispatched we can update it at no extra charge.							</div>
+tools/data/live-pages\privacy-policy.html:4:<div class="et_pb_column_2 et_pb_column et-last-child et_flex_column et_pb_css_mix_blend_mode_passthrough et_flex_column_24_24 et_flex_column_24_24_tablet et_flex_column_24_24_phone">
+tools/data/live-pages\privacy-policy.html:5:<div class="et_pb_text_2 et_pb_text et_pb_bg_layout_light et_pb_module et_flex_module"><div class="et_pb_text_inner"><p>Privacy Policy</p>
+tools/data/live-pages\privacy-policy.html:13:<div class="et_pb_column_3 et_pb_column et-last-child et_flex_column et_pb_css_mix_blend_mode_passthrough et_flex_column_24_24 et_flex_column_24_24_tablet et_flex_column_24_24_phone">
+tools/data/live-pages\privacy-policy.html:15:<p style="color:#6b7280;font-size:0.9375rem;margin-bottom:2.5rem;">Last updated: April 18, 2026</p>
+tools/data/live-pages\privacy-policy.html:17:<p>Welcome to <strong>Genz Jewellery</strong> ("we", "us", or "our"). We are committed to protecting your personal information and your right to privacy. This Privacy Policy explains how we collect, use, and safeguard your data when you visit <strong>genzjewellery.com</strong> or make a purchase from us. Please read it carefully. By using our website you agree to the practices described in this policy.</p>
+tools/data/live-pages\privacy-policy.html:22:<li><strong>Account &amp; Order Data</strong> — name, billing &amp; shipping address, email address, phone number, and payment details when you place an order.</li>
+tools/data/live-pages\privacy-policy.html:23:<li><strong>Communications</strong> — messages you send us via contact forms, email, or social media.</li>
+tools/data/live-pages\privacy-policy.html:24:<li><strong>Newsletter Subscription</strong> — your email address when you subscribe to our mailing list.</li>
+tools/data/live-pages\privacy-policy.html:29:<li><strong>Cookies &amp; Tracking</strong> — session cookies, preference cookies, and analytics cookies (see Section 5).</li>
+tools/data/live-pages\privacy-policy.html:30:<li><strong>IP Address</strong> — used for fraud prevention and geographic analytics.</li>
+tools/data/live-pages\privacy-policy.html:35:<li>Process and fulfill your orders, including payment and delivery.</li>
+tools/data/live-pages\privacy-policy.html:38:<li>Send promotional emails and offers — only if you have opted in.</li>
+tools/data/live-pages\privacy-policy.html:47:<li><strong>Shipping &amp; Logistics Partners</strong> — to deliver your order to your address.</li>
+tools/data/live-pages\privacy-policy.html:48:<li><strong>Email Service Providers</strong> — to send transactional and marketing emails.</li>
+tools/data/live-pages\privacy-policy.html:73:<li><strong>Withdraw Consent</strong> — unsubscribe from marketing emails at any time via the link in any email.</li>
+tools/data/live-pages\privacy-policy.html:75:<p>To exercise any of these rights, email us at <a href="mailto:genzjewellery.official@gmail.com" style="color:#c9a96e;">genzjewellery.official@gmail.com</a>.</p>
+tools/data/live-pages\privacy-policy.html:77:<p>Our website may contain links to third-party websites (such as social media platforms). We are not responsible for the privacy practices of those sites and encourage you to review their policies separately.</p>
+tools/data/live-pages\privacy-policy.html:78:<h2 style="font-size:1.25rem;font-weight:700;margin:2rem 0 0.75rem;">10. Children's Privacy</h2>
+tools/data/live-pages\privacy-policy.html:79:<p>Our website is not directed at children under the age of 13. We do not knowingly collect personal data from children. If you believe we have inadvertently collected such information, please contact us immediately.</p>
+tools/data/live-pages\privacy-policy.html:81:<p>We may update this Privacy Policy from time to time to reflect changes in our practices or legal requirements. The updated version will be published on this page with a revised "Last updated" date. We encourage you to review this page periodically.</p>
+tools/data/live-pages\privacy-policy.html:82:<h2 style="font-size:1.25rem;font-weight:700;margin:2rem 0 0.75rem;">12. Contact Us</h2>
+tools/data/live-pages\privacy-policy.html:83:<p>If you have any questions, concerns, or requests regarding this Privacy Policy, please contact us:</p>
+tools/data/live-pages\privacy-policy.html:86:<li><strong>Email:</strong> <a href="mailto:genzjewellery.official@gmail.com" style="color:#c9a96e;">genzjewellery.official@gmail.com</a></li>
+tools/data/live-pages\refund-policy.html:4:<div class="et_pb_column_0 et_pb_column et-last-child et_flex_column et_pb_css_mix_blend_mode_passthrough et_flex_column_24_24 et_flex_column_24_24_tablet et_flex_column_24_24_phone">
+tools/data/live-pages\refund-policy.html:5:<div class="et_pb_text_0 et_pb_text et_pb_bg_layout_light et_pb_module et_flex_module"><div class="et_pb_text_inner"><p>Refund Policy</p>
+tools/data/live-pages\refund-policy.html:13:<div class="et_pb_column_1 et_pb_column et-last-child et_flex_column et_pb_css_mix_blend_mode_passthrough et_flex_column_24_24 et_flex_column_24_24_tablet et_flex_column_24_24_phone">
+tools/data/live-pages\refund-policy.html:15:<p style="color:#6b7280;font-size:0.9375rem;margin-bottom:2.5rem;">Last updated: April 18, 2026</p>
+tools/data/live-pages\refund-policy.html:16:<p>At <strong>Genz Jewellery</strong>, every piece is crafted with care and quality is our top priority. If you are not completely satisfied with your purchase, we are here to help. Please read our Refund &amp; Return Policy carefully before making a purchase.</p>
+tools/data/live-pages\refund-policy.html:17:<h2 style="font-size:1.25rem;font-weight:700;margin:2rem 0 0.75rem;">1. Return Eligibility</h2>
+tools/data/live-pages\refund-policy.html:18:<p>We accept returns under the following conditions:</p>
+tools/data/live-pages\refund-policy.html:20:<li>The return request is made within <strong>7 days</strong> of receiving your order.</li>
+tools/data/live-pages\refund-policy.html:22:<li>The item is returned in its <strong>original packaging</strong> with all tags intact.</li>
+tools/data/live-pages\refund-policy.html:23:<li>A valid <strong>proof of purchase</strong> (order ID or confirmation email) is provided.</li>
+tools/data/live-pages\refund-policy.html:25:<h2 style="font-size:1.25rem;font-weight:700;margin:2rem 0 0.75rem;">2. Non-Returnable Items</h2>
+tools/data/live-pages\refund-policy.html:26:<p>The following items are <strong>not eligible</strong> for return or refund:</p>
+tools/data/live-pages\refund-policy.html:31:<li>Items damaged due to misuse, improper care, or accidents after delivery.</li>
+tools/data/live-pages\refund-policy.html:35:<p>If you receive a damaged, defective, or incorrect item, please contact us within <strong>48 hours</strong> of delivery at <a href="mailto:genzjewellery.official@gmail.com" style="color:#c9a96e;">genzjewellery.official@gmail.com</a> with:</p>
+tools/data/live-pages\refund-policy.html:41:<p>We will arrange a <strong>free replacement or full refund</strong> depending on stock availability and your preference.</p>
+tools/data/live-pages\refund-policy.html:42:<h2 style="font-size:1.25rem;font-weight:700;margin:2rem 0 0.75rem;">4. How to Initiate a Return</h2>
+tools/data/live-pages\refund-policy.html:43:<p>To start a return, follow these steps:</p>
+tools/data/live-pages\refund-policy.html:45:<li>Email us at <a href="mailto:genzjewellery.official@gmail.com" style="color:#c9a96e;">genzjewellery.official@gmail.com</a> with your order ID and reason for return.</li>
+tools/data/live-pages\refund-policy.html:47:<li>Once approved, securely pack the item and ship it to the address provided by our team.</li>
+tools/data/live-pages\refund-policy.html:48:<li>Share the tracking number with us after dispatch.</li>
+tools/data/live-pages\refund-policy.html:50:<p><strong>Note:</strong> Return shipping costs are borne by the customer unless the return is due to a defect or our error.</p>
+tools/data/live-pages\refund-policy.html:51:<h2 style="font-size:1.25rem;font-weight:700;margin:2rem 0 0.75rem;">5. Refund Process</h2>
+tools/data/live-pages\refund-policy.html:52:<p>Once we receive and inspect the returned item, we will notify you via email. If approved:</p>
+tools/data/live-pages\refund-policy.html:54:<li>Refunds are processed within <strong>5–7 business days</strong> of approval.</li>
+tools/data/live-pages\refund-policy.html:55:<li>The refund will be credited to your <strong>original payment method</strong>.</li>
+tools/data/live-pages\refund-policy.html:57:<li>Original shipping charges are <strong>non-refundable</strong> unless the return is due to our error.</li>
+tools/data/live-pages\refund-policy.html:60:<p>We offer exchanges for a different size or style of the same item, subject to availability. To request an exchange, follow the same process as a return (Section 4) and mention "Exchange" in your email. If the replacement item has a different price:</p>
+tools/data/live-pages\refund-policy.html:63:<li>If it costs less — the difference will be refunded to your original payment method.</li>
+tools/data/live-pages\refund-policy.html:66:<p>Orders can be cancelled within <strong>2 hours</strong> of placement for a full refund. Once an order moves to "Processing" or has been dispatched, it cannot be cancelled. To cancel, email us immediately at <a href="mailto:genzjewellery.official@gmail.com" style="color:#c9a96e;">genzjewellery.official@gmail.com</a> with your order ID.</p>
+tools/data/live-pages\refund-policy.html:68:<p>All Genz Jewellery pieces come with a <strong>30-day craftsmanship warranty</strong> covering manufacturing defects. This warranty does not cover normal wear and tear, tarnishing due to exposure to chemicals (perfumes, lotions, saltwater), or physical damage. For warranty claims, contact us with your order ID and photos of the issue.</p>
+tools/data/live-pages\refund-policy.html:69:<h2 style="font-size:1.25rem;font-weight:700;margin:2rem 0 0.75rem;">9. Contact Us</h2>
+tools/data/live-pages\refund-policy.html:72:<li><strong>Email:</strong> <a href="mailto:genzjewellery.official@gmail.com" style="color:#c9a96e;">genzjewellery.official@gmail.com</a></li>
+tools/data/live-pages\contact-us.html:3:<div class="et_pb_column_6 et_pb_column et-last-child et_flex_column et_pb_css_mix_blend_mode_passthrough et_flex_column_24_24 et_flex_column_24_24_tablet et_flex_column_24_24_phone">
+tools/data/live-pages\contact-us.html:4:<div class="et_pb_text_5 et_pb_text et_pb_bg_layout_light et_pb_module et_flex_module"><div class="et_pb_text_inner"><p>Contact Us</p>
+tools/data/live-pages\contact-us.html:12:<div class="et_pb_column_7 et_pb_column et_flex_column et_pb_css_mix_blend_mode_passthrough et_flex_column_3_5 et_flex_column_3_5_tablet et_flex_column_24_24_phone">
+tools/data/live-pages\contact-us.html:18:<div class="et_pb_column_8 et_pb_column et-last-child et_flex_column et_pb_column_empty et_pb_css_mix_blend_mode_passthrough et_flex_column_2_5 et_flex_column_2_5_tablet et_flex_column_24_24_phone"></div>
+tools/data/live-pages\contact-us.html:22:<div class="et_pb_column_9 et_pb_column et_flex_column et_pb_css_mix_blend_mode_passthrough et_flex_column_3_5 et_flex_column_3_5_tablet et_flex_column_24_24_phone">
+tools/data/live-pages\contact-us.html:23:<div class="et_pb_contact_form_0 et_pb_contact_form_container clearfix et_pb_module et_flex_module" data-form_unique_num="0" data-form_unique_id="277a6801-7fc5-42b7-827b-d4a89756a37d" id="et_pb_contact_form_277a6801-7fc5-42b7-827b-d4a89756a37d"><div class="et-pb-contact-message"></div><div class="et_pb_contact"><form class="et_pb_contact_form et_flex_module" method="post" action="https://genzjewellery.com/wp-json/wp/v2/pages?include=439,435,422,415,412&#038;_fields=id,slug,title,content">
+tools/data/live-pages\contact-us.html:24:<div class="et_pb_contact_field_0 et_pb_contact_field et_pb_module et_flex_module et_flex_column_12_24 et_flex_column_12_24_tablet et_flex_column_12_24_phone" data-id="name" data-type="input"><label class="et_pb_contact_form_label" for="et_pb_contact_0_name_0">Name</label><input type="text" name="et_pb_contact_0_name_0" id="et_pb_contact_0_name_0" class="input" data-required_mark="required" data-field_type="input" data-original_id="name" placeholder="Name" title="" value="" /></div>
+tools/data/live-pages\contact-us.html:26:<div class="et_pb_contact_field_1 et_pb_contact_field et_pb_module et_flex_module et_flex_column_12_24 et_flex_column_12_24_tablet et_flex_column_12_24_phone" data-id="email" data-type="email"><label class="et_pb_contact_form_label" for="et_pb_contact_0_email_1">Email Address</label><input type="text" name="et_pb_contact_0_email_1" id="et_pb_contact_0_email_1" class="input" data-required_mark="required" data-field_type="email" data-original_id="email" placeholder="Email Address" title="" value="" /></div>
+tools/data/live-pages\contact-us.html:28:<div class="et_pb_contact_field_2 et_pb_contact_field et_pb_module et_flex_module et_flex_column_24_24 et_flex_column_24_24_tablet et_flex_column_24_24_phone" data-id="phone" data-type="input"><label class="et_pb_contact_form_label" for="et_pb_contact_0_phone_2">Phone Number</label><input type="text" name="et_pb_contact_0_phone_2" id="et_pb_contact_0_phone_2" class="input" data-required_mark="required" data-field_type="input" data-original_id="phone" placeholder="Phone Number" pattern="[0-9\s\-]*" title="Only numbers allowed." value="" /></div>
+tools/data/live-pages\contact-us.html:30:<div class="et_pb_contact_field_3 et_pb_contact_field et_pb_module et_flex_module et_flex_column_24_24 et_flex_column_24_24_tablet et_flex_column_24_24_phone" data-id="message" data-type="text"><label class="et_pb_contact_form_label" for="et_pb_contact_0_message_3">Message</label><textarea name="et_pb_contact_0_message_3" id="et_pb_contact_0_message_3" class="et_pb_contact_message input" data-required_mark="required" data-field_type="text" data-original_id="message" placeholder="Message"></textarea></div>
+tools/data/live-pages\contact-us.html:31:<input type="hidden" name="et_pb_contactform_submit_277a6801-7fc5-42b7-827b-d4a89756a37d" value="et_contact_proccess" /><div class="et_contact_bottom_container"><div class="et_pb_button_wrapper"><button type="submit" name="et_builder_submit_button" class="et_pb_button et_pb_contact_submit" data-icon="$">Send Now</button></div></div><input type="hidden" id="_wpnonce-et-pb-contact-form-submitted-277a6801-7fc5-42b7-827b-d4a89756a37d" name="_wpnonce-et-pb-contact-form-submitted-277a6801-7fc5-42b7-827b-d4a89756a37d" value="ff5ae76ca2" /><input type="hidden" name="_wp_http_referer" value="/wp-json/wp/v2/pages?include=439%2C435%2C422%2C415%2C412&#038;_fields=id%2Cslug%2Ctitle%2Ccontent" /></form></div></div>
+tools/data/live-pages\contact-us.html:34:<div class="et_pb_column_10 et_pb_column et-last-child et_flex_column et_pb_css_mix_blend_mode_passthrough et_flex_column_2_5 et_flex_column_2_5_tablet et_flex_column_24_24_phone">
+tools/data/live-pages\contact-us.html:35:<div class="et_pb_text_7 et_pb_text et_pb_bg_layout_light et_pb_module et_flex_module"><div class="et_pb_text_inner"><p><strong>Address:</strong> <span>Karachi, Sindh, Pakistan</span><br /><strong>Email: </strong><a href="mailto:admin@genzjewellery.com">admin@genzjewellery.com</a><br /><strong>Call Us: </strong><a href="tel:%20+92 335 321 0988">+92 335 321 0988</a><br /><strong>Opening time:</strong> <span>Our store is open for shopping &amp; exchanges daily 24/7.</span></p>
+Name                   Length
+----                   ------
+about-us.html           10737
+contact-us.html          6783
+privacy-policy.html      8612
+refund-policy.html       6642
+track-your-orders.html  11481
+
+
+
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command 'Get-Content tools/data/live-pages/about-us.html; Get-Content tools/data/live-pages/privacy-policy.html; Get-Content tools/data/live-pages/refund-policy.html; Get-Content tools/data/live-pages/track-your-orders.html | Select-Object -Skip 118 -First 58' in C:\xampp\htdocs\Genz-Revamp
+ succeeded in 237ms:
+<div class="et_pb_section_8 et_pb_section et_section_regular et_flex_section">
+<div class="et_pb_row_9 et_pb_row et_flex_row">
+<div class="et_pb_column_11 et_pb_column et-last-child et_flex_column et_pb_css_mix_blend_mode_passthrough et_flex_column_24_24 et_flex_column_24_24_tablet et_flex_column_24_24_phone">
+<div class="et_pb_text_8 et_pb_text et_pb_bg_layout_light et_pb_module et_flex_module"><div class="et_pb_text_inner"><p>About Us</p>
+</div></div>
+</div>
+</div>
+</div>
+
+<div class="et_pb_section_9 et_pb_section et_section_regular et_flex_section">
+<div class="et_pb_row_10 et_pb_row et_flex_row">
+<div class="et_pb_column_12 et_pb_column et-last-child et_flex_column et_pb_css_mix_blend_mode_passthrough et_flex_column_24_24 et_flex_column_24_24_tablet et_flex_column_24_24_phone">
+<div class="et_pb_text_9 et_pb_text et_pb_bg_layout_light et_pb_module et_flex_module"><div class="et_pb_text_inner"><h2 style="font-size:2rem;font-weight:700;color:#1a1a1a;margin-bottom:20px;">Our Story</h2>
+<p style="font-size:1.05rem;line-height:1.9;color:#4a4a4a;margin-bottom:16px;">Genz Jewellery was born out of a simple belief: every woman deserves to feel extraordinary â€” without spending a fortune. Founded in Karachi, Pakistan, we set out to design jewellery that bridges the gap between fine craftsmanship and everyday affordability.</p>
+<p style="font-size:1.05rem;line-height:1.9;color:#4a4a4a;margin-bottom:16px;">What started as a small passion project quickly grew into a full collection â€” from delicate everyday rings to statement necklaces worn at the grandest occasions. Each piece is thoughtfully designed by our in-house team, inspired by modern minimalism, South Asian heritage, and the bold spirit of a new generation.</p>
+<p style="font-size:1.05rem;line-height:1.9;color:#4a4a4a;">Today, Genz Jewellery ships across Pakistan, making premium-quality accessories accessible to every woman who refuses to compromise on style.</p>
+</div></div>
+</div>
+</div>
+</div>
+
+<div class="et_pb_section_10 et_pb_section et_section_regular et_flex_section">
+<div class="et_pb_row_11 et_pb_row et_flex_row">
+<div class="et_pb_column_13 et_pb_column et-last-child et_flex_column et_pb_css_mix_blend_mode_passthrough et_flex_column_24_24 et_flex_column_24_24_tablet et_flex_column_24_24_phone">
+<div class="et_pb_text_10 et_pb_text et_pb_bg_layout_light et_pb_module et_flex_module"><div class="et_pb_text_inner"><h2 style="font-size:2rem;font-weight:700;color:#1a1a1a;text-align:center;margin:0 0 12px;">What We Stand For</h2>
+<p style="font-size:1rem;color:#4a4a4a;text-align:center;max-width:520px;margin:0 auto;">Four principles that guide everything â€” from the metals we choose to the way we pack your order.</p>
+</div></div>
+</div>
+</div>
+
+<div class="et_pb_row_12 et_pb_row et_grid_row">
+<div class="et_pb_column_14 et_pb_column et_flex_column et_pb_css_mix_blend_mode_passthrough">
+<div class="et_pb_text_11 et_pb_text et_pb_bg_layout_light et_pb_module et_flex_module"><div class="et_pb_text_inner"><div style="background:#ffffff;border:1px solid #e8e4df;border-radius:6px;padding:36px 28px;height:100%;box-sizing:border-box;">
+<div style="width:64px;height:64px;border-radius:50%;background:#faf8f5;border:1px solid #e8e4df;display:flex;align-items:center;justify-content:center;margin-bottom:22px;"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#c9a96e" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" width="32" height="32"><path d="M6 3h12l4 6-10 13L2 9z"/><path d="M11 3L8 9l4 13 4-13-3-6"/><path d="M2 9h20"/></svg></div>
+<h3 style="font-size:1.05rem;font-weight:700;color:#1a1a1a;margin:0 0 12px;letter-spacing:0.02em;">Premium Quality</h3>
+<div style="width:32px;height:2px;background:#c9a96e;margin-bottom:14px;"></div>
+<p style="font-size:0.92rem;line-height:1.85;color:#4a4a4a;margin:0;">Crafted from sterling silver, gold-plated brass, and stainless steel with genuine gemstones and premium zirconia â€” built to last, designed to shine.</p>
+</div>
+</div></div>
+</div>
+
+<div class="et_pb_column_15 et_pb_column et_flex_column et_pb_css_mix_blend_mode_passthrough">
+<div class="et_pb_text_12 et_pb_text et_pb_bg_layout_light et_pb_module et_flex_module"><div class="et_pb_text_inner"><div style="background:#ffffff;border:1px solid #e8e4df;border-radius:6px;padding:36px 28px;height:100%;box-sizing:border-box;">
+<div style="width:64px;height:64px;border-radius:50%;background:#faf8f5;border:1px solid #e8e4df;display:flex;align-items:center;justify-content:center;margin-bottom:22px;"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#c9a96e" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" width="32" height="32"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg></div>
+<h3 style="font-size:1.05rem;font-weight:700;color:#1a1a1a;margin:0 0 12px;letter-spacing:0.02em;">Thoughtful Design</h3>
+<div style="width:32px;height:2px;background:#c9a96e;margin-bottom:14px;"></div>
+<p style="font-size:0.92rem;line-height:1.85;color:#4a4a4a;margin:0;">Our in-house designers blend South Asian heritage with modern minimalism. Each piece tells a story â€” subtle enough for daily wear, striking enough for every occasion.</p>
+</div>
+</div></div>
+</div>
+
+<div class="et_pb_column_16 et_pb_column et_flex_column et_pb_css_mix_blend_mode_passthrough">
+<div class="et_pb_text_13 et_pb_text et_pb_bg_layout_light et_pb_module et_flex_module"><div class="et_pb_text_inner"><div style="background:#ffffff;border:1px solid #e8e4df;border-radius:6px;padding:36px 28px;height:100%;box-sizing:border-box;">
+<div style="width:64px;height:64px;border-radius:50%;background:#faf8f5;border:1px solid #e8e4df;display:flex;align-items:center;justify-content:center;margin-bottom:22px;"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#c9a96e" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" width="32" height="32"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg></div>
+<h3 style="font-size:1.05rem;font-weight:700;color:#1a1a1a;margin:0 0 12px;letter-spacing:0.02em;">Honest Pricing</h3>
+<div style="width:32px;height:2px;background:#c9a96e;margin-bottom:14px;"></div>
+<p style="font-size:0.92rem;line-height:1.85;color:#4a4a4a;margin:0;">No markups, no middlemen. We work directly with craftsmen to deliver genuine quality at prices that respect your budget â€” always transparent, always fair.</p>
+</div>
+</div></div>
+</div>
+
+<div class="et_pb_column_17 et_pb_column et-last-child et_flex_column et_pb_css_mix_blend_mode_passthrough">
+<div class="et_pb_text_14 et_pb_text et_pb_bg_layout_light et_pb_module et_flex_module"><div class="et_pb_text_inner"><div style="background:#ffffff;border:1px solid #e8e4df;border-radius:6px;padding:36px 28px;height:100%;box-sizing:border-box;">
+<div style="width:64px;height:64px;border-radius:50%;background:#faf8f5;border:1px solid #e8e4df;display:flex;align-items:center;justify-content:center;margin-bottom:22px;"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#c9a96e" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" width="32" height="32"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg></div>
+<h3 style="font-size:1.05rem;font-weight:700;color:#1a1a1a;margin:0 0 12px;letter-spacing:0.02em;">Delivered With Care</h3>
+<div style="width:32px;height:2px;background:#c9a96e;margin-bottom:14px;"></div>
+<p style="font-size:0.92rem;line-height:1.85;color:#4a4a4a;margin:0;">Every order is gift-wrapped, quality-checked, and dispatched within 24 hours. Standard delivery reaches you in 3â€“5 business days anywhere across Pakistan.</p>
+</div>
+</div></div>
+</div>
+</div>
+</div>
+
+<div class="et_pb_section_11 et_pb_section et_section_regular et_flex_section">
+<div class="et_pb_row_13 et_pb_row et_flex_row">
+<div class="et_pb_column_18 et_pb_column et-last-child et_flex_column et_pb_css_mix_blend_mode_passthrough et_flex_column_24_24 et_flex_column_24_24_tablet et_flex_column_24_24_phone">
+<div class="et_pb_text_15 et_pb_text et_pb_bg_layout_light et_pb_module et_flex_module"><div class="et_pb_text_inner"><h2 style="font-size:2rem;font-weight:700;color:#1a1a1a;margin-bottom:20px;">Made for the Modern Pakistani Woman</h2>
+<p style="font-size:1.05rem;line-height:1.9;color:#4a4a4a;margin-bottom:16px;">Genz is more than a jewellery brand â€” it is a celebration of the woman who manages a career, a family, and her own identity all at once. She does not need to choose between looking polished at the office and stunning at a wedding. Our collections are designed to move seamlessly through her world.</p>
+<p style="font-size:1.05rem;line-height:1.9;color:#4a4a4a;margin-bottom:16px;">We offer a wide range of styles â€” from minimalist daily-wear rings to intricate bridal sets â€” all finished with the same attention to detail. Whether you are gifting yourself or someone you love, each Genz piece arrives beautifully packaged and ready to impress.</p>
+<ul style="font-size:1rem;line-height:2;color:#4a4a4a;padding-left:20px;">
+<li>Free shipping on every order, no minimum required</li>
+<li>7-day hassle-free returns</li>
+<li>Easy instalment plans available at checkout</li>
+<li>100% authentic materials â€” no compromises</li>
+</ul>
+</div></div>
+</div>
+</div>
+</div>
+
+<div class="et_pb_section_12 et_pb_section et_section_regular et_flex_section">
+<div class="et_pb_row_14 et_pb_row et_flex_row">
+<div class="et_pb_column_19 et_pb_column et-last-child et_flex_column et_pb_css_mix_blend_mode_passthrough et_flex_column_24_24 et_flex_column_24_24_tablet et_flex_column_24_24_phone">
+<div class="et_pb_text_16 et_pb_text et_pb_bg_layout_light et_pb_module et_flex_module"><div class="et_pb_text_inner"><h2 style="font-size:2rem;font-weight:700;color:#ffffff;text-align:center;margin-bottom:14px;">Discover Your Perfect Piece</h2>
+<p style="font-size:1rem;line-height:1.8;color:rgba(255,255,255,0.8);text-align:center;margin-bottom:28px;">Browse our collections â€” from everyday essentials to statement pieces crafted for every occasion.</p>
+<div style="text-align:center;"><a href="/genz/shop/" style="display:inline-block;background:#c9a96e;color:#ffffff;font-weight:700;font-size:0.95rem;letter-spacing:0.08em;text-transform:uppercase;padding:14px 40px;text-decoration:none;">Shop Now â†—</a></div>
+</div></div>
+</div>
+</div>
+</div>
+
+<div class="et_pb_section_2 et_pb_section et_section_regular et_flex_section">
+<div class="et_pb_row_2 et_pb_row et_flex_row">
+<div class="et_pb_column_2 et_pb_column et-last-child et_flex_column et_pb_css_mix_blend_mode_passthrough et_flex_column_24_24 et_flex_column_24_24_tablet et_flex_column_24_24_phone">
+<div class="et_pb_text_2 et_pb_text et_pb_bg_layout_light et_pb_module et_flex_module"><div class="et_pb_text_inner"><p>Privacy Policy</p>
+</div></div>
+</div>
+</div>
+</div>
+
+<div class="et_pb_section_3 et_pb_section et_section_regular et_flex_section">
+<div class="et_pb_row_3 et_pb_row et_flex_row">
+<div class="et_pb_column_3 et_pb_column et-last-child et_flex_column et_pb_css_mix_blend_mode_passthrough et_flex_column_24_24 et_flex_column_24_24_tablet et_flex_column_24_24_phone">
+<div class="et_pb_text_3 et_pb_text et_pb_bg_layout_light et_pb_module et_flex_module"><div class="et_pb_text_inner"><div class="genz-policy" style="max-width:860px;margin:0 auto;padding:0 1.25rem;">
+<p style="color:#6b7280;font-size:0.9375rem;margin-bottom:2.5rem;">Last updated: April 18, 2026</p>
+<h2 style="font-size:1.25rem;font-weight:700;margin:2rem 0 0.75rem;">1. Introduction</h2>
+<p>Welcome to <strong>Genz Jewellery</strong> ("we", "us", or "our"). We are committed to protecting your personal information and your right to privacy. This Privacy Policy explains how we collect, use, and safeguard your data when you visit <strong>genzjewellery.com</strong> or make a purchase from us. Please read it carefully. By using our website you agree to the practices described in this policy.</p>
+<h2 style="font-size:1.25rem;font-weight:700;margin:2rem 0 0.75rem;">2. Information We Collect</h2>
+<p>We collect information you provide directly to us and information gathered automatically when you browse our site.</p>
+<h3 style="font-size:1rem;font-weight:700;margin:1.25rem 0 0.5rem;">a) Information You Provide</h3>
+<ul style="padding-left:1.5rem;line-height:2;">
+<li><strong>Account &amp; Order Data</strong> â€” name, billing &amp; shipping address, email address, phone number, and payment details when you place an order.</li>
+<li><strong>Communications</strong> â€” messages you send us via contact forms, email, or social media.</li>
+<li><strong>Newsletter Subscription</strong> â€” your email address when you subscribe to our mailing list.</li>
+</ul>
+<h3 style="font-size:1rem;font-weight:700;margin:1.25rem 0 0.5rem;">b) Information Collected Automatically</h3>
+<ul style="padding-left:1.5rem;line-height:2;">
+<li><strong>Usage Data</strong> â€” pages visited, time on site, referring URLs, browser type, and device information.</li>
+<li><strong>Cookies &amp; Tracking</strong> â€” session cookies, preference cookies, and analytics cookies (see Section 5).</li>
+<li><strong>IP Address</strong> â€” used for fraud prevention and geographic analytics.</li>
+</ul>
+<h2 style="font-size:1.25rem;font-weight:700;margin:2rem 0 0.75rem;">3. How We Use Your Information</h2>
+<p>We use the information we collect to:</p>
+<ul style="padding-left:1.5rem;line-height:2;">
+<li>Process and fulfill your orders, including payment and delivery.</li>
+<li>Send order confirmations, shipping updates, and receipts.</li>
+<li>Respond to your enquiries and provide customer support.</li>
+<li>Send promotional emails and offers â€” only if you have opted in.</li>
+<li>Improve our website, product listings, and shopping experience.</li>
+<li>Detect and prevent fraud or unauthorized access.</li>
+<li>Comply with our legal obligations.</li>
+</ul>
+<h2 style="font-size:1.25rem;font-weight:700;margin:2rem 0 0.75rem;">4. Sharing Your Information</h2>
+<p>We <strong>do not sell</strong> your personal data. We may share it with trusted third parties only as necessary:</p>
+<ul style="padding-left:1.5rem;line-height:2;">
+<li><strong>Payment Processors</strong> â€” to securely process your payment (e.g. Stripe, PayPal). We do not store full card details.</li>
+<li><strong>Shipping &amp; Logistics Partners</strong> â€” to deliver your order to your address.</li>
+<li><strong>Email Service Providers</strong> â€” to send transactional and marketing emails.</li>
+<li><strong>Analytics Providers</strong> â€” such as Google Analytics, to understand site usage (data is anonymised where possible).</li>
+<li><strong>Legal Requirements</strong> â€” if required by law, court order, or government authority.</li>
+</ul>
+<h2 style="font-size:1.25rem;font-weight:700;margin:2rem 0 0.75rem;">5. Cookies</h2>
+<p>We use cookies to enhance your browsing experience. Cookies are small text files stored on your device. We use:</p>
+<ul style="padding-left:1.5rem;line-height:2;">
+<li><strong>Strictly Necessary Cookies</strong> â€” required for the shopping cart and checkout to function.</li>
+<li><strong>Preference Cookies</strong> â€” remember your language, currency, and login state.</li>
+<li><strong>Analytics Cookies</strong> â€” help us understand how visitors use our website.</li>
+<li><strong>Marketing Cookies</strong> â€” used to show you relevant advertisements on other platforms.</li>
+</ul>
+<p>You can control cookies through your browser settings. Disabling certain cookies may affect website functionality.</p>
+<h2 style="font-size:1.25rem;font-weight:700;margin:2rem 0 0.75rem;">6. Data Security</h2>
+<p>We implement industry-standard security measures including SSL/TLS encryption, secure payment processing, and restricted access controls to protect your personal data. However, no method of transmission over the internet is 100% secure. We encourage you to use a strong, unique password for your account.</p>
+<h2 style="font-size:1.25rem;font-weight:700;margin:2rem 0 0.75rem;">7. Data Retention</h2>
+<p>We retain your personal data for as long as necessary to fulfill the purposes outlined in this policy or as required by law. Order records are kept for a minimum of five (5) years for accounting and legal compliance. You may request deletion of your data at any time (see Section 8).</p>
+<h2 style="font-size:1.25rem;font-weight:700;margin:2rem 0 0.75rem;">8. Your Rights</h2>
+<p>Depending on your location, you may have the following rights regarding your personal data:</p>
+<ul style="padding-left:1.5rem;line-height:2;">
+<li><strong>Access</strong> â€” request a copy of the data we hold about you.</li>
+<li><strong>Correction</strong> â€” request correction of inaccurate or incomplete data.</li>
+<li><strong>Deletion</strong> â€” request that we delete your personal data ("right to be forgotten").</li>
+<li><strong>Objection</strong> â€” object to processing of your data for marketing purposes.</li>
+<li><strong>Portability</strong> â€” request your data in a structured, machine-readable format.</li>
+<li><strong>Withdraw Consent</strong> â€” unsubscribe from marketing emails at any time via the link in any email.</li>
+</ul>
+<p>To exercise any of these rights, email us at <a href="mailto:genzjewellery.official@gmail.com" style="color:#c9a96e;">genzjewellery.official@gmail.com</a>.</p>
+<h2 style="font-size:1.25rem;font-weight:700;margin:2rem 0 0.75rem;">9. Third-Party Links</h2>
+<p>Our website may contain links to third-party websites (such as social media platforms). We are not responsible for the privacy practices of those sites and encourage you to review their policies separately.</p>
+<h2 style="font-size:1.25rem;font-weight:700;margin:2rem 0 0.75rem;">10. Children's Privacy</h2>
+<p>Our website is not directed at children under the age of 13. We do not knowingly collect personal data from children. If you believe we have inadvertently collected such information, please contact us immediately.</p>
+<h2 style="font-size:1.25rem;font-weight:700;margin:2rem 0 0.75rem;">11. Changes to This Policy</h2>
+<p>We may update this Privacy Policy from time to time to reflect changes in our practices or legal requirements. The updated version will be published on this page with a revised "Last updated" date. We encourage you to review this page periodically.</p>
+<h2 style="font-size:1.25rem;font-weight:700;margin:2rem 0 0.75rem;">12. Contact Us</h2>
+<p>If you have any questions, concerns, or requests regarding this Privacy Policy, please contact us:</p>
+<ul style="padding-left:1.5rem;line-height:2;">
+<li><strong>Brand:</strong> Genz Jewellery</li>
+<li><strong>Email:</strong> <a href="mailto:genzjewellery.official@gmail.com" style="color:#c9a96e;">genzjewellery.official@gmail.com</a></li>
+<li><strong>Location:</strong> Karachi, Sindh, Pakistan</li>
+</ul>
+</div>
+</div></div>
+</div>
+</div>
+</div>
+
+<div class="et_pb_section_0 et_pb_section et_section_regular et_flex_section">
+<div class="et_pb_row_0 et_pb_row et_flex_row">
+<div class="et_pb_column_0 et_pb_column et-last-child et_flex_column et_pb_css_mix_blend_mode_passthrough et_flex_column_24_24 et_flex_column_24_24_tablet et_flex_column_24_24_phone">
+<div class="et_pb_text_0 et_pb_text et_pb_bg_layout_light et_pb_module et_flex_module"><div class="et_pb_text_inner"><p>Refund Policy</p>
+</div></div>
+</div>
+</div>
+</div>
+
+<div class="et_pb_section_1 et_pb_section et_section_regular et_flex_section">
+<div class="et_pb_row_1 et_pb_row et_flex_row">
+<div class="et_pb_column_1 et_pb_column et-last-child et_flex_column et_pb_css_mix_blend_mode_passthrough et_flex_column_24_24 et_flex_column_24_24_tablet et_flex_column_24_24_phone">
+<div class="et_pb_text_1 et_pb_text et_pb_bg_layout_light et_pb_module et_flex_module"><div class="et_pb_text_inner"><div class="genz-policy" style="max-width:860px;margin:0 auto;padding:0 1.25rem;">
+<p style="color:#6b7280;font-size:0.9375rem;margin-bottom:2.5rem;">Last updated: April 18, 2026</p>
+<p>At <strong>Genz Jewellery</strong>, every piece is crafted with care and quality is our top priority. If you are not completely satisfied with your purchase, we are here to help. Please read our Refund &amp; Return Policy carefully before making a purchase.</p>
+<h2 style="font-size:1.25rem;font-weight:700;margin:2rem 0 0.75rem;">1. Return Eligibility</h2>
+<p>We accept returns under the following conditions:</p>
+<ul style="padding-left:1.5rem;line-height:2;">
+<li>The return request is made within <strong>7 days</strong> of receiving your order.</li>
+<li>The item is <strong>unused, unworn, and in its original condition</strong>.</li>
+<li>The item is returned in its <strong>original packaging</strong> with all tags intact.</li>
+<li>A valid <strong>proof of purchase</strong> (order ID or confirmation email) is provided.</li>
+</ul>
+<h2 style="font-size:1.25rem;font-weight:700;margin:2rem 0 0.75rem;">2. Non-Returnable Items</h2>
+<p>The following items are <strong>not eligible</strong> for return or refund:</p>
+<ul style="padding-left:1.5rem;line-height:2;">
+<li>Items that have been worn, resized, or altered.</li>
+<li>Custom-made or personalised jewellery.</li>
+<li>Sale or discounted items marked as "Final Sale".</li>
+<li>Items damaged due to misuse, improper care, or accidents after delivery.</li>
+<li>Gift cards.</li>
+</ul>
+<h2 style="font-size:1.25rem;font-weight:700;margin:2rem 0 0.75rem;">3. Damaged or Defective Items</h2>
+<p>If you receive a damaged, defective, or incorrect item, please contact us within <strong>48 hours</strong> of delivery at <a href="mailto:genzjewellery.official@gmail.com" style="color:#c9a96e;">genzjewellery.official@gmail.com</a> with:</p>
+<ul style="padding-left:1.5rem;line-height:2;">
+<li>Your order ID.</li>
+<li>Clear photographs of the damaged or defective item.</li>
+<li>A brief description of the issue.</li>
+</ul>
+<p>We will arrange a <strong>free replacement or full refund</strong> depending on stock availability and your preference.</p>
+<h2 style="font-size:1.25rem;font-weight:700;margin:2rem 0 0.75rem;">4. How to Initiate a Return</h2>
+<p>To start a return, follow these steps:</p>
+<ol style="padding-left:1.5rem;line-height:2;">
+<li>Email us at <a href="mailto:genzjewellery.official@gmail.com" style="color:#c9a96e;">genzjewellery.official@gmail.com</a> with your order ID and reason for return.</li>
+<li>Wait for our team to review and approve your request (within 1â€“2 business days).</li>
+<li>Once approved, securely pack the item and ship it to the address provided by our team.</li>
+<li>Share the tracking number with us after dispatch.</li>
+</ol>
+<p><strong>Note:</strong> Return shipping costs are borne by the customer unless the return is due to a defect or our error.</p>
+<h2 style="font-size:1.25rem;font-weight:700;margin:2rem 0 0.75rem;">5. Refund Process</h2>
+<p>Once we receive and inspect the returned item, we will notify you via email. If approved:</p>
+<ul style="padding-left:1.5rem;line-height:2;">
+<li>Refunds are processed within <strong>5â€“7 business days</strong> of approval.</li>
+<li>The refund will be credited to your <strong>original payment method</strong>.</li>
+<li>Depending on your bank or payment provider, it may take an additional 3â€“5 business days to reflect in your account.</li>
+<li>Original shipping charges are <strong>non-refundable</strong> unless the return is due to our error.</li>
+</ul>
+<h2 style="font-size:1.25rem;font-weight:700;margin:2rem 0 0.75rem;">6. Exchange Policy</h2>
+<p>We offer exchanges for a different size or style of the same item, subject to availability. To request an exchange, follow the same process as a return (Section 4) and mention "Exchange" in your email. If the replacement item has a different price:</p>
+<ul style="padding-left:1.5rem;line-height:2;">
+<li>If it costs more â€” you will be asked to pay the difference.</li>
+<li>If it costs less â€” the difference will be refunded to your original payment method.</li>
+</ul>
+<h2 style="font-size:1.25rem;font-weight:700;margin:2rem 0 0.75rem;">7. Cancellations</h2>
+<p>Orders can be cancelled within <strong>2 hours</strong> of placement for a full refund. Once an order moves to "Processing" or has been dispatched, it cannot be cancelled. To cancel, email us immediately at <a href="mailto:genzjewellery.official@gmail.com" style="color:#c9a96e;">genzjewellery.official@gmail.com</a> with your order ID.</p>
+<h2 style="font-size:1.25rem;font-weight:700;margin:2rem 0 0.75rem;">8. Care &amp; Warranty</h2>
+<p>All Genz Jewellery pieces come with a <strong>30-day craftsmanship warranty</strong> covering manufacturing defects. This warranty does not cover normal wear and tear, tarnishing due to exposure to chemicals (perfumes, lotions, saltwater), or physical damage. For warranty claims, contact us with your order ID and photos of the issue.</p>
+<h2 style="font-size:1.25rem;font-weight:700;margin:2rem 0 0.75rem;">9. Contact Us</h2>
+<p>Have questions about your order or this policy? Our team is happy to assist.</p>
+<ul style="padding-left:1.5rem;line-height:2;">
+<li><strong>Email:</strong> <a href="mailto:genzjewellery.official@gmail.com" style="color:#c9a96e;">genzjewellery.official@gmail.com</a></li>
+<li><strong>Response Time:</strong> Within 24â€“48 business hours</li>
+<li><strong>Store Hours:</strong> Daily 11:00 AM â€“ 7:00 PM (PKT)</li>
+<li><strong>Location:</strong> Karachi, Sindh, Pakistan</li>
+</ul>
+</div>
+</div></div>
+</div>
+</div>
+</div>
+			<section class="wzp-ot__faq" aria-labelledby="wzp-ot-faq-heading">
+				<div class="wzp-ot__faq-inner">
+					<h2 class="wzp-ot__faq-heading" id="wzp-ot-faq-heading">
+						Frequently Asked Questions					</h2>
+					<div class="wzp-ot__faq-list">
+												<details class="wzp-ot__faq-item">
+							<summary class="wzp-ot__faq-q">
+								<span>How do I track my order?</span>
+								<span class="wzp-ot__faq-chevron" aria-hidden="true">
+									<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+								</span>
+							</summary>
+							<div class="wzp-ot__faq-a">
+								Enter your Order ID and the billing email address you used at checkout. Your Order ID can be found in your order confirmation email, prefixed with a # symbol (e.g. #1042).							</div>
+						</details>
+												<details class="wzp-ot__faq-item">
+							<summary class="wzp-ot__faq-q">
+								<span>How long does delivery take?</span>
+								<span class="wzp-ot__faq-chevron" aria-hidden="true">
+									<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+								</span>
+							</summary>
+							<div class="wzp-ot__faq-a">
+								Orders are typically processed within 1â€“2 business days and delivered within 3â€“7 business days depending on your location. Express shipping options are available at checkout.							</div>
+						</details>
+												<details class="wzp-ot__faq-item">
+							<summary class="wzp-ot__faq-q">
+								<span>What does &quot;Processing&quot; mean?</span>
+								<span class="wzp-ot__faq-chevron" aria-hidden="true">
+									<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+								</span>
+							</summary>
+							<div class="wzp-ot__faq-a">
+								Processing means we have confirmed your payment and our team is carefully preparing and packaging your jewellery. This stage usually takes 1â€“2 business days before dispatch.							</div>
+						</details>
+												<details class="wzp-ot__faq-item">
+							<summary class="wzp-ot__faq-q">
+								<span>Can I change or cancel my order?</span>
+								<span class="wzp-ot__faq-chevron" aria-hidden="true">
+									<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+								</span>
+							</summary>
+							<div class="wzp-ot__faq-a">
+								Orders can be modified or cancelled within 2 hours of being placed. Please contact our support team immediately with your Order ID. Once processing begins, changes may not be possible.							</div>
+						</details>
+												<details class="wzp-ot__faq-item">
+							<summary class="wzp-ot__faq-q">
+								<span>What if I entered the wrong shipping address?</span>
+								<span class="wzp-ot__faq-chevron" aria-hidden="true">
+									<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+								</span>
+							</summary>
+							<div class="wzp-ot__faq-a">
+								Contact us as soon as possible with your Order ID and the correct address. If the order has not yet been dispatched we can update it at no extra charge.							</div>
+						</details>
+											</div>
+				</div>
+			</section>
+
+codex
+I found the raw pages and am preserving the policy text verbatim apart from decoding broken punctuation. The contact page uses a different email address from both policies, which I’ll flag after the files are written.
+apply patch
+patch: completed
+C:\xampp\htdocs\Genz-Revamp\tools\content\about.html
+C:\xampp\htdocs\Genz-Revamp\tools\content\contact.html
+C:\xampp\htdocs\Genz-Revamp\tools\content\privacy.html
+diff --git a/tools/content/about.html b/tools/content/about.html
+new file mode 100644
+index 0000000000000000000000000000000000000000..5a877825d383fb4f81e2f66f6661c1a2c9409bc1
+--- /dev/null
++++ b/tools/content/about.html
+@@ -0,0 +1,29 @@
++<section class="block">
++  <h2>Our Story</h2>
++  <p>Genz Jewellery was born out of a simple belief: every woman deserves to feel extraordinary — without spending a fortune. Founded in Karachi, Pakistan, we set out to design jewellery that bridges the gap between fine craftsmanship and everyday affordability.</p>
++  <p>What started as a small passion project quickly grew into a full collection — from delicate everyday rings to statement necklaces worn at the grandest occasions. Each piece is thoughtfully designed by our in-house team, inspired by modern minimalism, South Asian heritage, and the bold spirit of a new generation.</p>
++  <p>Today, Genz Jewellery ships across Pakistan, making premium-quality accessories accessible to every woman who refuses to compromise on style.</p>
++</section>
++<section class="block">
++  <h2>What We Stand For</h2>
++  <p>Four principles that guide everything — from the metals we choose to the way we pack your order.</p>
++  <h3>Premium Quality</h3>
++  <p>Crafted from sterling silver, gold-plated brass, and stainless steel with genuine gemstones and premium zirconia — built to last, designed to shine.</p>
++  <h3>Thoughtful Design</h3>
++  <p>Our in-house designers blend South Asian heritage with modern minimalism. Each piece tells a story — subtle enough for daily wear, striking enough for every occasion.</p>
++  <h3>Honest Pricing</h3>
++  <p>No markups, no middlemen. We work directly with craftsmen to deliver genuine quality at prices that respect your budget — always transparent, always fair.</p>
++  <h3>Delivered With Care</h3>
++  <p>Every order is gift-wrapped, quality-checked, and dispatched within 24 hours. Standard delivery reaches you in 3–5 business days anywhere across Pakistan.</p>
++</section>
++<section class="block">
++  <h2>Made for the Modern Pakistani Woman</h2>
++  <p>Genz is more than a jewellery brand — it is a celebration of the woman who manages a career, a family, and her own identity all at once. She does not need to choose between looking polished at the office and stunning at a wedding. Our collections are designed to move seamlessly through her world.</p>
++  <p>We offer a wide range of styles — from minimalist daily-wear rings to intricate bridal sets — all finished with the same attention to detail. Whether you are gifting yourself or someone you love, each Genz piece arrives beautifully packaged and ready to impress.</p>
++  <ul>
++    <li>Free shipping on every order, no minimum required</li>
++    <li>7-day hassle-free returns</li>
++    <li>Easy instalment plans available at checkout</li>
++    <li>100% authentic materials — no compromises</li>
++  </ul>
++</section>
+diff --git a/tools/content/contact.html b/tools/content/contact.html
+new file mode 100644
+index 0000000000000000000000000000000000000000..1951460fbd416dd7bd1e8b763310cf3840cff5d9
+--- /dev/null
++++ b/tools/content/contact.html
+@@ -0,0 +1,6 @@
++<ul class="contact-list">
++  <li><strong>Address:</strong> Karachi, Sindh, Pakistan</li>
++  <li><strong>Email:</strong> <a href="mailto:admin@genzjewellery.com">admin@genzjewellery.com</a></li>
++  <li><strong>Call Us:</strong> <a href="tel:+923353210988">+92 335 321 0988</a></li>
++  <li><strong>Opening time:</strong> Our store is open for shopping &amp; exchanges daily 24/7.</li>
++</ul>
+diff --git a/tools/content/privacy.html b/tools/content/privacy.html
+new file mode 100644
+index 0000000000000000000000000000000000000000..3f268539f10fe7d52d8fb035e9bdc4954d838bf8
+--- /dev/null
++++ b/tools/content/privacy.html
+@@ -0,0 +1,98 @@
++<p class="updated">Last updated: April 18, 2026</p>
++<section class="block">
++  <h2>1. Introduction</h2>
++  <p>Welcome to <strong>Genz Jewellery</strong> (&quot;we&quot;, &quot;us&quot;, or &quot;our&quot;). We are committed to protecting your personal information and your right to privacy. This Privacy Policy explains how we collect, use, and safeguard your data when you visit <strong>genzjewellery.com</strong> or make a purchase from us. Please read it carefully. By using our website you agree to the practices described in this policy.</p>
++</section>
++<section class="block">
++  <h2>2. Information We Collect</h2>
++  <p>We collect information you provide directly to us and information gathered automatically when you browse our site.</p>
++  <h3>a) Information You Provide</h3>
++  <ul>
++    <li><strong>Account &amp; Order Data</strong> — name, billing &amp; shipping address, email address, phone number, and payment details when you place an order.</li>
++    <li><strong>Communications</strong> — messages you send us via contact forms, email, or social media.</li>
++    <li><strong>Newsletter Subscription</strong> — your email address when you subscribe to our mailing list.</li>
++  </ul>
++  <h3>b) Information Collected Automatically</h3>
++  <ul>
++    <li><strong>Usage Data</strong> — pages visited, time on site, referring URLs, browser type, and device information.</li>
++    <li><strong>Cookies &amp; Tracking</strong> — session cookies, preference cookies, and analytics cookies (see Section 5).</li>
++    <li><strong>IP Address</strong> — used for fraud prevention and geographic analytics.</li>
++  </ul>
++</section>
++<section class="block">
++  <h2>3. How We Use Your Information</h2>
++  <p>We use the information we collect to:</p>
++  <ul>
++    <li>Process and fulfill your orders, including payment and delivery.</li>
++    <li>Send order confirmations, shipping updates, and receipts.</li>
++    <li>Respond to your enquiries and provide customer support.</li>
++    <li>Send promotional emails and offers — only if you have opted in.</li>
++    <li>Improve our website, product listings, and shopping experience.</li>
++    <li>Detect and prevent fraud or unauthorized access.</li>
++    <li>Comply with our legal obligations.</li>
++  </ul>
++</section>
++<section class="block">
++  <h2>4. Sharing Your Information</h2>
++  <p>We <strong>do not sell</strong> your personal data. We may share it with trusted third parties only as necessary:</p>
++  <ul>
++    <li><strong>Payment Processors</strong> — to securely process your payment (e.g. Stripe, PayPal). We do not store full card details.</li>
++    <li><strong>Shipping &amp; Logistics Partners</strong> — to deliver your order to your address.</li>
++    <li><strong>Email Service Providers</strong> — to send transactional and marketing emails.</li>
++    <li><strong>Analytics Providers</strong> — such as Google Analytics, to understand site usage (data is anonymised where possible).</li>
++    <li><strong>Legal Requirements</strong> — if required by law, court order, or government authority.</li>
++  </ul>
++</section>
++<section class="block">
++  <h2>5. Cookies</h2>
++  <p>We use cookies to enhance your browsing experience. Cookies are small text files stored on your device. We use:</p>
++  <ul>
++    <li><strong>Strictly Necessary Cookies</strong> — required for the shopping cart and checkout to function.</li>
++    <li><strong>Preference Cookies</strong> — remember your language, currency, and login state.</li>
++    <li><strong>Analytics Cookies</strong> — help us understand how visitors use our website.</li>
++    <li><strong>Marketing Cookies</strong> — used to show you relevant advertisements on other platforms.</li>
++  </ul>
++  <p>You can control cookies through your browser settings. Disabling certain cookies may affect website functionality.</p>
++</section>
++<section class="block">
++  <h2>6. Data Security</h2>
++  <p>We implement industry-standard security measures including SSL/TLS encryption, secure payment processing, and restricted access controls to protect your personal data. However, no method of transmission over the internet is 100% secure. We encourage you to use a strong, unique password for your account.</p>
++</section>
++<section class="block">
++  <h2>7. Data Retention</h2>
++  <p>We retain your personal data for as long as necessary to fulfill the purposes outlined in this policy or as required by law. Order records are kept for a minimum of five (5) years for accounting and legal compliance. You may request deletion of your data at any time (see Section 8).</p>
++</section>
++<section class="block">
++  <h2>8. Your Rights</h2>
++  <p>Depending on your location, you may have the following rights regarding your personal data:</p>
++  <ul>
++    <li><strong>Access</strong> — request a copy of the data we hold about you.</li>
++    <li><strong>Correction</strong> — request correction of inaccurate or incomplete data.</li>
++    <li><strong>Deletion</strong> — request that we delete your personal data (&quot;right to be forgotten&quot;).</li>
++    <li><strong>Objection</strong> — object to processing of your data for marketing purposes.</li>
++    <li><strong>Portability</strong> — request your data in a structured, machine-readable format.</li>
++    <li><strong>Withdraw Consent</strong> — unsubscribe from marketing emails at any time via the link in any email.</li>
++  </ul>
++  <p>To exercise any of these rights, email us at <a href="mailto:genzjewellery.official@gmail.com">genzjewellery.official@gmail.com</a>.</p>
++</section>
++<section class="block">
++  <h2>9. Third-Party Links</h2>
++  <p>Our website may contain links to third-party websites (such as social media platforms). We are not responsible for the privacy practices of those sites and encourage you to review their policies separately.</p>
++</section>
++<section class="block">
++  <h2>10. Children's Privacy</h2>
++  <p>Our website is not directed at children under the age of 13. We do not knowingly collect personal data from children. If you believe we have inadvertently collected such information, please contact us immediately.</p>
++</section>
++<section class="block">
++  <h2>11. Changes to This Policy</h2>
++  <p>We may update this Privacy Policy from time to time to reflect changes in our practices or legal requirements. The updated version will be published on this page with a revised &quot;Last updated&quot; date. We encourage you to review this page periodically.</p>
++</section>
++<section class="block">
++  <h2>12. Contact Us</h2>
++  <p>If you have any questions, concerns, or requests regarding this Privacy Policy, please contact us:</p>
++  <ul>
++    <li><strong>Brand:</strong> Genz Jewellery</li>
++    <li><strong>Email:</strong> <a href="mailto:genzjewellery.official@gmail.com">genzjewellery.official@gmail.com</a></li>
++    <li><strong>Location:</strong> Karachi, Sindh, Pakistan</li>
++  </ul>
++</section>
+
+apply patch
+patch: completed
+C:\xampp\htdocs\Genz-Revamp\tools\content\refund.html
+C:\xampp\htdocs\Genz-Revamp\tools\content\track-faq.html
+diff --git a/tools/content/about.html b/tools/content/about.html
+new file mode 100644
+index 0000000000000000000000000000000000000000..5a877825d383fb4f81e2f66f6661c1a2c9409bc1
+--- /dev/null
++++ b/tools/content/about.html
+@@ -0,0 +1,29 @@
++<section class="block">
++  <h2>Our Story</h2>
++  <p>Genz Jewellery was born out of a simple belief: every woman deserves to feel extraordinary — without spending a fortune. Founded in Karachi, Pakistan, we set out to design jewellery that bridges the gap between fine craftsmanship and everyday affordability.</p>
++  <p>What started as a small passion project quickly grew into a full collection — from delicate everyday rings to statement necklaces worn at the grandest occasions. Each piece is thoughtfully designed by our in-house team, inspired by modern minimalism, South Asian heritage, and the bold spirit of a new generation.</p>
++  <p>Today, Genz Jewellery ships across Pakistan, making premium-quality accessories accessible to every woman who refuses to compromise on style.</p>
++</section>
++<section class="block">
++  <h2>What We Stand For</h2>
++  <p>Four principles that guide everything — from the metals we choose to the way we pack your order.</p>
++  <h3>Premium Quality</h3>
++  <p>Crafted from sterling silver, gold-plated brass, and stainless steel with genuine gemstones and premium zirconia — built to last, designed to shine.</p>
++  <h3>Thoughtful Design</h3>
++  <p>Our in-house designers blend South Asian heritage with modern minimalism. Each piece tells a story — subtle enough for daily wear, striking enough for every occasion.</p>
++  <h3>Honest Pricing</h3>
++  <p>No markups, no middlemen. We work directly with craftsmen to deliver genuine quality at prices that respect your budget — always transparent, always fair.</p>
++  <h3>Delivered With Care</h3>
++  <p>Every order is gift-wrapped, quality-checked, and dispatched within 24 hours. Standard delivery reaches you in 3–5 business days anywhere across Pakistan.</p>
++</section>
++<section class="block">
++  <h2>Made for the Modern Pakistani Woman</h2>
++  <p>Genz is more than a jewellery brand — it is a celebration of the woman who manages a career, a family, and her own identity all at once. She does not need to choose between looking polished at the office and stunning at a wedding. Our collections are designed to move seamlessly through her world.</p>
++  <p>We offer a wide range of styles — from minimalist daily-wear rings to intricate bridal sets — all finished with the same attention to detail. Whether you are gifting yourself or someone you love, each Genz piece arrives beautifully packaged and ready to impress.</p>
++  <ul>
++    <li>Free shipping on every order, no minimum required</li>
++    <li>7-day hassle-free returns</li>
++    <li>Easy instalment plans available at checkout</li>
++    <li>100% authentic materials — no compromises</li>
++  </ul>
++</section>
+diff --git a/tools/content/contact.html b/tools/content/contact.html
+new file mode 100644
+index 0000000000000000000000000000000000000000..1951460fbd416dd7bd1e8b763310cf3840cff5d9
+--- /dev/null
++++ b/tools/content/contact.html
+@@ -0,0 +1,6 @@
++<ul class="contact-list">
++  <li><strong>Address:</strong> Karachi, Sindh, Pakistan</li>
++  <li><strong>Email:</strong> <a href="mailto:admin@genzjewellery.com">admin@genzjewellery.com</a></li>
++  <li><strong>Call Us:</strong> <a href="tel:+923353210988">+92 335 321 0988</a></li>
++  <li><strong>Opening time:</strong> Our store is open for shopping &amp; exchanges daily 24/7.</li>
++</ul>
+diff --git a/tools/content/privacy.html b/tools/content/privacy.html
+new file mode 100644
+index 0000000000000000000000000000000000000000..3f268539f10fe7d52d8fb035e9bdc4954d838bf8
+--- /dev/null
++++ b/tools/content/privacy.html
+@@ -0,0 +1,98 @@
++<p class="updated">Last updated: April 18, 2026</p>
++<section class="block">
++  <h2>1. Introduction</h2>
++  <p>Welcome to <strong>Genz Jewellery</strong> (&quot;we&quot;, &quot;us&quot;, or &quot;our&quot;). We are committed to protecting your personal information and your right to privacy. This Privacy Policy explains how we collect, use, and safeguard your data when you visit <strong>genzjewellery.com</strong> or make a purchase from us. Please read it carefully. By using our website you agree to the practices described in this policy.</p>
++</section>
++<section class="block">
++  <h2>2. Information We Collect</h2>
++  <p>We collect information you provide directly to us and information gathered automatically when you browse our site.</p>
++  <h3>a) Information You Provide</h3>
++  <ul>
++    <li><strong>Account &amp; Order Data</strong> — name, billing &amp; shipping address, email address, phone number, and payment details when you place an order.</li>
++    <li><strong>Communications</strong> — messages you send us via contact forms, email, or social media.</li>
++    <li><strong>Newsletter Subscription</strong> — your email address when you subscribe to our mailing list.</li>
++  </ul>
++  <h3>b) Information Collected Automatically</h3>
++  <ul>
++    <li><strong>Usage Data</strong> — pages visited, time on site, referring URLs, browser type, and device information.</li>
++    <li><strong>Cookies &amp; Tracking</strong> — session cookies, preference cookies, and analytics cookies (see Section 5).</li>
++    <li><strong>IP Address</strong> — used for fraud prevention and geographic analytics.</li>
++  </ul>
++</section>
++<section class="block">
++  <h2>3. How We Use Your Information</h2>
++  <p>We use the information we collect to:</p>
++  <ul>
++    <li>Process and fulfill your orders, including payment and delivery.</li>
++    <li>Send order confirmations, shipping updates, and receipts.</li>
++    <li>Respond to your enquiries and provide customer support.</li>
++    <li>Send promotional emails and offers — only if you have opted in.</li>
++    <li>Improve our website, product listings, and shopping experience.</li>
++    <li>Detect and prevent fraud or unauthorized access.</li>
++    <li>Comply with our legal obligations.</li>
++  </ul>
++</section>
++<section class="block">
++  <h2>4. Sharing Your Information</h2>
++  <p>We <strong>do not sell</strong> your personal data. We may share it with trusted third parties only as necessary:</p>
++  <ul>
++    <li><strong>Payment Processors</strong> — to securely process your payment (e.g. Stripe, PayPal). We do not store full card details.</li>
++    <li><strong>Shipping &amp; Logistics Partners</strong> — to deliver your order to your address.</li>
++    <li><strong>Email Service Providers</strong> — to send transactional and marketing emails.</li>
++    <li><strong>Analytics Providers</strong> — such as Google Analytics, to understand site usage (data is anonymised where possible).</li>
++    <li><strong>Legal Requirements</strong> — if required by law, court order, or government authority.</li>
++  </ul>
++</section>
++<section class="block">
++  <h2>5. Cookies</h2>
++  <p>We use cookies to enhance your browsing experience. Cookies are small text files stored on your device. We use:</p>
++  <ul>
++    <li><strong>Strictly Necessary Cookies</strong> — required for the shopping cart and checkout to function.</li>
++    <li><strong>Preference Cookies</strong> — remember your language, currency, and login state.</li>
++    <li><strong>Analytics Cookies</strong> — help us understand how visitors use our website.</li>
++    <li><strong>Marketing Cookies</strong> — used to show you relevant advertisements on other platforms.</li>
++  </ul>
++  <p>You can control cookies through your browser settings. Disabling certain cookies may affect website functionality.</p>
++</section>
++<section class="block">
++  <h2>6. Data Security</h2>
++  <p>We implement industry-standard security measures including SSL/TLS encryption, secure payment processing, and restricted access controls to protect your personal data. However, no method of transmission over the internet is 100% secure. We encourage you to use a strong, unique password for your account.</p>
++</section>
++<section class="block">
++  <h2>7. Data Retention</h2>
++  <p>We retain your personal data for as long as necessary to fulfill the purposes outlined in this policy or as required by law. Order records are kept for a minimum of five (5) years for accounting and legal compliance. You may request deletion of your data at any time (see Section 8).</p>
++</section>
++<section class="block">
++  <h2>8. Your Rights</h2>
++  <p>Depending on your location, you may have the following rights regarding your personal data:</p>
++  <ul>
++    <li><strong>Access</strong> — request a copy of the data we hold about you.</li>
++    <li><strong>Correction</strong> — request correction of inaccurate or incomplete data.</li>
++    <li><strong>Deletion</strong> — request that we delete your personal data (&quot;right to be forgotten&quot;).</li>
++    <li><strong>Objection</strong> — object to processing of your data for marketing purposes.</li>
++    <li><strong>Portability</strong> — request your data in a structured, machine-readable format.</li>
++    <li><strong>Withdraw Consent</strong> — unsubscribe from marketing emails at any time via the link in any email.</li>
++  </ul>
++  <p>To exercise any of these rights, email us at <a href="mailto:genzjewellery.official@gmail.com">genzjewellery.official@gmail.com</a>.</p>
++</section>
++<section class="block">
++  <h2>9. Third-Party Links</h2>
++  <p>Our website may contain links to third-party websites (such as social media platforms). We are not responsible for the privacy practices of those sites and encourage you to review their policies separately.</p>
++</section>
++<section class="block">
++  <h2>10. Children's Privacy</h2>
++  <p>Our website is not directed at children under the age of 13. We do not knowingly collect personal data from children. If you believe we have inadvertently collected such information, please contact us immediately.</p>
++</section>
++<section class="block">
++  <h2>11. Changes to This Policy</h2>
++  <p>We may update this Privacy Policy from time to time to reflect changes in our practices or legal requirements. The updated version will be published on this page with a revised &quot;Last updated&quot; date. We encourage you to review this page periodically.</p>
++</section>
++<section class="block">
++  <h2>12. Contact Us</h2>
++  <p>If you have any questions, concerns, or requests regarding this Privacy Policy, please contact us:</p>
++  <ul>
++    <li><strong>Brand:</strong> Genz Jewellery</li>
++    <li><strong>Email:</strong> <a href="mailto:genzjewellery.official@gmail.com">genzjewellery.official@gmail.com</a></li>
++    <li><strong>Location:</strong> Karachi, Sindh, Pakistan</li>
++  </ul>
++</section>
+diff --git a/tools/content/refund.html b/tools/content/refund.html
+new file mode 100644
+index 0000000000000000000000000000000000000000..b5c42299bcf1b54fc00f52dd7c7a7c7d85d8371f
+--- /dev/null
++++ b/tools/content/refund.html
+@@ -0,0 +1,80 @@
++<p class="updated">Last updated: April 18, 2026</p>
++<p>At <strong>Genz Jewellery</strong>, every piece is crafted with care and quality is our top priority. If you are not completely satisfied with your purchase, we are here to help. Please read our Refund &amp; Return Policy carefully before making a purchase.</p>
++<section class="block">
++  <h2>1. Return Eligibility</h2>
++  <p>We accept returns under the following conditions:</p>
++  <ul>
++    <li>The return request is made within <strong>7 days</strong> of receiving your order.</li>
++    <li>The item is <strong>unused, unworn, and in its original condition</strong>.</li>
++    <li>The item is returned in its <strong>original packaging</strong> with all tags intact.</li>
++    <li>A valid <strong>proof of purchase</strong> (order ID or confirmation email) is provided.</li>
++  </ul>
++</section>
++<section class="block">
++  <h2>2. Non-Returnable Items</h2>
++  <p>The following items are <strong>not eligible</strong> for return or refund:</p>
++  <ul>
++    <li>Items that have been worn, resized, or altered.</li>
++    <li>Custom-made or personalised jewellery.</li>
++    <li>Sale or discounted items marked as &quot;Final Sale&quot;.</li>
++    <li>Items damaged due to misuse, improper care, or accidents after delivery.</li>
++    <li>Gift cards.</li>
++  </ul>
++</section>
++<section class="block">
++  <h2>3. Damaged or Defective Items</h2>
++  <p>If you receive a damaged, defective, or incorrect item, please contact us within <strong>48 hours</strong> of delivery at <a href="mailto:genzjewellery.official@gmail.com">genzjewellery.official@gmail.com</a> with:</p>
++  <ul>
++    <li>Your order ID.</li>
++    <li>Clear photographs of the damaged or defective item.</li>
++    <li>A brief description of the issue.</li>
++  </ul>
++  <p>We will arrange a <strong>free replacement or full refund</strong> depending on stock availability and your preference.</p>
++</section>
++<section class="block">
++  <h2>4. How to Initiate a Return</h2>
++  <p>To start a return, follow these steps:</p>
++  <ol>
++    <li>Email us at <a href="mailto:genzjewellery.official@gmail.com">genzjewellery.official@gmail.com</a> with your order ID and reason for return.</li>
++    <li>Wait for our team to review and approve your request (within 1–2 business days).</li>
++    <li>Once approved, securely pack the item and ship it to the address provided by our team.</li>
++    <li>Share the tracking number with us after dispatch.</li>
++  </ol>
++  <p><strong>Note:</strong> Return shipping costs are borne by the customer unless the return is due to a defect or our error.</p>
++</section>
++<section class="block">
++  <h2>5. Refund Process</h2>
++  <p>Once we receive and inspect the returned item, we will notify you via email. If approved:</p>
++  <ul>
++    <li>Refunds are processed within <strong>5–7 business days</strong> of approval.</li>
++    <li>The refund will be credited to your <strong>original payment method</strong>.</li>
++    <li>Depending on your bank or payment provider, it may take an additional 3–5 business days to reflect in your account.</li>
++    <li>Original shipping charges are <strong>non-refundable</strong> unless the return is due to our error.</li>
++  </ul>
++</section>
++<section class="block">
++  <h2>6. Exchange Policy</h2>
++  <p>We offer exchanges for a different size or style of the same item, subject to availability. To request an exchange, follow the same process as a return (Section 4) and mention &quot;Exchange&quot; in your email. If the replacement item has a different price:</p>
++  <ul>
++    <li>If it costs more — you will be asked to pay the difference.</li>
++    <li>If it costs less — the difference will be refunded to your original payment method.</li>
++  </ul>
++</section>
++<section class="block">
++  <h2>7. Cancellations</h2>
++  <p>Orders can be cancelled within <strong>2 hours</strong> of placement for a full refund. Once an order moves to &quot;Processing&quot; or has been dispatched, it cannot be cancelled. To cancel, email us immediately at <a href="mailto:genzjewellery.official@gmail.com">genzjewellery.official@gmail.com</a> with your order ID.</p>
++</section>
++<section class="block">
++  <h2>8. Care &amp; Warranty</h2>
++  <p>All Genz Jewellery pieces come with a <strong>30-day craftsmanship warranty</strong> covering manufacturing defects. This warranty does not cover normal wear and tear, tarnishing due to exposure to chemicals (perfumes, lotions, saltwater), or physical damage. For warranty claims, contact us with your order ID and photos of the issue.</p>
++</section>
++<section class="block">
++  <h2>9. Contact Us</h2>
++  <p>Have questions about your order or this policy? Our team is happy to assist.</p>
++  <ul>
++    <li><strong>Email:</strong> <a href="mailto:genzjewellery.official@gmail.com">genzjewellery.official@gmail.com</a></li>
++    <li><strong>Response Time:</strong> Within 24–48 business hours</li>
++    <li><strong>Store Hours:</strong> Daily 11:00 AM – 7:00 PM (PKT)</li>
++    <li><strong>Location:</strong> Karachi, Sindh, Pakistan</li>
++  </ul>
++</section>
+diff --git a/tools/content/track-faq.html b/tools/content/track-faq.html
+new file mode 100644
+index 0000000000000000000000000000000000000000..c394fca10ea20952e891842ba9967f1cce3a2b1e
+--- /dev/null
++++ b/tools/content/track-faq.html
+@@ -0,0 +1,20 @@
++<details>
++  <summary>How do I track my order?</summary>
++  <p>Enter your Order ID and the billing email address you used at checkout. Your Order ID can be found in your order confirmation email, prefixed with a # symbol (e.g. #1042).</p>
++</details>
++<details>
++  <summary>How long does delivery take?</summary>
++  <p>Orders are typically processed within 1–2 business days and delivered within 3–7 business days depending on your location. Express shipping options are available at checkout.</p>
++</details>
++<details>
++  <summary>What does &quot;Processing&quot; mean?</summary>
++  <p>Processing means we have confirmed your payment and our team is carefully preparing and packaging your jewellery. This stage usually takes 1–2 business days before dispatch.</p>
++</details>
++<details>
++  <summary>Can I change or cancel my order?</summary>
++  <p>Orders can be modified or cancelled within 2 hours of being placed. Please contact our support team immediately with your Order ID. Once processing begins, changes may not be possible.</p>
++</details>
++<details>
++  <summary>What if I entered the wrong shipping address?</summary>
++  <p>Contact us as soon as possible with your Order ID and the correct address. If the order has not yet been dispatched we can update it at no extra charge.</p>
++</details>
+
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command 'git status --short; rg -n "<(?!/?(?:h2|h3|p|ul|ol|li|strong|em|a|section|details|summary)'"\\b)["'^>]+>|'"\\b(class|style|id)=|<script|<form|<img|<button\" tools/content/about.html tools/content/contact.html tools/content/privacy.html tools/content/refund.html tools/content/track-faq.html; rg -n \"admin@genzjewellery\\.com|genzjewellery\\.official@gmail\\.com|3–5 business days|3–7 business days|24/7|11:00 AM\" tools/content tools/data/live-pages" in C:\xampp\htdocs\Genz-Revamp
+ succeeded in 448ms:
+warning: unable to access 'C:\Users\Syed Safwan/.config/git/ignore': Permission denied
+warning: unable to access 'C:\Users\Syed Safwan/.config/git/ignore': Permission denied
+?? tools/
+rg: regex parse error:
+    (?:<(?!/?(?:h2|h3|p|ul|ol|li|strong|em|a|section|details|summary)\b)[^>]+>|\b(class|style|id)=|<script|<form|<img|<button)
+        ^^^
+error: look-around, including look-ahead and look-behind, is not supported
+
+Consider enabling PCRE2 with the --pcre2 flag, which can handle backreferences
+and look-around.
+tools/content\about.html:17:  <p>Every order is gift-wrapped, quality-checked, and dispatched within 24 hours. Standard delivery reaches you in 3–5 business days anywhere across Pakistan.</p>
+tools/content\track-faq.html:7:  <p>Orders are typically processed within 1–2 business days and delivered within 3–7 business days depending on your location. Express shipping options are available at checkout.</p>
+tools/content\contact.html:3:  <li><strong>Email:</strong> <a href="mailto:admin@genzjewellery.com">admin@genzjewellery.com</a></li>
+tools/content\contact.html:5:  <li><strong>Opening time:</strong> Our store is open for shopping &amp; exchanges daily 24/7.</li>
+tools/content\refund.html:26:  <p>If you receive a damaged, defective, or incorrect item, please contact us within <strong>48 hours</strong> of delivery at <a href="mailto:genzjewellery.official@gmail.com">genzjewellery.official@gmail.com</a> with:</p>
+tools/content\refund.html:38:    <li>Email us at <a href="mailto:genzjewellery.official@gmail.com">genzjewellery.official@gmail.com</a> with your order ID and reason for return.</li>
+tools/content\refund.html:51:    <li>Depending on your bank or payment provider, it may take an additional 3–5 business days to reflect in your account.</li>
+tools/content\refund.html:65:  <p>Orders can be cancelled within <strong>2 hours</strong> of placement for a full refund. Once an order moves to &quot;Processing&quot; or has been dispatched, it cannot be cancelled. To cancel, email us immediately at <a href="mailto:genzjewellery.official@gmail.com">genzjewellery.official@gmail.com</a> with your order ID.</p>
+tools/content\refund.html:75:    <li><strong>Email:</strong> <a href="mailto:genzjewellery.official@gmail.com">genzjewellery.official@gmail.com</a></li>
+tools/content\refund.html:77:    <li><strong>Store Hours:</strong> Daily 11:00 AM – 7:00 PM (PKT)</li>
+tools/content\privacy.html:76:  <p>To exercise any of these rights, email us at <a href="mailto:genzjewellery.official@gmail.com">genzjewellery.official@gmail.com</a>.</p>
+tools/content\privacy.html:95:    <li><strong>Email:</strong> <a href="mailto:genzjewellery.official@gmail.com">genzjewellery.official@gmail.com</a></li>
+tools/data/live-pages\about-us.html:67:<p style="font-size:0.92rem;line-height:1.85;color:#4a4a4a;margin:0;">Every order is gift-wrapped, quality-checked, and dispatched within 24 hours. Standard delivery reaches you in 3–5 business days anywhere across Pakistan.</p>
+tools/data/live-pages\contact-us.html:35:<div class="et_pb_text_7 et_pb_text et_pb_bg_layout_light et_pb_module et_flex_module"><div class="et_pb_text_inner"><p><strong>Address:</strong> <span>Karachi, Sindh, Pakistan</span><br /><strong>Email: </strong><a href="mailto:admin@genzjewellery.com">admin@genzjewellery.com</a><br /><strong>Call Us: </strong><a href="tel:%20+92 335 321 0988">+92 335 321 0988</a><br /><strong>Opening time:</strong> <span>Our store is open for shopping &amp; exchanges daily 24/7.</span></p>
+tools/data/live-pages\privacy-policy.html:75:<p>To exercise any of these rights, email us at <a href="mailto:genzjewellery.official@gmail.com" style="color:#c9a96e;">genzjewellery.official@gmail.com</a>.</p>
+tools/data/live-pages\privacy-policy.html:86:<li><strong>Email:</strong> <a href="mailto:genzjewellery.official@gmail.com" style="color:#c9a96e;">genzjewellery.official@gmail.com</a></li>
+tools/data/live-pages\refund-policy.html:35:<p>If you receive a damaged, defective, or incorrect item, please contact us within <strong>48 hours</strong> of delivery at <a href="mailto:genzjewellery.official@gmail.com" style="color:#c9a96e;">genzjewellery.official@gmail.com</a> with:</p>
+tools/data/live-pages\refund-policy.html:45:<li>Email us at <a href="mailto:genzjewellery.official@gmail.com" style="color:#c9a96e;">genzjewellery.official@gmail.com</a> with your order ID and reason for return.</li>
+tools/data/live-pages\refund-policy.html:56:<li>Depending on your bank or payment provider, it may take an additional 3–5 business days to reflect in your account.</li>
+tools/data/live-pages\refund-policy.html:66:<p>Orders can be cancelled within <strong>2 hours</strong> of placement for a full refund. Once an order moves to "Processing" or has been dispatched, it cannot be cancelled. To cancel, email us immediately at <a href="mailto:genzjewellery.official@gmail.com" style="color:#c9a96e;">genzjewellery.official@gmail.com</a> with your order ID.</p>
+tools/data/live-pages\refund-policy.html:72:<li><strong>Email:</strong> <a href="mailto:genzjewellery.official@gmail.com" style="color:#c9a96e;">genzjewellery.official@gmail.com</a></li>
+tools/data/live-pages\refund-policy.html:74:<li><strong>Store Hours:</strong> Daily 11:00 AM – 7:00 PM (PKT)</li>
+tools/data/live-pages\track-your-orders.html:14:<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How do I track my order?","acceptedAnswer":{"@type":"Answer","text":"Enter your Order ID and the billing email address you used at checkout. Your Order ID can be found in your order confirmation email, prefixed with a # symbol (e.g. #1042)."}},{"@type":"Question","name":"How long does delivery take?","acceptedAnswer":{"@type":"Answer","text":"Orders are typically processed within 1–2 business days and delivered within 3–7 business days depending on your location. Express shipping options are available at checkout."}},{"@type":"Question","name":"What does \"Processing\" mean?","acceptedAnswer":{"@type":"Answer","text":"Processing means we have confirmed your payment and our team is carefully preparing and packaging your jewellery. This stage usually takes 1–2 business days before dispatch."}},{"@type":"Question","name":"Can I change or cancel my order?","acceptedAnswer":{"@type":"Answer","text":"Orders can be modified or cancelled within 2 hours of being placed. Please contact our support team immediately with your Order ID. Once processing begins, changes may not be possible."}},{"@type":"Question","name":"What if I entered the wrong shipping address?","acceptedAnswer":{"@type":"Answer","text":"Contact us as soon as possible with your Order ID and the correct address. If the order has not yet been dispatched we can update it at no extra charge."}}]}</script>
+tools/data/live-pages\track-your-orders.html:99:							<strong>24/7 Support</strong>
+tools/data/live-pages\track-your-orders.html:142:								Orders are typically processed within 1–2 business days and delivered within 3–7 business days depending on your location. Express shipping options are available at checkout.							</div>
+
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command 'rg --pcre2 -n "<(?!/?(?:h2|h3|p|ul|ol|li|strong|em|a|section|details|summary)'"\\b)["'^>]+>|'"\\b(?:style|id)=\" tools/content/about.html tools/content/contact.html tools/content/privacy.html tools/content/refund.html tools/content/track-faq.html; rg -n 'class=\"(?"'!block|updated|contact-list)'"' tools/content --pcre2; Get-ChildItem tools/content -File | Where-Object { "'$_.Name -in @('"'about.html','contact.html','privacy.html','refund.html','track-faq.html') } | Select-Object Name,Length" in C:\xampp\htdocs\Genz-Revamp
+ succeeded in 496ms:
+rg: regex parse error:
+    (?:class=(?!block|updated|contact-list) tools/content --pcre2)
+             ^^^
+error: look-around, including look-ahead and look-behind, is not supported
+
+Consider enabling PCRE2 with the --pcre2 flag, which can handle backreferences
+and look-around.
+
+Name           Length
+----           ------
+about.html       2654
+contact.html      385
+privacy.html     6856
+refund.html      5015
+track-faq.html   1292
+
+
+
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "rg -n --pcre2 'class=\"(?"'!block|updated|contact-list)'"' tools/content/about.html tools/content/contact.html tools/content/privacy.html tools/content/refund.html tools/content/track-faq.html; rg -n 'â|�|style=|<script|<form|<img|<button' tools/content/about.html tools/content/contact.html tools/content/privacy.html tools/content/refund.html tools/content/track-faq.html" in C:\xampp\htdocs\Genz-Revamp
+ exited 1 in 174ms:
+codex
+Created the five clean fragments in `tools/content/`:
+
+- [about.html](C:\xampp\htdocs\Genz-Revamp\tools\content\about.html)
+- [contact.html](C:\xampp\htdocs\Genz-Revamp\tools\content\contact.html)
+- [privacy.html](C:\xampp\htdocs\Genz-Revamp\tools\content\privacy.html)
+- [refund.html](C:\xampp\htdocs\Genz-Revamp\tools\content\refund.html)
+- [track-faq.html](C:\xampp\htdocs\Genz-Revamp\tools\content\track-faq.html)
+
+Inconsistencies noticed:
+
+- Email: contact page lists `"admin@genzjewellery.com"`; privacy and refund policies list `"genzjewellery.official@gmail.com"`.
+- Delivery: about page says `"3–5 business days"`; tracking FAQ says `"3–7 business days"`.
+- Hours: contact page says `"daily 24/7"`; refund policy says `"Daily 11:00 AM – 7:00 PM (PKT)"`.
+tokens used
+44,534
+Created the five clean fragments in `tools/content/`:
+
+- [about.html](C:\xampp\htdocs\Genz-Revamp\tools\content\about.html)
+- [contact.html](C:\xampp\htdocs\Genz-Revamp\tools\content\contact.html)
+- [privacy.html](C:\xampp\htdocs\Genz-Revamp\tools\content\privacy.html)
+- [refund.html](C:\xampp\htdocs\Genz-Revamp\tools\content\refund.html)
+- [track-faq.html](C:\xampp\htdocs\Genz-Revamp\tools\content\track-faq.html)
+
+Inconsistencies noticed:
+
+- Email: contact page lists `"admin@genzjewellery.com"`; privacy and refund policies list `"genzjewellery.official@gmail.com"`.
+- Delivery: about page says `"3–5 business days"`; tracking FAQ says `"3–7 business days"`.
+- Hours: contact page says `"daily 24/7"`; refund policy says `"Daily 11:00 AM – 7:00 PM (PKT)"`.

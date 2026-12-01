@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en" data-theme="bold" data-root="" data-assets="../assets/">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Checkout | Gen Z Jewellery</title>
+  <meta name="description" content="Fast checkout with Cash on Delivery.">
+  
+  <meta name="theme-color" content="#0e0e0e">
+  <meta property="og:site_name" content="Gen Z Jewellery">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230e0e0e'/%3E%3Ctext x='32' y='44' font-family='Arial Black,Arial' font-size='30' font-weight='900' text-anchor='middle' fill='%23f2c14e'%3EGZ%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Poppins:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="../assets/css/style-v3.css">
+  <link rel="stylesheet" href="../assets/css/pages.css">
+  
+</head>
+<body class="page-checkout">
+  <header class="header header-min">
+    <div class="wrap header-row">
+      <div class="h-left"><a class="hbtn" href="cart.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg><span>Bag</span></a></div>
+      <a class="logo" href="index.html" aria-label="Gen Z Jewellery home"><span class="logo-top">GEN<span>Z</span></span><span class="logo-bottom">JEWELLERY</span></a>
+      <div class="h-right"><span class="secure"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span>Secure checkout</span></span></div>
+    </div>
+  </header>
+
+  <main id="main">
+  <div class="wrap pg narrow-top">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><span aria-hidden="true">/</span><a href="cart.html">Bag</a><span aria-hidden="true">/</span><span aria-current="page">Checkout</span></nav>
+    <header class="pg-head"><h1 class="pg-title">Checkout</h1><p class="pg-sub"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg> Secure checkout · No account needed</p></header>
+    <details class="co-mobile-sum" id="co-mobile-sum">
+      <summary><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1 13H6L5 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg> Show order summary <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span><b data-sum="total">Rs 0</b></summary>
+      <div class="co-lines" data-co-lines></div>
+    </details>
+    <div class="co-layout">
+      <form class="co-form" id="co-form" novalidate>
+        <section class="co-sec">
+          <h2><span class="num">1</span> Contact</h2>
+          <div class="field">
+            <label for="co-phone">Mobile number <i>*</i></label>
+            <input id="co-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="03XX XXXXXXX" required pattern="^(\+92|0092|0)?3[0-9]{2}[ -]?[0-9]{7}$">
+            <small class="hint">We'll use this to confirm and deliver your order.</small>
+            <small class="err" data-err="phone">Enter a valid Pakistani mobile number, e.g. 0335 3210988.</small>
+          </div>
+          <div class="field">
+            <label for="co-email">Email <span class="opt">(optional, for your receipt)</span></label>
+            <input id="co-email" name="email" type="email" autocomplete="email" placeholder="you@example.com">
+            <small class="err" data-err="email">Enter a valid email or leave it empty.</small>
+          </div>
+        </section>
+        <section class="co-sec">
+          <h2><span class="num">2</span> Delivery address</h2>
+          <div class="field">
+            <label for="co-name">Full name <i>*</i></label>
+            <input id="co-name" name="name" type="text" autocomplete="name" required minlength="3">
+            <small class="err" data-err="name">Please enter your full name.</small>
+          </div>
+          <div class="field">
+            <label for="co-city">City <i>*</i></label>
+            <input id="co-city" name="city" type="text" list="pk-cities" autocomplete="address-level2" required placeholder="Start typing your city">
+            <datalist id="pk-cities"><option value="Karachi"><option value="Lahore"><option value="Islamabad"><option value="Rawalpindi"><option value="Faisalabad"><option value="Multan"><option value="Peshawar"><option value="Quetta"><option value="Hyderabad"><option value="Gujranwala"><option value="Sialkot"><option value="Sargodha"><option value="Bahawalpur"><option value="Sukkur"><option value="Larkana"><option value="Abbottabad"><option value="Mardan"><option value="Sahiwal"><option value="Okara"><option value="Rahim Yar Khan"><option value="Gujrat"><option value="Jhelum"><option value="Sheikhupura"><option value="Kasur"><option value="Dera Ghazi Khan"><option value="Nawabshah"><option value="Mirpur Khas"><option value="Mirpur (AJK)"><option value="Muzaffarabad"><option value="Gilgit"><option value="Skardu"><option value="Chitral"><option value="Swat"><option value="Wah Cantt"><option value="Attock"><option value="Chiniot"><option value="Jhang"><option value="Khanewal"><option value="Vehari"><option value="Toba Tek Singh"></datalist>
+            <small class="err" data-err="city">Please enter your city.</small>
+          </div>
+          <div class="field">
+            <label for="co-address">Full address <i>*</i></label>
+            <textarea id="co-address" name="address" rows="2" autocomplete="street-address" required minlength="8" placeholder="House no., street, area, nearby landmark"></textarea>
+            <small class="err" data-err="address">Please enter your complete address.</small>
+          </div>
+          <div class="field">
+            <label for="co-notes">Order notes <span class="opt">(optional)</span></label>
+            <input id="co-notes" name="notes" type="text" placeholder="e.g. call before delivery, gift wrap">
+          </div>
+        </section>
+        <section class="co-sec">
+          <h2><span class="num">3</span> Payment</h2>
+          <div class="pay-opts" role="radiogroup" aria-label="Payment method">
+            <label class="pay-opt"><input type="radio" name="payment" value="cod" checked>
+              <span class="po-box"><span class="po-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="6" width="19" height="12" rx="2.5"/><circle cx="12" cy="12" r="2.8"/><path d="M6 9.5v.01M18 14.5v.01"/></svg></span><span><strong>Cash on Delivery</strong><small>Pay in cash when your order arrives</small></span></span></label>
+            <label class="pay-opt"><input type="radio" name="payment" value="easypaisa">
+              <span class="po-box"><span class="po-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg></span><span><strong>EasyPaisa</strong><small>Pay from your EasyPaisa account</small></span></span></label>
+          </div>
+        </section>
+        <button class="btn btn-dark btn-block place" type="submit" id="place-order">Place order · <span data-sum="total">Rs 0</span></button>
+        <p class="co-legal">By placing your order you agree to our <a href="refund-policy.html">refund policy</a> and <a href="privacy-policy.html">privacy policy</a>.</p>
+      </form>
+      <aside class="summary co-summary">
+        <h2 class="sum-title">Your order</h2>
+        <div class="co-lines" data-co-lines></div>
+        <div class="sum-row"><span>Subtotal</span><b data-sum="subtotal">Rs 0</b></div>
+        <div class="sum-row"><span>Delivery</span><b data-sum="delivery">Free</b></div>
+        <div class="sum-row save-row" data-sum-row="saved" hidden><span>You save</span><b data-sum="saved"></b></div>
+        <div class="sum-total"><span>Total</span><b data-sum="total">Rs 0</b></div>
+        <ul class="trust-list compact"><li><span class="tl-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="6" width="19" height="12" rx="2.5"/><circle cx="12" cy="12" r="2.8"/><path d="M6 9.5v.01M18 14.5v.01"/></svg></span><span><strong>Cash on Delivery</strong><small>Pay when your order arrives</small></span></li><li><span class="tl-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 6.5h11v9h-11z"/><path d="M13.5 9.5h4l3 3.2v2.8h-7"/><circle cx="6.5" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></svg></span><span><strong>Free delivery</strong><small>All over Pakistan in 3–5 working days</small></span></li><li><span class="tl-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h11a5 5 0 0 1 0 10H8"/><path d="M8 5L4 9l4 4"/></svg></span><span><strong>7-day returns</strong><small>Unused items in original packaging</small></span></li><li><span class="tl-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.4-.3z"/></svg></span><span><strong>WhatsApp support</strong><small>0335 3210988</small></span></li></ul>
+      </aside>
+    </div>
+    <div class="empty big" id="co-empty" hidden>
+      <span class="empty-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1 13H6L5 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg></span>
+      <h2>Your bag is empty</h2>
+      <p>Add something to your bag to check out.</p>
+      <a class="btn btn-dark" href="shop.html">Shop jewellery</a>
+    </div>
+  </div>
+  </main>
+
+  <footer class="footer footer-min"><div class="wrap footer-bottom">
+    <span>© 2026 Gen Z Jewellery</span>
+    <span><a href="refund-policy.html">Refund policy</a> · <a href="privacy-policy.html">Privacy</a> · <a href="https://wa.me/923353210988">WhatsApp 0335 3210988</a></span>
+  </div></footer>
+
+
+  <div class="panel" id="menu" aria-hidden="true">
+    <div class="backdrop" data-close></div>
+    <div class="sheet sheet-left" role="dialog" aria-modal="true" aria-label="Menu">
+      <div class="sheet-head"><h2>Menu</h2><button class="close" type="button" data-close><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg> Close</button></div>
+      <div class="menu-body">
+        <ul><li><a href="shop.html?c=new">New Arrivals <svg width=20 height=20 viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a></li><li><a href="shop.html?c=women">Women <svg width=20 height=20 viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a></li><li><a href="shop.html?c=men">Men <svg width=20 height=20 viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a></li><li><a href="shop.html?c=islamic">Islamic <svg width=20 height=20 viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a></li><li><a href="shop.html?c=under999">Under Rs 999 <svg width=20 height=20 viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a></li><li><a href="shop.html?c=sale" class="hot">Sale <svg width=20 height=20 viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a></li></ul>
+        <div class="menu-help">Need help?<a href="https://wa.me/923353210988">WhatsApp: 0335 3210988</a><a href="track-order.html">Track your order</a><a href="account.html">My account</a><a href="wishlist.html">Wishlist</a></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="panel" id="bag" aria-hidden="true">
+    <div class="backdrop" data-close></div>
+    <aside class="sheet sheet-right" role="dialog" aria-modal="true" aria-label="Your bag">
+      <div class="sheet-head"><h2>Your bag</h2><button class="close" type="button" data-close><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg> Close</button></div>
+      <div class="bag-items" data-bag-items></div>
+      <div class="bag-foot">
+        <div class="subtotal"><span>Subtotal</span><b data-sum="subtotal">Rs 0</b></div>
+        <p class="bag-note">Free delivery · Cash on Delivery available</p>
+        <a class="btn btn-dark btn-block" href="checkout.html">Checkout <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a class="bag-view" href="cart.html">View bag</a>
+      </div>
+    </aside>
+  </div>
+
+  <div class="toast" id="toast" role="status"><span id="toast-text">Added to bag</span><a href="checkout.html">Checkout</a></div>
+  <p class="sr-only" id="bag-status" aria-live="polite"></p>
+  <a class="wa" href="https://wa.me/923353210988" aria-label="Chat on WhatsApp" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.4-.3z"/></svg></a>
+
+  <script src="../assets/data/products.js" defer></script>
+  <script src="../assets/js/app.js" defer></script>
+</body>
+</html>

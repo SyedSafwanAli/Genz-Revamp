@@ -1,0 +1,13 @@
+Created the five clean fragments in `tools/content/`:
+
+- [about.html](C:\xampp\htdocs\Genz-Revamp\tools\content\about.html)
+- [contact.html](C:\xampp\htdocs\Genz-Revamp\tools\content\contact.html)
+- [privacy.html](C:\xampp\htdocs\Genz-Revamp\tools\content\privacy.html)
+- [refund.html](C:\xampp\htdocs\Genz-Revamp\tools\content\refund.html)
+- [track-faq.html](C:\xampp\htdocs\Genz-Revamp\tools\content\track-faq.html)
+
+Inconsistencies noticed:
+
+- Email: contact page lists `"admin@genzjewellery.com"`; privacy and refund policies list `"genzjewellery.official@gmail.com"`.
+- Delivery: about page says `"3–5 business days"`; tracking FAQ says `"3–7 business days"`.
+- Hours: contact page says `"daily 24/7"`; refund policy says `"Daily 11:00 AM – 7:00 PM (PKT)"`.
