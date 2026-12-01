@@ -699,3 +699,27 @@ html[data-theme="bold"] .fopt-pills { border-radius: 999px; }
   .fdrawer { width: 100vw !important; }
   .fd-show { max-width: none; }
 }
+
+/* ---------- Live search dropdown ---------- */
+form.has-live, .sb-inner { position: relative; }
+.search-pop { position: absolute; z-index: 90; top: calc(100% + 8px); left: 0; right: 0; min-width: 300px; max-height: min(70vh, 520px); overflow-y: auto;
+  background: #fff; border: 1px solid var(--pg-line); border-radius: 16px; box-shadow: 0 18px 50px rgba(0,0,0,.16); padding: 8px; text-align: left; }
+.header-right .search-pop { left: auto; right: 0; width: 380px; }
+.sp-sec { padding: 6px 4px 8px; }
+.sp-sec + .sp-sec { border-top: 1px solid var(--pg-line); }
+.sp-h { display: block; padding: 4px 6px 8px; font-size: 11px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--pg-muted); }
+.sp-tags { display: flex; flex-wrap: wrap; gap: 6px; padding: 0 4px; }
+.sp-tag { padding: 6px 12px; border-radius: 999px; background: var(--pg-soft); font-size: 13px; font-weight: 600; color: var(--pg-ink); }
+.sp-tag:hover, .sp-tag.on { background: var(--pg-ink); color: #fff; }
+.sp-item { display: grid; grid-template-columns: 44px 1fr auto; gap: 12px; align-items: center; padding: 7px 8px; border-radius: 10px; color: var(--pg-ink); }
+.sp-item img { width: 44px; height: 44px; border-radius: 8px; object-fit: cover; background: var(--pg-soft); }
+.sp-item:hover, .sp-item.on { background: var(--pg-soft); }
+.sp-name { font-size: 13.5px; line-height: 1.3; }
+.sp-name mark { background: none; color: inherit; font-weight: 800; text-decoration: underline; text-decoration-color: var(--pg-accent); text-decoration-thickness: 2px; }
+.sp-price { font-size: 13px; font-weight: 700; text-align: right; white-space: nowrap; }
+.sp-price del { display: block; font-size: 11px; font-weight: 400; color: var(--pg-muted); }
+.sp-all { display: block; margin-top: 4px; padding: 11px 10px; border-radius: 10px; background: var(--pg-ink); color: #fff; font-size: 13px; font-weight: 700; text-align: center; }
+.sp-all:hover, .sp-all.on { opacity: .9; }
+.sp-empty { padding: 18px 12px; text-align: center; font-size: 13.5px; }
+.sp-empty span { display: block; margin-top: 4px; color: var(--pg-muted); }
+@media (max-width: 699px) { .search-pop { min-width: 0; max-height: 60vh; } }
