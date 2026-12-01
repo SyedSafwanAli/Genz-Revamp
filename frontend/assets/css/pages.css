@@ -167,6 +167,20 @@ html[data-theme="social"] {
 .line-item.big h4 { font-size: 15px; }
 .li-price { margin: 4px 0 0; font-size: 13px; color: var(--pg-muted); }
 .li-price del { margin-left: 4px; }
+.bag-suggest { margin: 20px 0 12px; }
+.bag-suggest h3 { margin: 0 0 10px; font-size: 13px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+.sg-row { display: grid; grid-auto-flow: column; grid-auto-columns: 132px; gap: 10px; overflow-x: auto; padding-bottom: 6px; scroll-snap-type: x mandatory; scrollbar-width: thin; }
+.sg-item { display: flex; flex-direction: column; scroll-snap-align: start; }
+.sg-img { display: block; border-radius: var(--pg-radius); overflow: hidden; background: var(--pg-soft); }
+.sg-img img { width: 100%; aspect-ratio: 1; object-fit: cover; transition: transform .4s; }
+.sg-img:hover img { transform: scale(1.05); }
+.sg-name { margin-top: 6px; font-size: 12.5px; line-height: 1.3; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; min-height: 2.6em; }
+.sg-name:hover { text-decoration: underline; }
+.sg-price { font-size: 13px; font-weight: 700; margin: 2px 0 6px; }
+.sg-price del { font-weight: 400; font-size: 11.5px; color: var(--pg-muted); }
+.sg-add { margin-top: auto; height: 34px; border-radius: var(--pg-input-radius); border: 1.5px solid var(--pg-ink); font-size: 12px; font-weight: 700; transition: background .15s, color .15s; }
+.sg-add:hover { background: var(--pg-ink); color: #fff; }
+html[data-theme="social"] .sg-add { border-radius: 999px; }
 .bag-view { display: block; text-align: center; margin-top: 10px; font-size: 13px; font-weight: 600; text-decoration: underline; }
 
 /* ---------- Cart ---------- */

@@ -68,6 +68,36 @@
       '<div class="line-price">' + rs(p.price * i.qty) +
       '<button type="button" class="line-remove" data-remove="' + i.id + '">Remove</button></div></div>';
   }
+  /* Suggestions shown in the bag drawer: pieces that share categories with what's in the bag */
+  var TYPES = ["necklaces", "chains", "bracelets", "bangles", "earrings"], WHO = ["women", "men", "islamic"];
+  function suggestions(n) {
+    // "Pair it with": same audience (women / men / islamic), but a different kind of piece than what's in the bag
+    var inBag = {}, who = {}, types = {};
+    bag.forEach(function (i) {
+      inBag[i.id] = 1;
+      (P[i.id].filters || []).forEach(function (f) { if (WHO.indexOf(f) > -1) who[f] = 1; if (TYPES.indexOf(f) > -1) types[f] = 1; });
+    });
+    return Object.keys(P).filter(function (id) { return !inBag[id]; }).map(function (id) {
+      var p = P[id], s = 0, f = p.filters || [];
+      f.forEach(function (x) { if (who[x]) s += 2; });
+      var myTypes = f.filter(function (x) { return TYPES.indexOf(x) > -1; });
+      if (bag.length && myTypes.length) s += myTypes.some(function (x) { return types[x]; }) ? -1 : 2;
+      var off = p.regular > p.price ? (p.regular - p.price) / p.regular : 0;
+      return { id: id, s: s + off };
+    }).sort(function (a, b) { return b.s - a.s || b.id - a.id; }).slice(0, n).map(function (x) { return x.id; });
+  }
+  function suggestHTML() {
+    var ids = suggestions(6);
+    if (!ids.length) return "";
+    return '<div class="bag-suggest"><h3>' + (bag.length ? "Pair it with" : "Popular right now") + '</h3><div class="sg-row">' +
+      ids.map(function (id) {
+        var p = P[id];
+        return '<div class="sg-item"><a class="sg-img" href="' + purl(id) + '"><img src="' + esc(img(p)) + '" alt="" width="140" height="140" loading="lazy"></a>' +
+          '<a class="sg-name" href="' + purl(id) + '">' + esc(p.name) + '</a>' +
+          '<span class="sg-price">' + rs(p.price) + (p.regular > p.price ? ' <del>' + rs(p.regular) + '</del>' : "") + '</span>' +
+          '<button class="sg-add" type="button" data-add="' + id + '" aria-label="Add ' + esc(p.name) + ' to bag">+ Add</button></div>';
+      }).join("") + '</div></div>';
+  }
   function coLineHTML(i) {
     var p = P[i.id];
     return '<div class="co-line"><span class="co-thumb"><img src="' + esc(img(p)) + '" alt="" width="56" height="56"><i>' + i.qty + '</i></span>' +
@@ -79,7 +109,7 @@
     $$("[data-bag-count]").forEach(function (el) { el.textContent = t.count; el.setAttribute("data-count", t.count); });
     $$("[data-wish-count]").forEach(function (el) { el.textContent = wish.length; el.setAttribute("data-count", wish.length); });
     $$("[data-bag-items]").forEach(function (el) {
-      el.innerHTML = bag.length ? bag.map(function (i) { return lineHTML(i, false); }).join("") : '<p class="bag-empty">Your bag is empty.</p>';
+      el.innerHTML = (bag.length ? bag.map(function (i) { return lineHTML(i, false); }).join("") : '<p class="bag-empty">Your bag is empty.</p>') + suggestHTML();
     });
     $$("[data-sum]").forEach(function (el) {
       var k = el.getAttribute("data-sum");
