@@ -214,8 +214,10 @@ button { font: inherit; color: inherit; cursor: pointer; border: 0; background: 
 .sticker.hot { background: var(--butter); color: var(--ink); transform: rotate(6deg); top: 42px; }
 .heart {
   position: absolute; z-index: 2; top: 8px; right: 8px; width: 36px; height: 36px; border-radius: 50%;
-  background: rgba(255,255,255,.9); display: grid; place-items: center; transition: transform .15s;
+  background: rgba(255,255,255,.95); color: var(--ink); display: grid; place-items: center;
+  box-shadow: 0 2px 8px rgba(23, 18, 26, .12); transition: transform .15s;
 }
+.heart:hover { transform: scale(1.08); color: var(--hot); }
 .heart svg { width: 19px; height: 19px; }
 .heart.on { color: var(--hot); }
 .heart.on svg { fill: currentColor; animation: bump .4s ease; }
