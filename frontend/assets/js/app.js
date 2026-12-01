@@ -501,7 +501,10 @@
           html += '<div class="sp-empty"><b>No pieces found for “' + esc(q) + '”.</b><span>Try “chain”, “earrings” or “bangle”.</span></div>';
         }
       }
-      pop.innerHTML = html; pop.hidden = false; input.setAttribute("aria-expanded", "true"); active = -1;
+      // scrollable results + a "See all" button that stays visible at the bottom
+      var allIdx = html.indexOf('<a data-sopt class="sp-all"');
+      pop.innerHTML = allIdx > -1 ? '<div class="sp-body">' + html.slice(0, allIdx) + '</div>' + html.slice(allIdx) : '<div class="sp-body">' + html + '</div>';
+      pop.hidden = false; input.setAttribute("aria-expanded", "true"); active = -1;
     }
     function move(d) {
       var o = opts(); if (!o.length) return;

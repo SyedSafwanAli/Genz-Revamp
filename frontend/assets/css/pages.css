@@ -762,3 +762,19 @@ html[data-theme="social"] .seo-num { background: var(--pg-accent); }
   .seo-cards.collapsed .seo-card:nth-child(n+3) { display: none; }
   .seo-more { display: block; }
 }
+
+/* live search: inner scroll area with a slim scrollbar, sticky "See all" */
+.search-pop { display: flex; flex-direction: column; overflow: hidden; padding: 6px; }
+.search-pop[hidden] { display: none !important; }
+.sp-body { flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 2px 4px 2px 2px; }
+.sp-all { flex: none; margin: 6px 2px 2px; }
+
+/* slim, rounded scrollbars for dropdowns and side panels */
+.sp-body, .bag-items, .fd-body, .menu-body, .drawer-items {
+  scrollbar-width: thin; scrollbar-color: rgba(0,0,0,.22) transparent;
+}
+.sp-body::-webkit-scrollbar, .bag-items::-webkit-scrollbar, .fd-body::-webkit-scrollbar, .menu-body::-webkit-scrollbar { width: 6px; }
+.sp-body::-webkit-scrollbar-track, .bag-items::-webkit-scrollbar-track, .fd-body::-webkit-scrollbar-track, .menu-body::-webkit-scrollbar-track { background: transparent; }
+.sp-body::-webkit-scrollbar-thumb, .bag-items::-webkit-scrollbar-thumb, .fd-body::-webkit-scrollbar-thumb, .menu-body::-webkit-scrollbar-thumb { background: rgba(0,0,0,.2); border-radius: 6px; }
+.sp-body::-webkit-scrollbar-thumb:hover, .bag-items::-webkit-scrollbar-thumb:hover, .fd-body::-webkit-scrollbar-thumb:hover { background: rgba(0,0,0,.35); }
+.sp-body::-webkit-scrollbar-button, .bag-items::-webkit-scrollbar-button, .fd-body::-webkit-scrollbar-button, .menu-body::-webkit-scrollbar-button { display: none; height: 0; }
