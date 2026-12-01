@@ -25,6 +25,15 @@ STORE = {
     "site": "https://genz-jewellery.vercel.app",   # prototype host; WordPress will use the real domain
 }
 
+# Gift packaging options. PRICES ARE PLACEHOLDERS — confirm with the owner before launch.
+GIFT = [
+    {"key": "none", "label": "No gift packaging", "desc": "Our standard safe packaging", "price": 0, "img": None},
+    {"key": "pouch", "label": "Velvet pouch", "desc": "Soft pink drawstring pouch", "price": 100, "img": "img/gift/pouch.webp"},
+    {"key": "box", "label": "Gift box", "desc": "Ivory box with a gold ribbon", "price": 200, "img": "img/gift/box.webp"},
+    {"key": "premium", "label": "Premium box", "desc": "Black hinged box, ribbon & dried flowers", "price": 400, "img": "img/gift/premium.webp"},
+]
+GIFT_NOTE_MAX = 200
+
 e = lambda s: html.escape(str(s), quote=True)
 rs = lambda n: "Rs " + f"{n:,}"
 
@@ -102,7 +111,8 @@ BY_NEWEST = sorted(PRODUCTS, reverse=True)
 def products_js():
     """window.GENZ_PRODUCTS for the browser (image paths relative to assets/)."""
     data = {pid: {k: p[k] for k in ("name", "slug", "price", "regular", "img", "filters", "worn")} for pid, p in PRODUCTS.items()}
-    return "window.GENZ_PRODUCTS=" + json.dumps(data, ensure_ascii=False, separators=(",", ":")) + ";\n"
+    return ("window.GENZ_PRODUCTS=" + json.dumps(data, ensure_ascii=False, separators=(",", ":")) + ";\n"
+            "window.GENZ_GIFT=" + json.dumps(GIFT, ensure_ascii=False, separators=(",", ":")) + ";\n")
 
 
 def related(pid, n=8):

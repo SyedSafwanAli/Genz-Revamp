@@ -50,11 +50,34 @@
     <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><span aria-hidden="true">/</span><span aria-current="page">Bag</span></nav>
     <header class="pg-head"><h1 class="pg-title">Your bag</h1></header>
     <div class="cart-layout" id="cart-page">
-      <div class="cart-items" id="cart-items"></div>
+      <div class="cart-main">
+        <div class="cart-items" id="cart-items"></div>
+        <section class="gift" id="gift" data-gift-ui>
+          <h2 class="gift-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="13" rx="1.5"/><path d="M3 12h18M12 8v13"/><path d="M12 8c-2-3.5-6-3.5-6-1s3 1 6 1c3 0 6 1.5 6-1s-4-2.5-6 1z"/></svg> Sending a gift? <span class="opt">(optional)</span></h2>
+          <p class="gift-sub">Pick gift packaging and add a free note card to go with the parcel.</p>
+          <div class="gift-opts" role="radiogroup" aria-label="Gift packaging"><label class="gift-opt"><input type="radio" name="cg-pack" value="none" checked data-gift-pack><span class="go-box"><span class="go-none"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7.5L12 3l9 4.5v9L12 21l-9-4.5z"/><path d="M3 7.5L12 12l9-4.5M12 12v9"/></svg></span><span class="go-text"><strong>No gift packaging</strong><small>Our standard safe packaging</small></span><b class="go-price">Free</b></span></label><label class="gift-opt"><input type="radio" name="cg-pack" value="pouch" data-gift-pack><span class="go-box"><img src="../assets/img/gift/pouch.webp" alt="" width="64" height="64" loading="lazy"><span class="go-text"><strong>Velvet pouch</strong><small>Soft pink drawstring pouch</small></span><b class="go-price">+ Rs 100</b></span></label><label class="gift-opt"><input type="radio" name="cg-pack" value="box" data-gift-pack><span class="go-box"><img src="../assets/img/gift/box.webp" alt="" width="64" height="64" loading="lazy"><span class="go-text"><strong>Gift box</strong><small>Ivory box with a gold ribbon</small></span><b class="go-price">+ Rs 200</b></span></label><label class="gift-opt"><input type="radio" name="cg-pack" value="premium" data-gift-pack><span class="go-box"><img src="../assets/img/gift/premium.webp" alt="" width="64" height="64" loading="lazy"><span class="go-text"><strong>Premium box</strong><small>Black hinged box, ribbon &amp; dried flowers</small></span><b class="go-price">+ Rs 400</b></span></label></div>
+          <label class="gift-toggle"><input type="checkbox" data-gift-note-on> <img src="../assets/img/gift/card.webp" alt="" width="44" height="44" loading="lazy"> <span>Add a free note card <small>Your message goes in the parcel</small></span></label>
+          <div class="gift-note" data-gift-note-fields hidden>
+            <div class="gn-form">
+              <div class="field"><label for="cg-to">To</label><input id="cg-to" type="text" maxlength="40" placeholder="e.g. Ayesha" data-gift-field="to"></div>
+              <div class="field"><label for="cg-msg">Your message</label>
+                <textarea id="cg-msg" rows="3" maxlength="200" placeholder="Happy birthday! Hope you love it ✨" data-gift-field="note"></textarea>
+                <small class="hint"><span data-gift-count>0</span>/200</small></div>
+              <div class="field"><label for="cg-from">From</label><input id="cg-from" type="text" maxlength="40" placeholder="e.g. Sara" data-gift-field="from"></div>
+            </div>
+            <div class="gn-card" aria-hidden="true">
+              <span class="gn-to">To <b data-gift-show="to">…</b></span>
+              <p data-gift-show="note">Your message will appear here.</p>
+              <span class="gn-from">— <b data-gift-show="from">…</b></span>
+            </div>
+          </div>
+        </section>
+      </div>
       <aside class="summary" id="cart-summary">
         <h2 class="sum-title">Order summary</h2>
         <div class="sum-row"><span>Subtotal</span><b data-sum="subtotal">Rs 0</b></div>
         <div class="sum-row"><span>Delivery</span><b data-sum="delivery">Free</b></div>
+        <div class="sum-row" data-sum-row="gift" hidden><span data-gift-label>Gift packaging</span><b data-sum="gift">Free</b></div>
         <div class="sum-row save-row" data-sum-row="saved" hidden><span>You save</span><b data-sum="saved"></b></div>
         <div class="sum-total"><span>Total</span><b data-sum="total">Rs 0</b></div>
         <a class="btn btn-dark btn-block" href="checkout.html">Checkout <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>

@@ -4,6 +4,7 @@ import html as htmllib
 import json
 import re
 from urllib.parse import quote
+from .gift import gift_ui, SUM_ROW
 from .common import (PRODUCTS, BY_NEWEST, FILTERS, FILTER_LABEL, STORE, PK_CITIES, I, e, rs, related, content)
 
 
@@ -182,11 +183,15 @@ def cart(T, ctx):
     {crumbs(ctx, [("Bag", None)])}
     {page_head(T, "Your bag")}
     <div class="cart-layout" id="cart-page">
-      <div class="cart-items" id="cart-items"></div>
+      <div class="cart-main">
+        <div class="cart-items" id="cart-items"></div>
+        {gift_ui(ctx, "cg")}
+      </div>
       <aside class="summary" id="cart-summary">
         <h2 class="sum-title">Order summary</h2>
         <div class="sum-row"><span>Subtotal</span><b data-sum="subtotal">Rs 0</b></div>
         <div class="sum-row"><span>Delivery</span><b data-sum="delivery">Free</b></div>
+        {SUM_ROW}
         <div class="sum-row save-row" data-sum-row="saved" hidden><span>You save</span><b data-sum="saved"></b></div>
         <div class="sum-total"><span>Total</span><b data-sum="total">Rs 0</b></div>
         <a class="{T.btn["primary"]} btn-block" href="checkout.html">Checkout {I["arrow"]}</a>
@@ -258,8 +263,9 @@ def checkout(T, ctx):
             <input id="co-notes" name="notes" type="text" placeholder="e.g. call before delivery, gift wrap">
           </div>
         </section>
+        <div class="co-sec">{gift_ui(ctx, "kg", numbered=3)}</div>
         <section class="co-sec">
-          <h2><span class="num">3</span> Payment</h2>
+          <h2><span class="num">4</span> Payment</h2>
           <div class="pay-opts" role="radiogroup" aria-label="Payment method">
             <label class="pay-opt"><input type="radio" name="payment" value="cod" checked>
               <span class="po-box"><span class="po-ic">{I["cash"]}</span><span><strong>Cash on Delivery</strong><small>Pay in cash when your order arrives</small></span></span></label>
@@ -275,6 +281,7 @@ def checkout(T, ctx):
         <div class="co-lines" data-co-lines></div>
         <div class="sum-row"><span>Subtotal</span><b data-sum="subtotal">Rs 0</b></div>
         <div class="sum-row"><span>Delivery</span><b data-sum="delivery">Free</b></div>
+        {SUM_ROW}
         <div class="sum-row save-row" data-sum-row="saved" hidden><span>You save</span><b data-sum="saved"></b></div>
         <div class="sum-total"><span>Total</span><b data-sum="total">Rs 0</b></div>
         {trust_list(compact=True)}
@@ -304,6 +311,7 @@ def thank_you(T, ctx):
           <div><small>Total</small><b id="ty-total">Rs 0</b></div>
           <div><small>Deliver to</small><b id="ty-addr">—</b></div>
           <div><small>Phone</small><b id="ty-phone">—</b></div>
+          <div id="ty-gift-wrap" hidden><small>Gift</small><b id="ty-gift">—</b></div>
         </div>
         <div class="co-lines" id="ty-lines"></div>
       </div>

@@ -72,8 +72,28 @@
             <input id="co-notes" name="notes" type="text" placeholder="e.g. call before delivery, gift wrap">
           </div>
         </section>
+        <div class="co-sec"><section class="gift" id="gift" data-gift-ui>
+          <h2 class="gift-title"><span class="num">3</span> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="13" rx="1.5"/><path d="M3 12h18M12 8v13"/><path d="M12 8c-2-3.5-6-3.5-6-1s3 1 6 1c3 0 6 1.5 6-1s-4-2.5-6 1z"/></svg> Sending a gift? <span class="opt">(optional)</span></h2>
+          <p class="gift-sub">Pick gift packaging and add a free note card to go with the parcel.</p>
+          <div class="gift-opts" role="radiogroup" aria-label="Gift packaging"><label class="gift-opt"><input type="radio" name="kg-pack" value="none" checked data-gift-pack><span class="go-box"><span class="go-none"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7.5L12 3l9 4.5v9L12 21l-9-4.5z"/><path d="M3 7.5L12 12l9-4.5M12 12v9"/></svg></span><span class="go-text"><strong>No gift packaging</strong><small>Our standard safe packaging</small></span><b class="go-price">Free</b></span></label><label class="gift-opt"><input type="radio" name="kg-pack" value="pouch" data-gift-pack><span class="go-box"><img src="assets/img/gift/pouch.webp" alt="" width="64" height="64" loading="lazy"><span class="go-text"><strong>Velvet pouch</strong><small>Soft pink drawstring pouch</small></span><b class="go-price">+ Rs 100</b></span></label><label class="gift-opt"><input type="radio" name="kg-pack" value="box" data-gift-pack><span class="go-box"><img src="assets/img/gift/box.webp" alt="" width="64" height="64" loading="lazy"><span class="go-text"><strong>Gift box</strong><small>Ivory box with a gold ribbon</small></span><b class="go-price">+ Rs 200</b></span></label><label class="gift-opt"><input type="radio" name="kg-pack" value="premium" data-gift-pack><span class="go-box"><img src="assets/img/gift/premium.webp" alt="" width="64" height="64" loading="lazy"><span class="go-text"><strong>Premium box</strong><small>Black hinged box, ribbon &amp; dried flowers</small></span><b class="go-price">+ Rs 400</b></span></label></div>
+          <label class="gift-toggle"><input type="checkbox" data-gift-note-on> <img src="assets/img/gift/card.webp" alt="" width="44" height="44" loading="lazy"> <span>Add a free note card <small>Your message goes in the parcel</small></span></label>
+          <div class="gift-note" data-gift-note-fields hidden>
+            <div class="gn-form">
+              <div class="field"><label for="kg-to">To</label><input id="kg-to" type="text" maxlength="40" placeholder="e.g. Ayesha" data-gift-field="to"></div>
+              <div class="field"><label for="kg-msg">Your message</label>
+                <textarea id="kg-msg" rows="3" maxlength="200" placeholder="Happy birthday! Hope you love it ✨" data-gift-field="note"></textarea>
+                <small class="hint"><span data-gift-count>0</span>/200</small></div>
+              <div class="field"><label for="kg-from">From</label><input id="kg-from" type="text" maxlength="40" placeholder="e.g. Sara" data-gift-field="from"></div>
+            </div>
+            <div class="gn-card" aria-hidden="true">
+              <span class="gn-to">To <b data-gift-show="to">…</b></span>
+              <p data-gift-show="note">Your message will appear here.</p>
+              <span class="gn-from">— <b data-gift-show="from">…</b></span>
+            </div>
+          </div>
+        </section></div>
         <section class="co-sec">
-          <h2><span class="num">3</span> Payment</h2>
+          <h2><span class="num">4</span> Payment</h2>
           <div class="pay-opts" role="radiogroup" aria-label="Payment method">
             <label class="pay-opt"><input type="radio" name="payment" value="cod" checked>
               <span class="po-box"><span class="po-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="6" width="19" height="12" rx="2.5"/><circle cx="12" cy="12" r="2.8"/><path d="M6 9.5v.01M18 14.5v.01"/></svg></span><span><strong>Cash on Delivery</strong><small>Pay in cash when your order arrives</small></span></span></label>
@@ -89,6 +109,7 @@
         <div class="co-lines" data-co-lines></div>
         <div class="sum-row"><span>Subtotal</span><b data-sum="subtotal">Rs 0</b></div>
         <div class="sum-row"><span>Delivery</span><b data-sum="delivery">Free</b></div>
+        <div class="sum-row" data-sum-row="gift" hidden><span data-gift-label>Gift packaging</span><b data-sum="gift">Free</b></div>
         <div class="sum-row save-row" data-sum-row="saved" hidden><span>You save</span><b data-sum="saved"></b></div>
         <div class="sum-total"><span>Total</span><b data-sum="total">Rs 0</b></div>
         <ul class="trust-list compact"><li><span class="tl-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="6" width="19" height="12" rx="2.5"/><circle cx="12" cy="12" r="2.8"/><path d="M6 9.5v.01M18 14.5v.01"/></svg></span><span><strong>Cash on Delivery</strong><small>Pay when your order arrives</small></span></li><li><span class="tl-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 6.5h11v9h-11z"/><path d="M13.5 9.5h4l3 3.2v2.8h-7"/><circle cx="6.5" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></svg></span><span><strong>Free delivery</strong><small>All over Pakistan in 3–5 working days</small></span></li><li><span class="tl-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h11a5 5 0 0 1 0 10H8"/><path d="M8 5L4 9l4 4"/></svg></span><span><strong>7-day returns</strong><small>Unused items in original packaging</small></span></li><li><span class="tl-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.4-.3z"/></svg></span><span><strong>WhatsApp support</strong><small>0335 3210988</small></span></li></ul>

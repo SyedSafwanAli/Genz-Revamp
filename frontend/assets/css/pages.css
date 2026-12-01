@@ -382,3 +382,50 @@ html[data-theme="social"] .wa-order, html[data-theme="social"] .qty-lg { border-
   .co-mobile-sum { display: none; }
   .sticky-buy { display: none; }
 }
+
+/* ---------- Gift packaging + note card ---------- */
+.gift { margin-top: 22px; padding: 18px; background: var(--pg-card); border: 1.5px dashed var(--pg-line); border-radius: var(--pg-radius-lg); }
+.co-sec .gift { margin-top: 0; }
+.gift-title { display: flex; align-items: center; gap: 8px; margin: 0 0 6px; font-size: 18px; font-weight: 700; }
+.gift-title svg { width: 22px; height: 22px; }
+.gift-title .opt { font-weight: 400; font-size: 14px; color: var(--pg-muted); }
+.gift-sub { margin: 0 0 14px; font-size: 13px; color: var(--pg-muted); }
+.gift-opts { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 14px; }
+.gift-opt { position: relative; cursor: pointer; }
+.gift-opt input { position: absolute; opacity: 0; }
+.go-box { height: 100%; display: flex; flex-direction: column; gap: 8px; padding: 10px; border: 1.5px solid var(--pg-line); border-radius: var(--pg-input-radius); background: #fff; transition: border-color .15s, box-shadow .15s; }
+.go-box img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: calc(var(--pg-input-radius) - 4px); }
+.go-none { display: grid; place-items: center; width: 100%; aspect-ratio: 1; border-radius: calc(var(--pg-input-radius) - 4px); background: var(--pg-soft); color: var(--pg-muted); }
+.go-none svg { width: 34px; height: 34px; }
+.go-text strong { display: block; font-size: 13.5px; line-height: 1.25; }
+.go-text small { display: block; font-size: 11.5px; color: var(--pg-muted); line-height: 1.3; margin-top: 2px; }
+.go-price { margin-top: auto; font-size: 13px; }
+.gift-opt input:checked + .go-box { border-color: var(--pg-ink); box-shadow: 0 0 0 1px var(--pg-ink); }
+.gift-opt input:focus-visible + .go-box { outline: 2.5px solid var(--pg-accent); outline-offset: 2px; }
+.gift-toggle { display: inline-flex; align-items: center; gap: 10px; cursor: pointer; font-weight: 600; font-size: 14px; }
+.gift-toggle input { width: 20px; height: 20px; accent-color: var(--pg-ink); }
+.gift-toggle img { width: 44px; height: 44px; border-radius: 8px; object-fit: cover; }
+.gift-toggle span { display: flex; flex-direction: column; }
+.gift-toggle small { font-weight: 400; font-size: 12px; color: var(--pg-muted); }
+.gift-toggle svg { width: 18px; height: 18px; }
+.gift-note { display: grid; gap: 14px; margin-top: 14px; }
+.gn-card { position: relative; align-self: start; padding: 22px 20px; min-height: 170px; background: #fffdf6; border-radius: 6px;
+  box-shadow: 0 8px 24px rgba(0,0,0,.08), inset 0 0 0 1px #efe6cf; font-family: Georgia, "Times New Roman", serif; transform: rotate(-1.2deg); }
+.gn-card::before { content: ""; position: absolute; top: 10px; right: 14px; width: 26px; height: 26px; border-radius: 50%; background: radial-gradient(circle, #f2c14e 0 35%, transparent 36%); opacity: .7; }
+.gn-card p { margin: 10px 0; font-size: 15px; line-height: 1.5; font-style: italic; white-space: pre-wrap; word-break: break-word; color: #333; }
+.gn-to, .gn-from { font-size: 13px; color: #666; }
+.gn-from { display: block; text-align: right; }
+.gift-link { display: flex; align-items: center; gap: 10px; margin: 14px 0 0; padding: 12px 14px; border-radius: var(--pg-input-radius); background: var(--pg-soft); font-size: 13px; font-weight: 600; }
+.gift-link:hover { text-decoration: underline; }
+.gift-link span:first-child { font-size: 18px; }
+.cart-main { min-width: 0; }
+.lb-gift .lb-name { font-weight: 500; color: var(--pg-muted, #666); }
+.lb-note { display: inline-flex; align-items: center; gap: 5px; font-size: 12.5px; font-weight: 700; text-decoration: underline; white-space: nowrap; }
+.lb-note svg { width: 16px; height: 16px; }
+.lb-none { display: grid; place-items: center; width: 100%; height: 100%; border-radius: 50%; background: #f3f3f3; color: #888; }
+.lb-none svg { width: 18px; height: 18px; }
+html[data-theme="bold"] .lb-gift .lb-sel { grid-template-columns: 1fr auto; }
+@media (min-width: 700px) {
+  .gift-opts { grid-template-columns: repeat(4, 1fr); }
+  .gift-note { grid-template-columns: 1fr 1fr; align-items: start; }
+}

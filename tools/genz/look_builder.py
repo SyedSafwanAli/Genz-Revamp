@@ -1,6 +1,6 @@
 """Design B homepage: mix-and-match look builder.
 Each slot shows the chosen piece being worn (on-model close-up); app.js re-renders on every pick."""
-from .common import PRODUCTS, I, e, rs
+from .common import PRODUCTS, GIFT, I, e, rs
 
 LOOKS = {
     "her": {"label": "Her look", "slots": [
@@ -31,6 +31,18 @@ def _slot(ctx, s, pid):
             f'<span class="lb-price">{rs(p["price"])}</span>'
             f'<button class="lb-add" type="button" data-add="{pid}">{I["bag"]} Add</button></div>'
             f'<div class="lb-opts" role="radiogroup" aria-label="Choose {e(s["label"]).lower()}">{opts}</div></div>')
+
+
+def gift_row(ctx):
+    btns = "".join(
+        f'<button class="lb-opt lb-gift-opt{" on" if g["key"] == "none" else ""}" type="button" role="radio" aria-checked="{"true" if g["key"] == "none" else "false"}" '
+        f'data-gift-pick="{g["key"]}" aria-label="{e(g["label"])}{", " + rs(g["price"]) if g["price"] else ""}">'
+        + (f'<img src="{ctx.A}{g["img"]}" alt="" width="50" height="50" loading="lazy">' if g["img"] else f'<span class="lb-none">{I["close"]}</span>')
+        + '</button>' for g in GIFT)
+    return (f'<div class="lb-slot lb-gift"><div class="lb-sel"><span class="lb-label">Gift packaging (optional)</span>'
+            f'<span class="lb-name" id="lb-gift-label">No gift packaging</span>'
+            f'<a class="lb-note" href="{ctx.R}cart.html#gift">{I["mail"]} Note card</a></div>'
+            f'<div class="lb-opts" role="radiogroup" aria-label="Gift packaging">{btns}</div></div>')
 
 
 def look_builder(ctx, style="bold"):
@@ -64,6 +76,7 @@ def look_builder(ctx, style="bold"):
           <div class="lb-tiles lb-n{len(look["slots"])}" id="lb-tiles">{tiles}</div>
           <div class="lb-panel">
             <div id="lb-slots">{slots}</div>
+            {gift_row(ctx)}
             <div class="lb-total"><span>Full look</span><span><del id="lb-reg">{rs(reg)}</del><b id="lb-sum">{rs(total)}</b></span></div>
             <button class="{btn}" type="button" id="lb-all" data-add-many="{ids}">{I["bag"]} Add full look to bag</button>
           </div>
