@@ -648,3 +648,6 @@ html[data-theme="bold"] .fopt-pills { border-radius: 999px; }
   .filter-btn { order: -1; }
   .shop-bar .chips { flex: 1 1 calc(100% - 120px); }
 }
+
+.shop-bar-gap { flex: 1; }
+@media (max-width: 699px) { .shop-bar { flex-wrap: nowrap; } .sort { margin-left: 0; } }

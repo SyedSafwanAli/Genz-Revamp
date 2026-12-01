@@ -494,6 +494,7 @@
     $$("[data-fcount]").forEach(function (c) { c.textContent = n; c.hidden = !n; });
     var af = $("#active-filters");
     var chips = [];
+    if (shopState.c !== "all") chips.push('<button class="af-chip" type="button" data-cclear>' + esc(LABELS[shopState.c]) + ' <span aria-hidden="true">×</span></button>');
     Object.keys(fsel).forEach(function (g) { fsel[g].forEach(function (k) {
       chips.push('<button class="af-chip" type="button" data-fopt="' + g + ':' + k + '">' + esc(F_LABEL[g + ":" + k] || k) + ' <span aria-hidden="true">×</span></button>');
     }); });
@@ -501,9 +502,10 @@
     af.hidden = !chips.length;
   }
   document.addEventListener("click", function (e) {
-    var t = e.target.closest("[data-fopt],[data-fclear]");
+    var t = e.target.closest("[data-fopt],[data-fclear],[data-cclear]");
     if (!t || !$("#shop-grid")) return;
-    if (t.hasAttribute("data-fclear")) { Object.keys(fsel).forEach(function (g) { fsel[g] = []; }); }
+    if (t.hasAttribute("data-cclear")) { shopState.c = "all"; applyShop(true); return; }
+    if (t.hasAttribute("data-fclear")) { Object.keys(fsel).forEach(function (g) { fsel[g] = []; }); shopState.c = "all"; applyShop(true); try { sessionStorage.setItem("genz_shop_filters", JSON.stringify(fsel)); } catch (err) {} return; }
     else {
       var kv = t.getAttribute("data-fopt").split(":"), list = fsel[kv[0]], i = list.indexOf(kv[1]);
       if (i > -1) list.splice(i, 1); else list.push(kv[1]);

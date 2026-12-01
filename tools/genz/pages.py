@@ -97,7 +97,7 @@ def shop(T, ctx):
     {page_head(T, '<span id="shop-title">All jewellery</span>', '<span id="shop-count">{len(PRODUCTS)}</span> pieces · Cash on Delivery all over Pakistan')}
     <div class="shop-bar">
       <button class="filter-btn" type="button" aria-controls="filters" aria-expanded="false" data-open="filters">{FILTER_ICON} Filter <span class="fb-count" data-fcount hidden>0</span></button>
-      <div class="chips" role="group" aria-label="Filter by category">{chip_html}</div>
+      <span class="shop-bar-gap"></span>
       <label class="sort"><span>Sort</span>
         <select id="shop-sort" aria-label="Sort products">
           <option value="featured">Newest first</option>
