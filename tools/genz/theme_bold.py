@@ -40,9 +40,10 @@ def card(pid, ctx):
 
 
 def _search(ctx, sid):
+    ph = "Search jewellery…" if sid == "q-desk" else "Search chains, earrings, bangles…"
     return f'''<form action="{ctx.R}shop.html" role="search">
           <label class="sr-only" for="{sid}">Search jewellery</label>
-          {I["search"]}<input id="{sid}" name="q" type="search" placeholder="Search chains, earrings, bangles…" autocomplete="off">
+          {I["search"]}<input id="{sid}" name="q" type="search" placeholder="{ph}" autocomplete="off">
         </form>'''
 
 
