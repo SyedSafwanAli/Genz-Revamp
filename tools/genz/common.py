@@ -55,6 +55,12 @@ LIFESTYLE = {
 }
 
 
+# AI photos not used: the close-up makes the Arabic calligraphy readable, and it can't be verified as correct.
+WORN_SKIP = {"img/worn/p236-close.webp",
+             # the onyx stone came out missing (empty frame) in two attempts
+             "img/worn/p243-model.webp", "img/worn/p243-close.webp"}
+
+
 def _load_products():
     raw = json.load(open(os.path.join(DATA, "products.json"), encoding="utf-8"))
     out = {}
@@ -65,7 +71,7 @@ def _load_products():
         pid = p["id"]
         img2 = f"img/products/p{pid}-2.webp"
         worn = [w for w in (f"img/worn/p{pid}-model.webp", f"img/worn/p{pid}-close.webp")
-                if os.path.exists(os.path.join(FRONTEND, "assets", w))]
+                if w not in WORN_SKIP and os.path.exists(os.path.join(FRONTEND, "assets", w))]
         cats = {c["slug"] for c in p["categories"]}
         out[pid] = {
             "id": pid,

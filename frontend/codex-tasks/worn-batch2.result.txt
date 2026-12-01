@@ -1,0 +1,11 @@
+Created all 14 PNGs in `assets/img/worn/`, each at 1122×1402 px:
+
+- p243-model.png, p243-close.png
+- p242-model.png, p242-close.png
+- p241-model.png, p241-close.png
+- p240-model.png, p240-close.png
+- p239-model.png, p239-close.png
+- p237-model.png, p237-close.png
+- p236-model.png, p236-close.png
+
+The jewellery designs are closely reference-led. The two Arabic coin pendants match the silver/dark-silver coin-and-cord construction and overall engraving layouts, but ultra-small calligraphy cannot be guaranteed letter-for-letter faithful in generated imagery.

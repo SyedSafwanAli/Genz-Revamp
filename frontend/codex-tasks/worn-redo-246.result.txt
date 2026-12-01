@@ -1,0 +1,6 @@
+Replaced:
+
+- [p246-model.png](C:\xampp\htdocs\Genz-Revamp\frontend\assets\img\worn\p246-model.png)
+- [p246-close.png](C:\xampp\htdocs\Genz-Revamp\frontend\assets\img\worn\p246-close.png)
+
+Both show the exact delicate thin-chain bracelet: one small round crystal-rimmed charm with the matching central cut-out motif, with no extra jewellery.

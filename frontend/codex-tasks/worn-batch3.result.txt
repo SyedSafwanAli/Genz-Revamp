@@ -1,0 +1,13 @@
+Created 14 new PNGs, all at 1122×1402 px:
+
+- `p234-model.png`, `p234-close.png`
+- `p233-model.png`, `p233-close.png`
+- `p232-model.png`, `p232-close.png`
+- `p231-model.png`, `p231-close.png`
+- `p230-model.png`, `p230-close.png`
+- `p229-model.png`, `p229-close.png`
+- `p228-model.png`, `p228-close.png`
+
+Saved in [assets/img/worn](C:\xampp\htdocs\Genz-Revamp\frontend\assets\img\worn).
+
+Note: the p228 foxtail necklace output reads slightly more like a tight curb/foxtail hybrid than the product reference; all other products closely follow their supplied chain or pendant references.

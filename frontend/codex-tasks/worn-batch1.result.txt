@@ -1,0 +1,11 @@
+Created 14 PNG campaign images in `assets/img/worn/`, all at 1122×1402 px:
+
+- `p250-model.png`, `p250-close.png`
+- `p249-model.png`, `p249-close.png`
+- `p248-model.png`, `p248-close.png`
+- `p247-model.png`, `p247-close.png`
+- `p246-model.png`, `p246-close.png`
+- `p245-model.png`, `p245-close.png`
+- `p244-model.png`, `p244-close.png`
+
+All requested products were generated; no product was omitted.

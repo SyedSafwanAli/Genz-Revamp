@@ -1,0 +1,6 @@
+Done — overwritten:
+
+- [p249-model.png](C:\xampp\htdocs\Genz-Revamp\frontend\assets\img\worn\p249-model.png)
+- [p249-close.png](C:\xampp\htdocs\Genz-Revamp\frontend\assets\img\worn\p249-close.png)
+
+Both show the same closed polished gold bangle with black Roman numerals and small inset crystals, at a realistic wrist scale against the requested dark studio backdrop.

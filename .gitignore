@@ -8,3 +8,9 @@ frontend/codex-tasks/*.log
 .DS_Store
 Thumbs.db
 .vscode/
+
+# Codex source PNGs for on-model photos (site uses the .webp)
+frontend/assets/img/worn/*.png
+
+# Codex logs anywhere
+*.log
