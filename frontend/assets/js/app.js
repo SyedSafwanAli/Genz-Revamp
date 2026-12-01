@@ -184,6 +184,8 @@
   function openStory(items, label, thumb, key) {
     if (!$("#story")) return;
     sv.items = items; sv.i = 0;
+    var all = $("#sv-all"), st = key && (HOME.stories || {})[key];
+    if (all) { all.hidden = !(st && st.all); if (st && st.all) { all.href = st.all; all.textContent = "See all " + label; } }
     $("#sv-label").textContent = label; $("#sv-thumb").src = thumb;
     $("#sv-bars").innerHTML = items.map(function () { return "<i><b></b></i>"; }).join("");
     openPanel("story"); showSlide();
@@ -196,6 +198,7 @@
     $("#sv-name").textContent = p.name;
     $("#sv-price").innerHTML = rs(p.price) + (p.regular > p.price ? "<del>" + rs(p.regular) + "</del>" : "");
     $("#sv-add").setAttribute("data-add", it.pid);
+    var lk = $("#sv-link"); if (lk) lk.href = purl(it.pid);
     $$("#sv-bars i").forEach(function (bar, n) {
       bar.className = n < sv.i ? "done" : "";
       if (n === sv.i) { void bar.offsetWidth; bar.className = "run"; bar.style.setProperty("--dur", DUR + "ms"); }

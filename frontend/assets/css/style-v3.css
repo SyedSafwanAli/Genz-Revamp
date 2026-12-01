@@ -103,11 +103,50 @@ button { cursor: pointer; border: 0; background: none; padding: 0; }
 .circles { padding: 18px 0 8px; }
 .circles-row { display: flex; gap: 14px; overflow-x: auto; padding: 0 var(--pad); scrollbar-width: none; max-width: var(--wrap); margin: 0 auto; }
 .circles-row::-webkit-scrollbar { display: none; }
-.circle { display: block; flex: none; width: 78px; text-align: center; font-size: 12.5px; font-weight: 600; }
-.circle-img { display: block; width: 74px; height: 74px; margin: 0 auto 6px; border-radius: 50%; overflow: hidden; border: 2px solid var(--ink); padding: 2px; transition: border-color .2s, transform .2s; }
-.circle-img img { width: 100%; height: 100%; object-fit: cover; border-radius: 50%; }
-.circle:hover .circle-img { border-color: var(--accent); transform: translateY(-3px); }
-.circle.sale .circle-img { border-color: var(--sale); }
+.circle { display: block; flex: none; width: 80px; padding: 4px 0 0; text-align: center; font-size: 12.5px; font-weight: 600; cursor: pointer; }
+.circle-img {
+  display: block; width: 74px; height: 74px; margin: 0 auto 6px; border-radius: 50%; padding: 3px;
+  background: conic-gradient(from 210deg, var(--accent), #fff3c4, var(--accent-dark), var(--accent));
+  transition: transform .25s ease, box-shadow .25s ease;
+}
+.circle-img img { width: 100%; height: 100%; object-fit: cover; border-radius: 50%; border: 2.5px solid #fff; transition: transform .35s ease; }
+.circle:hover .circle-img, .circle:focus-visible .circle-img { transform: scale(1.06); box-shadow: 0 6px 16px rgba(201, 154, 34, .35); }
+.circle:hover .circle-img img { transform: scale(1.04); }
+.circle:active .circle-img { transform: scale(.96); }
+.circle.sale .circle-img { background: conic-gradient(from 210deg, var(--sale), #ff8a8f, var(--sale)); }
+.circle.seen .circle-img { background: #d6d6d6; }
+.circle.seen:hover .circle-img { box-shadow: 0 6px 16px rgba(0, 0, 0, .15); }
+
+/* ---------- Story viewer ---------- */
+.story-view { z-index: 80; }
+.story-view .backdrop { background: rgba(0, 0, 0, .92); }
+.sv-box {
+  position: absolute; inset: 0; margin: auto; width: min(100vw, 430px); height: min(100dvh, 860px);
+  background: #000; color: #fff; overflow: hidden; transform: scale(.94); opacity: 0; transition: transform .25s, opacity .25s;
+}
+.story-view.open .sv-box { transform: none; opacity: 1; }
+.sv-box > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.sv-box::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,.5), transparent 22%, transparent 55%, rgba(0,0,0,.85)); pointer-events: none; }
+.sv-bars { position: absolute; z-index: 3; top: 10px; left: 10px; right: 10px; display: flex; gap: 4px; }
+.sv-bars i { flex: 1; height: 3px; border-radius: 3px; background: rgba(255,255,255,.35); overflow: hidden; }
+.sv-bars i b { display: block; height: 100%; width: 0; background: var(--accent); }
+.sv-bars i.done b { width: 100%; }
+.sv-bars i.run b { animation: svfill var(--dur, 4.5s) linear forwards; }
+@keyframes svfill { to { width: 100%; } }
+.sv-head { position: absolute; z-index: 3; top: 22px; left: 12px; right: 8px; display: flex; align-items: center; gap: 10px; font-weight: 600; font-size: 14px; }
+.sv-head img { width: 36px; height: 36px; border-radius: 50%; object-fit: cover; border: 2px solid var(--accent); }
+.sv-close { margin-left: auto; width: 42px; height: 42px; border-radius: 50%; display: grid; place-items: center; color: #fff; background: rgba(255,255,255,.12); }
+.sv-close:hover { background: rgba(255,255,255,.25); }
+.sv-close svg { width: 22px; height: 22px; }
+.sv-tap { position: absolute; z-index: 2; top: 70px; bottom: 190px; width: 40%; }
+.sv-prev { left: 0; }
+.sv-next { right: 0; width: 60%; }
+.sv-foot { position: absolute; z-index: 3; left: 16px; right: 16px; bottom: 18px; }
+.sv-foot h3 { margin: 0 0 4px; font-family: var(--display); font-weight: 400; font-size: 28px; line-height: 1; text-transform: uppercase; letter-spacing: .01em; }
+.sv-foot p { margin: 0 0 14px; font-size: 17px; font-weight: 700; }
+.sv-foot p del { opacity: .65; margin-left: 8px; font-size: 14px; font-weight: 400; }
+.sv-links { display: flex; justify-content: space-between; margin-top: 12px; font-size: 13px; font-weight: 600; }
+.sv-links a { text-decoration: underline; text-underline-offset: 3px; }
 
 /* ---------- Hero ---------- */
 .hero { position: relative; background: #111; color: #fff; overflow: hidden; }

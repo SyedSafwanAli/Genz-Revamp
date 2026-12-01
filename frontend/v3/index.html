@@ -46,7 +46,8 @@
   </header>
 
   <main id="main">
-    <nav class="circles" aria-label="Shop by category"><div class="circles-row"><a class="circle" href="shop.html?c=new"><span class="circle-img"><img src="../assets/img/generated/col-new-thumb.webp" alt="" width="74" height="74" decoding="async"></span>New in</a><a class="circle" href="shop.html?c=women"><span class="circle-img"><img src="../assets/img/products/p247.webp" alt="" width="74" height="74" decoding="async"></span>Women</a><a class="circle" href="shop.html?c=men"><span class="circle-img"><img src="../assets/img/products/p232.webp" alt="" width="74" height="74" decoding="async"></span>Men</a><a class="circle" href="shop.html?c=islamic"><span class="circle-img"><img src="../assets/img/products/p237.webp" alt="" width="74" height="74" decoding="async"></span>Islamic</a><a class="circle" href="shop.html?c=earrings"><span class="circle-img"><img src="../assets/img/products/p244.webp" alt="" width="74" height="74" decoding="async"></span>Earrings</a><a class="circle" href="shop.html?c=bracelets"><span class="circle-img"><img src="../assets/img/products/p233.webp" alt="" width="74" height="74" decoding="async"></span>Bracelets</a><a class="circle" href="shop.html?c=necklaces"><span class="circle-img"><img src="../assets/img/products/p243.webp" alt="" width="74" height="74" decoding="async"></span>Necklaces</a><a class="circle sale" href="shop.html?c=sale"><span class="circle-img"><img src="../assets/img/products/p250.webp" alt="" width="74" height="74" decoding="async"></span>Sale</a></div></nav>
+    <nav class="circles" aria-label="Category stories"><div class="circles-row"><button class="circle" type="button" data-story="new" aria-label="View New in story"><span class="circle-img"><img src="../assets/img/generated/col-new-thumb.webp" alt="" width="74" height="74" decoding="async"></span>New in</button><button class="circle" type="button" data-story="women" aria-label="View Women story"><span class="circle-img"><img src="../assets/img/products/p247.webp" alt="" width="74" height="74" decoding="async"></span>Women</button><button class="circle" type="button" data-story="men" aria-label="View Men story"><span class="circle-img"><img src="../assets/img/products/p232.webp" alt="" width="74" height="74" decoding="async"></span>Men</button><button class="circle" type="button" data-story="islamic" aria-label="View Islamic story"><span class="circle-img"><img src="../assets/img/products/p237.webp" alt="" width="74" height="74" decoding="async"></span>Islamic</button><button class="circle" type="button" data-story="earrings" aria-label="View Earrings story"><span class="circle-img"><img src="../assets/img/products/p244.webp" alt="" width="74" height="74" decoding="async"></span>Earrings</button><button class="circle" type="button" data-story="bracelets" aria-label="View Bracelets story"><span class="circle-img"><img src="../assets/img/products/p233.webp" alt="" width="74" height="74" decoding="async"></span>Bracelets</button><button class="circle" type="button" data-story="necklaces" aria-label="View Necklaces story"><span class="circle-img"><img src="../assets/img/products/p243.webp" alt="" width="74" height="74" decoding="async"></span>Necklaces</button><button class="circle sale" type="button" data-story="sale" aria-label="View Sale story"><span class="circle-img"><img src="../assets/img/products/p250.webp" alt="" width="74" height="74" decoding="async"></span>Sale</button></div></nav>
+    <script type="application/json" id="genz-data">{"stories": {"new": {"label": "New in", "thumb": "../assets/img/generated/col-new-thumb.webp", "items": [250, 249, 248, 247, 246, 245], "all": "shop.html?c=new"}, "women": {"label": "Women", "thumb": "../assets/img/products/p247.webp", "items": [247, 240, 244, 242, 250, 248], "all": "shop.html?c=women"}, "men": {"label": "Men", "thumb": "../assets/img/products/p232.webp", "items": [232, 230, 233, 231, 228], "all": "shop.html?c=men"}, "islamic": {"label": "Islamic", "thumb": "../assets/img/products/p237.webp", "items": [237, 236, 234], "all": "shop.html?c=islamic"}, "earrings": {"label": "Earrings", "thumb": "../assets/img/products/p244.webp", "items": [244, 245], "all": "shop.html?c=earrings"}, "bracelets": {"label": "Bracelets", "thumb": "../assets/img/products/p233.webp", "items": [233, 231, 229, 250, 247, 246], "all": "shop.html?c=bracelets"}, "necklaces": {"label": "Necklaces", "thumb": "../assets/img/products/p243.webp", "items": [243, 240, 242, 241, 232, 230], "all": "shop.html?c=necklaces"}, "sale": {"label": "Sale", "thumb": "../assets/img/products/p250.webp", "items": [250, 239, 237, 236, 234, 233], "all": "shop.html?c=sale"}}}</script>
 
     <section class="hero">
       <picture>
@@ -654,6 +655,24 @@
         <a class="bag-view" href="cart.html">View bag</a>
       </div>
     </aside>
+  </div>
+
+  <div class="panel story-view" id="story" aria-hidden="true">
+    <div class="backdrop" data-close></div>
+    <div class="sv-box" role="dialog" aria-modal="true" aria-label="Story">
+      <img id="sv-img" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" alt="">
+      <div class="sv-bars" id="sv-bars"></div>
+      <div class="sv-head"><img id="sv-thumb" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" alt=""><span id="sv-label"></span>
+        <button class="sv-close" type="button" aria-label="Close story" data-close><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+      <button class="sv-tap sv-prev" type="button" aria-label="Previous" data-sv="-1"></button>
+      <button class="sv-tap sv-next" type="button" aria-label="Next" data-sv="1"></button>
+      <div class="sv-foot">
+        <h3 id="sv-name"></h3>
+        <p id="sv-price"></p>
+        <button class="btn btn-accent btn-block" type="button" id="sv-add"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1 13H6L5 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg> Add to bag</button>
+        <div class="sv-links"><a id="sv-link" href="#">View details</a><a id="sv-all" href="#">See all</a></div>
+      </div>
+    </div>
   </div>
 
   <div class="toast" id="toast" role="status"><span id="toast-text">Added to bag</span><a href="checkout.html">Checkout</a></div>

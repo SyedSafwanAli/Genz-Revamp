@@ -1,4 +1,5 @@
 """Design B — "bold" (black / white / gold, Anton + Poppins). Was index-v3.html."""
+import json
 from .common import PRODUCTS, STORE, I, e, rs
 
 name = "bold"
@@ -113,6 +114,30 @@ def footer(ctx, page):
   </footer>'''
 
 
+def story_panel(page):
+    if page.get("nav") != "home":
+        return ""
+    blank = "data:image/gif;base64,R0lGODlhAQABAAAAACw="
+    return f'''  <div class="panel story-view" id="story" aria-hidden="true">
+    <div class="backdrop" data-close></div>
+    <div class="sv-box" role="dialog" aria-modal="true" aria-label="Story">
+      <img id="sv-img" src="{blank}" alt="">
+      <div class="sv-bars" id="sv-bars"></div>
+      <div class="sv-head"><img id="sv-thumb" src="{blank}" alt=""><span id="sv-label"></span>
+        <button class="sv-close" type="button" aria-label="Close story" data-close>{I["close"]}</button></div>
+      <button class="sv-tap sv-prev" type="button" aria-label="Previous" data-sv="-1"></button>
+      <button class="sv-tap sv-next" type="button" aria-label="Next" data-sv="1"></button>
+      <div class="sv-foot">
+        <h3 id="sv-name"></h3>
+        <p id="sv-price"></p>
+        <button class="btn btn-accent btn-block" type="button" id="sv-add">{I["bag"]} Add to bag</button>
+        <div class="sv-links"><a id="sv-link" href="#">View details</a><a id="sv-all" href="#">See all</a></div>
+      </div>
+    </div>
+  </div>
+'''
+
+
 def chrome(ctx, page):
     """Bottom nav, menu + bag panels, toast, WhatsApp button."""
     R = ctx.R
@@ -155,6 +180,7 @@ def chrome(ctx, page):
     </aside>
   </div>
 
+{story_panel(page)}
   <div class="toast" id="toast" role="status"><span id="toast-text">Added to bag</span><a href="{R}checkout.html">Checkout</a></div>
   <p class="sr-only" id="bag-status" aria-live="polite"></p>
   <a class="wa" href="https://wa.me/{STORE["wa"]}" aria-label="Chat on WhatsApp" rel="noopener">{I["wa"]}</a>'''
@@ -195,7 +221,18 @@ def home(ctx):
                ("Islamic", "shop.html?c=islamic", PRODUCTS[237]["img"], ""), ("Earrings", "shop.html?c=earrings", PRODUCTS[244]["img"], ""),
                ("Bracelets", "shop.html?c=bracelets", PRODUCTS[233]["img"], ""), ("Necklaces", "shop.html?c=necklaces", PRODUCTS[243]["img"], ""),
                ("Sale", "shop.html?c=sale", PRODUCTS[250]["img"], " sale")]
-    circ = "".join(f'<a class="circle{c}" href="{R}{h}"><span class="circle-img"><img src="{A}{img}" alt="" width="74" height="74" decoding="async"></span>{n}</a>' for n, h, img, c in circles)
+    by_off = sorted(PRODUCTS, key=lambda i: (-PRODUCTS[i]["off"], -i))
+    story_items = {"new": NEW[:6], "women": [247, 240, 244, 242, 250, 248], "men": [232, 230, 233, 231, 228],
+                   "islamic": ISLAMIC, "earrings": [244, 245], "bracelets": [233, 231, 229, 250, 247, 246],
+                   "necklaces": [243, 240, 242, 241, 232, 230], "sale": by_off[:6]}
+    stories = {}
+    circ = ""
+    for n, h, img, c in circles:
+        key = h.split("c=")[1]
+        stories[key] = {"label": n, "thumb": A + img, "items": story_items[key], "all": R + h}
+        circ += (f'<button class="circle{c}" type="button" data-story="{key}" aria-label="View {e(n)} story">'
+                 f'<span class="circle-img"><img src="{A}{img}" alt="" width="74" height="74" decoding="async"></span>{n}</button>')
+    story_json = json.dumps({"stories": stories}, ensure_ascii=False).replace("</", "<\\/")
     look_sale = sum(PRODUCTS[i]["price"] for i in LOOK)
     look_reg = sum(PRODUCTS[i]["regular"] for i in LOOK)
     spots = "".join(f'<button class="spot" type="button" style="left:{HOTSPOTS[pid][0]}%;top:{HOTSPOTS[pid][1]}%" data-spot="{pid}" aria-label="{e(PRODUCTS[pid]["name"])}">{n}</button>' for n, pid in enumerate(LOOK, 1))
@@ -210,7 +247,8 @@ def home(ctx):
     poster = lambda href, img, alt, t1, t2, cta: f'''<a class="poster reveal" href="{R}{href}"><img src="{A}{img}" alt="{alt}" width="800" height="1000" loading="lazy" decoding="async">
           <div class="poster-text"><span class="dash"></span><h3 class="display">{t1} <em>{t2}</em></h3><span>{cta} {I["arrow"]}</span></div></a>'''
     return f'''
-    <nav class="circles" aria-label="Shop by category"><div class="circles-row">{circ}</div></nav>
+    <nav class="circles" aria-label="Category stories"><div class="circles-row">{circ}</div></nav>
+    <script type="application/json" id="genz-data">{story_json}</script>
 
     <section class="hero">
       <picture>
