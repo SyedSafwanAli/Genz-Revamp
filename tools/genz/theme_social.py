@@ -115,7 +115,7 @@ def footer(ctx, page):
       <div class="footer-bottom">
         <span>© 2026 Gen Z Jewellery · {STORE["city"]}</span>
         <span class="dev-credit">Developed by <a href="https://www.thetechio.com/" rel="noopener" target="_blank">The Tech IO</a></span>
-        <div class="pay"><span>Cash on Delivery</span><span>EasyPaisa</span></div>
+        <div class="pay"><span>Cash on Delivery</span></div>
       </div>
     </div>
   </footer>'''

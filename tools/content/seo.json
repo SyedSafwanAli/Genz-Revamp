@@ -1,25 +1,46 @@
 {
   "home": {
     "title": "Fashion Jewellery Online | Gen Z Jewellery",
-      "meta": "Shop fashion jewellery online in Pakistan at Gen Z Jewellery. Gold-tone and silver-tone styles, Cash on Delivery and free delivery nationwide today.",
+    "meta": "Shop fashion jewellery online in Pakistan at Gen Z Jewellery. Gold-tone and silver-tone styles, Cash on Delivery and free delivery nationwide today.",
     "h2": "Fashion jewellery for your everyday and occasion looks",
-    "body_html": "<h2>Welcome to Gen Z Jewellery</h2><p>Gen Z Jewellery is an online jewellery store in Karachi, Pakistan, made for young people who want affordable fashion pieces for everyday styling and special plans. Explore gold-tone and silver-tone designs that let you switch up an outfit without overthinking it.</p><h2>Shop your kind of detail</h2><p>Browse <strong>necklaces</strong> with black onyx, green emerald-colour stone, swan and round crystal pendant looks. Find chain bracelets, bangles, tennis-style bracelets and stud earrings, including onyx square and round styles. Our men's selection includes stainless steel rope, snake and foxtail chains, chain bracelets and a brown leather braided bracelet. You can also choose respectful faith-inspired Islamic pendants, including Allah, Ayatul Kursi, Ya Hussain, Naad-e-Ali and Zulfiqar designs.</p><h2>Easy to order, ready to gift</h2><p>Sale prices range from Rs 400 to Rs 1,380, with many pieces reduced. Pay with Cash on Delivery anywhere in Pakistan or EasyPaisa, and enjoy free delivery in 3–5 working days. Need a present for Eid, a birthday, mehndi or nikkah? Add a velvet pouch, gift box or premium box at checkout, along with a free note card.</p><h2>Shop with clarity</h2><p>Unused, unworn items in original packaging can be returned within seven days of delivery. If an item arrives damaged or wrong, report it within 48 hours for a replacement or refund. For help choosing, WhatsApp us on 0335 3210988.</p>",
+    "body_html": "<h2>Welcome to Gen Z Jewellery</h2><p>Gen Z Jewellery is an online jewellery store in Karachi, Pakistan, made for young people who want affordable fashion pieces for everyday styling and special plans. Explore gold-tone and silver-tone designs that let you switch up an outfit without overthinking it.</p><h2>Shop your kind of detail</h2><p>Browse <strong>necklaces</strong> with black onyx, green emerald-colour stone, swan and round crystal pendant looks. Find chain bracelets, bangles, tennis-style bracelets and stud earrings, including onyx square and round styles. Our men's selection includes stainless steel rope, snake and foxtail chains, chain bracelets and a brown leather braided bracelet. You can also choose respectful faith-inspired Islamic pendants, including Allah, Ayatul Kursi, Ya Hussain, Naad-e-Ali and Zulfiqar designs.</p><h2>Easy to order, ready to gift</h2><p>Sale prices range from Rs 400 to Rs 1,380, with many pieces reduced. Pay with Cash on Delivery anywhere in Pakistan, and enjoy free delivery in 3–5 working days. Need a present for Eid, a birthday, mehndi or nikkah? Add a velvet pouch, gift box or premium box at checkout, along with a free note card.</p><h2>Shop with clarity</h2><p>Unused, unworn items in original packaging can be returned within seven days of delivery. If an item arrives damaged or wrong, report it within 48 hours for a replacement or refund. For help choosing, WhatsApp us on 0335 3210988.</p>",
     "faq": [
-      {"q":"Do you offer Cash on Delivery?","a":"Yes. Cash on Delivery is available all over Pakistan, and EasyPaisa is also accepted."},
-      {"q":"Is delivery free?","a":"Yes, delivery is free. Orders are delivered in 3–5 working days."},
-      {"q":"Can I return an item?","a":"Unused, unworn items in original packaging may be returned within seven days of delivery."},
-      {"q":"Can I add gift packaging?","a":"Yes. Velvet pouch, gift box and premium box options, plus a free note card, are available at checkout."}
+      {
+        "q": "Do you offer Cash on Delivery?",
+        "a": "Yes. Cash on Delivery is available all over Pakistan."
+      },
+      {
+        "q": "Is delivery free?",
+        "a": "Yes, delivery is free. Orders are delivered in 3–5 working days."
+      },
+      {
+        "q": "Can I return an item?",
+        "a": "Unused, unworn items in original packaging may be returned within seven days of delivery."
+      },
+      {
+        "q": "Can I add gift packaging?",
+        "a": "Yes. Velvet pouch, gift box and premium box options, plus a free note card, are available at checkout."
+      }
     ]
   },
   "shop": {
     "title": "Shop Fashion Jewellery | Gen Z Jewellery",
-      "meta": "Shop affordable fashion jewellery in Pakistan from Gen Z Jewellery. Discover sale styles with Cash on Delivery, EasyPaisa and free delivery today.",
+    "meta": "Shop affordable fashion jewellery in Pakistan from Gen Z Jewellery. Discover sale styles with Cash on Delivery and free delivery today.",
     "intro": "Find an affordable finishing touch for daily outfits, celebrations and gifting. Explore gold-tone and silver-tone pieces for women and men.",
-    "body_html": "<h2>A collection for different moods</h2><p>Start with the piece you will wear most: a pendant necklace for a simple neckline, studs for an easy everyday detail, or a bracelet to stack with your watch. Gen Z Jewellery brings together fashion styles in gold-tone and silver-tone finishes at accessible sale prices.</p><h2>Choose by occasion</h2><p>For a polished daytime look, try round studs or a clean bangle. A swan bangle, tennis-style bracelet or crystal pendant can add extra detail for dinner, Eid, mehndi or nikkah plans. Men's rope, snake and foxtail chains offer distinct looks, while the brown leather braided bracelet gives a different texture.</p><h2>Faith-inspired and gift-ready choices</h2><p>Our Islamic pendant selection includes Allah, Ayatul Kursi, Ya Hussain, Naad-e-Ali and Zulfiqar designs, presented respectfully as jewellery. At checkout, choose a velvet pouch, gift box or premium box and include a free note card for a more considered present.</p><h2>Order with confidence</h2><p>Cash on Delivery is available throughout Pakistan; EasyPaisa is another payment option. Delivery is free and takes 3–5 working days. Keep items away from water, perfume and sweat, then store them separately in a pouch and wipe gently with a soft dry cloth.</p>",
+    "body_html": "<h2>A collection for different moods</h2><p>Start with the piece you will wear most: a pendant necklace for a simple neckline, studs for an easy everyday detail, or a bracelet to stack with your watch. Gen Z Jewellery brings together fashion styles in gold-tone and silver-tone finishes at accessible sale prices.</p><h2>Choose by occasion</h2><p>For a polished daytime look, try round studs or a clean bangle. A swan bangle, tennis-style bracelet or crystal pendant can add extra detail for dinner, Eid, mehndi or nikkah plans. Men's rope, snake and foxtail chains offer distinct looks, while the brown leather braided bracelet gives a different texture.</p><h2>Faith-inspired and gift-ready choices</h2><p>Our Islamic pendant selection includes Allah, Ayatul Kursi, Ya Hussain, Naad-e-Ali and Zulfiqar designs, presented respectfully as jewellery. At checkout, choose a velvet pouch, gift box or premium box and include a free note card for a more considered present.</p><h2>Order with confidence</h2><p>Cash on Delivery is available throughout Pakistan. Delivery is free and takes 3–5 working days. Keep items away from water, perfume and sweat, then store them separately in a pouch and wipe gently with a soft dry cloth.</p>",
     "faq": [
-      {"q":"What is the price range?","a":"Sale prices range from Rs 400 to Rs 1,380."},
-      {"q":"How long does delivery take?","a":"Free delivery takes 3–5 working days across Pakistan."},
-      {"q":"Which payment methods can I use?","a":"You can pay with Cash on Delivery or EasyPaisa."}
+      {
+        "q": "What is the price range?",
+        "a": "Sale prices range from Rs 400 to Rs 1,380."
+      },
+      {
+        "q": "How long does delivery take?",
+        "a": "Free delivery takes 3–5 working days across Pakistan."
+      },
+      {
+        "q": "Which payment methods can I use?",
+        "a": "You can pay with Cash on Delivery."
+      }
     ]
   },
   "categories": {
@@ -28,96 +49,252 @@
       "meta": "Explore new arrivals jewellery Pakistan shoppers can style now at Gen Z Jewellery. Order with Cash on Delivery and free delivery nationwide.",
       "h1": "New arrivals jewellery Pakistan",
       "intro": "See the latest fashion pieces added to Gen Z Jewellery and find a fresh detail for your next outfit or gift.",
-      "body_html": "<h2>Fresh details for your rotation</h2><p>New arrivals are the place to spot a different finishing touch for your everyday wardrobe. Explore gold-tone and silver-tone fashion jewellery with pendant, stud, bracelet and bangle options to match how you dress now.</p><h2>Pick a look that feels like you</h2><p>Choose a neat pair of studs when you want something understated, or bring attention to your neckline with a pendant. A chain bracelet can be worn alone for a lighter look, while a bangle or tennis-style bracelet can make a simple outfit feel more intentional.</p><h2>Make it occasion-ready</h2><p>Planning an Eid visit, birthday dinner, mehndi or nikkah? Select gift packaging at checkout: velvet pouch, gift box or premium box. A free note card is available too, so your present has a personal touch without extra searching.</p><h2>Wear and store with care</h2><p>Keep fashion jewellery away from water, perfume and sweat. After wearing, wipe it with a soft dry cloth and store it separately in a pouch. Cash on Delivery and EasyPaisa are available, with free delivery in 3–5 working days across Pakistan for every order.</p>",
-      "faq": [{"q":"How do I pay for new arrivals?","a":"Cash on Delivery is available all over Pakistan, and EasyPaisa is accepted."},{"q":"Can I gift an item?","a":"Yes. Add a velvet pouch, gift box or premium box at checkout, plus a free note card."},{"q":"How should I care for a new piece?","a":"Keep it away from water, perfume and sweat; wipe with a soft dry cloth and store separately in a pouch."}]
+      "body_html": "<h2>Fresh details for your rotation</h2><p>New arrivals are the place to spot a different finishing touch for your everyday wardrobe. Explore gold-tone and silver-tone fashion jewellery with pendant, stud, bracelet and bangle options to match how you dress now.</p><h2>Pick a look that feels like you</h2><p>Choose a neat pair of studs when you want something understated, or bring attention to your neckline with a pendant. A chain bracelet can be worn alone for a lighter look, while a bangle or tennis-style bracelet can make a simple outfit feel more intentional.</p><h2>Make it occasion-ready</h2><p>Planning an Eid visit, birthday dinner, mehndi or nikkah? Select gift packaging at checkout: velvet pouch, gift box or premium box. A free note card is available too, so your present has a personal touch without extra searching.</p><h2>Wear and store with care</h2><p>Keep fashion jewellery away from water, perfume and sweat. After wearing, wipe it with a soft dry cloth and store it separately in a pouch. Cash on Delivery is available, with free delivery in 3–5 working days across Pakistan for every order.</p>",
+      "faq": [
+        {
+          "q": "How do I pay for new arrivals?",
+          "a": "Cash on Delivery is available all over Pakistan."
+        },
+        {
+          "q": "Can I gift an item?",
+          "a": "Yes. Add a velvet pouch, gift box or premium box at checkout, plus a free note card."
+        },
+        {
+          "q": "How should I care for a new piece?",
+          "a": "Keep it away from water, perfume and sweat; wipe with a soft dry cloth and store separately in a pouch."
+        }
+      ]
     },
     "women": {
       "title": "Women's Jewellery Online Pakistan | Gen Z Jewellery",
       "meta": "Shop women's jewellery online Pakistan at Gen Z Jewellery: affordable bracelets, bangles, earrings and necklaces. Cash on Delivery and free delivery.",
       "h1": "Women's jewellery online Pakistan",
       "intro": "Explore affordable fashion earrings, necklaces, bracelets and bangles for an easy everyday update or a dressed-up occasion.",
-      "body_html": "<h2>Build a look around one detail</h2><p>Women's fashion jewellery can be the small detail that brings an outfit together. Start with gold-tone or silver-tone studs, a pendant necklace, a bangle or a bracelet, then choose whether you want the rest of your look quiet or layered.</p><h2>Styles for every plan</h2><p>Round studs and onyx square studs suit a simple daytime outfit. For a more expressive neckline, choose black onyx, green emerald-colour stone, swan or round crystal pendant designs. Roman numeral and swan bangles, chain bracelets and a tennis-style bracelet give you options for sleeves and wrists.</p><h2>Gifts without the last-minute rush</h2><p>For birthdays, Eid, mehndi or nikkah gifting, add a velvet pouch, gift box or premium box at checkout. Every gift order can include a free note card. Sale prices make it easier to choose a thoughtful piece while staying within your plan.</p><h2>Simple care, easy ordering</h2><p>Avoid water, perfume and sweat; keep each item separately in a pouch and wipe it with a soft dry cloth. Pay by Cash on Delivery or EasyPaisa. Delivery is free throughout Pakistan and takes 3–5 working days.</p>",
-      "faq": [{"q":"What women's styles are available?","a":"The collection includes stud earrings, pendant necklaces, bangles, chain bracelets and a tennis-style bracelet."},{"q":"Can I return my order?","a":"Unused, unworn items in original packaging can be returned within seven days of delivery."},{"q":"Is Cash on Delivery available?","a":"Yes, Cash on Delivery is available all over Pakistan."}]
+      "body_html": "<h2>Build a look around one detail</h2><p>Women's fashion jewellery can be the small detail that brings an outfit together. Start with gold-tone or silver-tone studs, a pendant necklace, a bangle or a bracelet, then choose whether you want the rest of your look quiet or layered.</p><h2>Styles for every plan</h2><p>Round studs and onyx square studs suit a simple daytime outfit. For a more expressive neckline, choose black onyx, green emerald-colour stone, swan or round crystal pendant designs. Roman numeral and swan bangles, chain bracelets and a tennis-style bracelet give you options for sleeves and wrists.</p><h2>Gifts without the last-minute rush</h2><p>For birthdays, Eid, mehndi or nikkah gifting, add a velvet pouch, gift box or premium box at checkout. Every gift order can include a free note card. Sale prices make it easier to choose a thoughtful piece while staying within your plan.</p><h2>Simple care, easy ordering</h2><p>Avoid water, perfume and sweat; keep each item separately in a pouch and wipe it with a soft dry cloth. Pay by Cash on Delivery. Delivery is free throughout Pakistan and takes 3–5 working days.</p>",
+      "faq": [
+        {
+          "q": "What women's styles are available?",
+          "a": "The collection includes stud earrings, pendant necklaces, bangles, chain bracelets and a tennis-style bracelet."
+        },
+        {
+          "q": "Can I return my order?",
+          "a": "Unused, unworn items in original packaging can be returned within seven days of delivery."
+        },
+        {
+          "q": "Is Cash on Delivery available?",
+          "a": "Yes, Cash on Delivery is available all over Pakistan."
+        }
+      ]
     },
     "men": {
       "title": "Men's Jewellery Pakistan | Gen Z Jewellery",
       "meta": "Shop men's jewellery and chains for men Pakistan at Gen Z Jewellery. Stainless steel and leather styles with Cash on Delivery and free delivery.",
       "h1": "Men's jewellery and chains for men Pakistan",
       "intro": "Choose a straightforward chain, bracelet or faith-inspired pendant to add a considered finishing detail to your style.",
-      "body_html": "<h2>Men's pieces with distinct textures</h2><p>Choose a chain based on the look you want to make. Stainless steel rope, snake and foxtail chains each bring a different texture, while stainless steel chain bracelets offer a coordinated wrist option. The brown leather braided bracelet is a relaxed alternative.</p><h2>Keep the outfit balanced</h2><p>A single chain works well with a plain tee, shirt or kurta. Pair a chain bracelet with your watch when you want a little more detail, or keep the leather bracelet on its own for an uncomplicated everyday finish. Pick one focal piece if you prefer a cleaner look.</p><h2>Meaningful gift options</h2><p>Faith-inspired Islamic pendant designs include Allah, Ayatul Kursi, Ya Hussain, Naad-e-Ali and Zulfiqar. They are offered respectfully as jewellery. For gifting, select a velvet pouch, gift box or premium box at checkout and add the free note card.</p><h2>Ordering and care</h2><p>Cash on Delivery is offered all over Pakistan, with EasyPaisa also accepted. Delivery is free in 3–5 working days. Keep jewellery away from water, perfume and sweat, store it separately in a pouch, and wipe it with a soft dry cloth.</p>",
-      "faq": [{"q":"Which men's chains are available?","a":"The men's selection includes stainless steel rope, snake and foxtail chains."},{"q":"Are there bracelet options?","a":"Yes. Choose stainless steel chain bracelets or a brown leather braided bracelet."},{"q":"Can damaged or wrong items be replaced?","a":"Report a damaged or wrong item within 48 hours for a replacement or refund."}]
+      "body_html": "<h2>Men's pieces with distinct textures</h2><p>Choose a chain based on the look you want to make. Stainless steel rope, snake and foxtail chains each bring a different texture, while stainless steel chain bracelets offer a coordinated wrist option. The brown leather braided bracelet is a relaxed alternative.</p><h2>Keep the outfit balanced</h2><p>A single chain works well with a plain tee, shirt or kurta. Pair a chain bracelet with your watch when you want a little more detail, or keep the leather bracelet on its own for an uncomplicated everyday finish. Pick one focal piece if you prefer a cleaner look.</p><h2>Meaningful gift options</h2><p>Faith-inspired Islamic pendant designs include Allah, Ayatul Kursi, Ya Hussain, Naad-e-Ali and Zulfiqar. They are offered respectfully as jewellery. For gifting, select a velvet pouch, gift box or premium box at checkout and add the free note card.</p><h2>Ordering and care</h2><p>Cash on Delivery is offered all over Pakistan. Delivery is free in 3–5 working days. Keep jewellery away from water, perfume and sweat, store it separately in a pouch, and wipe it with a soft dry cloth.</p>",
+      "faq": [
+        {
+          "q": "Which men's chains are available?",
+          "a": "The men's selection includes stainless steel rope, snake and foxtail chains."
+        },
+        {
+          "q": "Are there bracelet options?",
+          "a": "Yes. Choose stainless steel chain bracelets or a brown leather braided bracelet."
+        },
+        {
+          "q": "Can damaged or wrong items be replaced?",
+          "a": "Report a damaged or wrong item within 48 hours for a replacement or refund."
+        }
+      ]
     },
     "islamic": {
       "title": "Islamic Pendant Pakistan | Gen Z Jewellery",
       "meta": "Shop Islamic pendant Pakistan designs at Gen Z Jewellery, including Allah, Ayatul Kursi and Zulfiqar. Cash on Delivery and free delivery today.",
       "h1": "Islamic jewellery and Islamic pendants Pakistan",
       "intro": "Discover respectful faith-inspired jewellery featuring Allah, Ayatul Kursi, Naad-e-Ali, Ya Hussain and Zulfiqar pendant designs.",
-      "body_html": "<h2>Faith-inspired pieces, respectfully presented</h2><p>Our Islamic jewellery collection brings together pendant designs with Allah, Ayatul Kursi, Ya Hussain, Naad-e-Ali and Zulfiqar motifs. These are faith-inspired jewellery choices for those who want a meaningful-looking accessory or a considered gift.</p><h2>Find the right pendant style</h2><p>Consider which design speaks to the person wearing it, then choose a chain look that fits their usual wardrobe. Stainless steel Islamic pendants and chains can be worn with casual clothing, kurta or a more dressed-up outfit. Keeping the rest of the look simple lets the pendant remain the focal detail.</p><h2>A thoughtful present</h2><p>For Eid, a birthday or another personal occasion, add a velvet pouch, gift box or premium box at checkout. A free note card can help you share your message. Browse carefully and select the design that feels appropriate for the recipient.</p><h2>Care and ordering information</h2><p>Keep the piece away from water, perfume and sweat. Store it separately in a pouch and wipe with a soft dry cloth. Cash on Delivery is available across Pakistan, EasyPaisa is accepted, and free delivery takes 3–5 working days.</p>",
-      "faq": [{"q":"Which Islamic pendant designs are available?","a":"Options include Allah, Ayatul Kursi, Ya Hussain, Naad-e-Ali and Zulfiqar designs."},{"q":"Can I send an Islamic pendant as a gift?","a":"Yes. Gift packaging and a free note card are available at checkout."},{"q":"How do I care for the pendant?","a":"Avoid water, perfume and sweat. Store it separately in a pouch and wipe with a soft dry cloth."}]
+      "body_html": "<h2>Faith-inspired pieces, respectfully presented</h2><p>Our Islamic jewellery collection brings together pendant designs with Allah, Ayatul Kursi, Ya Hussain, Naad-e-Ali and Zulfiqar motifs. These are faith-inspired jewellery choices for those who want a meaningful-looking accessory or a considered gift.</p><h2>Find the right pendant style</h2><p>Consider which design speaks to the person wearing it, then choose a chain look that fits their usual wardrobe. Stainless steel Islamic pendants and chains can be worn with casual clothing, kurta or a more dressed-up outfit. Keeping the rest of the look simple lets the pendant remain the focal detail.</p><h2>A thoughtful present</h2><p>For Eid, a birthday or another personal occasion, add a velvet pouch, gift box or premium box at checkout. A free note card can help you share your message. Browse carefully and select the design that feels appropriate for the recipient.</p><h2>Care and ordering information</h2><p>Keep the piece away from water, perfume and sweat. Store it separately in a pouch and wipe with a soft dry cloth. Cash on Delivery is available across Pakistan, and free delivery takes 3–5 working days.</p>",
+      "faq": [
+        {
+          "q": "Which Islamic pendant designs are available?",
+          "a": "Options include Allah, Ayatul Kursi, Ya Hussain, Naad-e-Ali and Zulfiqar designs."
+        },
+        {
+          "q": "Can I send an Islamic pendant as a gift?",
+          "a": "Yes. Gift packaging and a free note card are available at checkout."
+        },
+        {
+          "q": "How do I care for the pendant?",
+          "a": "Avoid water, perfume and sweat. Store it separately in a pouch and wipe with a soft dry cloth."
+        }
+      ]
     },
     "necklaces": {
       "title": "Pendant Necklaces Pakistan | Gen Z Jewellery",
       "meta": "Shop pendant necklaces Pakistan at Gen Z Jewellery, from onyx-style stones to swan and crystal looks. Cash on Delivery and free delivery today.",
       "h1": "Pendant necklaces Pakistan",
       "intro": "Choose a pendant necklace to add a focal point to casual outfits, festive dressing or a gift for someone special.",
-      "body_html": "<h2>One pendant, many outfit ideas</h2><p>A pendant necklace can change the feel of a plain top, shirt or kurta with very little effort. The collection includes black onyx, green emerald-colour stone, swan and round crystal pendant looks in gold-tone and silver-tone styles.</p><h2>Match the neckline and mood</h2><p>Use a pendant as the main detail with an open or simple neckline. A round crystal pendant can suit a cleaner, polished outfit, while black onyx or emerald-colour stone looks create stronger contrast. Swan designs offer a softer decorative option for a dinner, Eid visit or gift.</p><h2>Give it a finished presentation</h2><p>When you are buying for a birthday, mehndi or nikkah, select a velvet pouch, gift box or premium box at checkout. The free note card lets you add a short message. Sale prices range from Rs 400 to Rs 1,380 across the store.</p><h2>Keep your necklace looking its best</h2><p>Avoid water, perfume and sweat. After use, wipe it with a soft dry cloth and store it separately in a pouch to reduce contact with other pieces. Order with Cash on Delivery or EasyPaisa; delivery is free in 3–5 working days.</p>",
-      "faq": [{"q":"What pendant styles can I choose?","a":"Options include black onyx, green emerald-colour stone, swan and round crystal pendant designs."},{"q":"Are the stone pieces genuine gemstones?","a":"They are described as stone pieces; no claim is made that the stones are genuine gems."},{"q":"How long is delivery?","a":"Free delivery across Pakistan takes 3–5 working days."}]
+      "body_html": "<h2>One pendant, many outfit ideas</h2><p>A pendant necklace can change the feel of a plain top, shirt or kurta with very little effort. The collection includes black onyx, green emerald-colour stone, swan and round crystal pendant looks in gold-tone and silver-tone styles.</p><h2>Match the neckline and mood</h2><p>Use a pendant as the main detail with an open or simple neckline. A round crystal pendant can suit a cleaner, polished outfit, while black onyx or emerald-colour stone looks create stronger contrast. Swan designs offer a softer decorative option for a dinner, Eid visit or gift.</p><h2>Give it a finished presentation</h2><p>When you are buying for a birthday, mehndi or nikkah, select a velvet pouch, gift box or premium box at checkout. The free note card lets you add a short message. Sale prices range from Rs 400 to Rs 1,380 across the store.</p><h2>Keep your necklace looking its best</h2><p>Avoid water, perfume and sweat. After use, wipe it with a soft dry cloth and store it separately in a pouch to reduce contact with other pieces. Order with Cash on Delivery; delivery is free in 3–5 working days.</p>",
+      "faq": [
+        {
+          "q": "What pendant styles can I choose?",
+          "a": "Options include black onyx, green emerald-colour stone, swan and round crystal pendant designs."
+        },
+        {
+          "q": "Are the stone pieces genuine gemstones?",
+          "a": "They are described as stone pieces; no claim is made that the stones are genuine gems."
+        },
+        {
+          "q": "How long is delivery?",
+          "a": "Free delivery across Pakistan takes 3–5 working days."
+        }
+      ]
     },
     "chains": {
       "title": "Chains for Men Pakistan | Gen Z Jewellery",
       "meta": "Shop chains for men Pakistan at Gen Z Jewellery: stainless steel rope, snake and foxtail styles. Cash on Delivery and free delivery nationwide.",
       "h1": "Chains for men Pakistan",
       "intro": "Explore stainless steel rope, snake and foxtail chains for a clean, layered or more textured everyday look.",
-      "body_html": "<h2>Choose your chain texture</h2><p>Men's chains are an easy way to add structure to a simple outfit. Stainless steel rope chains have a twisted look, snake chains offer a smoother profile, and foxtail chains bring a more detailed texture. Choose the one that best fits your usual style.</p><h2>Ways to wear it</h2><p>Wear one chain with a plain tee, shirt or kurta for a focused finish. If you also choose a bracelet, keep the rest of your accessories minimal so each piece has room to stand out. A chain can work for day-to-day dressing or when you are heading to a dinner or gathering.</p><h2>Gift a wearable detail</h2><p>A chain makes a practical present when you know someone prefers a straightforward accessory. Select a velvet pouch, gift box or premium box at checkout, and add the free note card for a personal message. Check sale prices before choosing your style.</p><h2>Care and delivery</h2><p>Keep chains away from water, perfume and sweat, then store them separately in a pouch. Wipe with a soft dry cloth after wearing. Cash on Delivery is available throughout Pakistan, EasyPaisa is accepted, and free delivery takes 3–5 working days.</p>",
-      "faq": [{"q":"What chain styles do you sell?","a":"Choose from stainless steel rope, snake and foxtail chains."},{"q":"Can I pay by EasyPaisa?","a":"Yes, EasyPaisa is accepted alongside Cash on Delivery."},{"q":"Can I return a chain?","a":"Unused, unworn chains in original packaging may be returned within seven days of delivery."}]
+      "body_html": "<h2>Choose your chain texture</h2><p>Men's chains are an easy way to add structure to a simple outfit. Stainless steel rope chains have a twisted look, snake chains offer a smoother profile, and foxtail chains bring a more detailed texture. Choose the one that best fits your usual style.</p><h2>Ways to wear it</h2><p>Wear one chain with a plain tee, shirt or kurta for a focused finish. If you also choose a bracelet, keep the rest of your accessories minimal so each piece has room to stand out. A chain can work for day-to-day dressing or when you are heading to a dinner or gathering.</p><h2>Gift a wearable detail</h2><p>A chain makes a practical present when you know someone prefers a straightforward accessory. Select a velvet pouch, gift box or premium box at checkout, and add the free note card for a personal message. Check sale prices before choosing your style.</p><h2>Care and delivery</h2><p>Keep chains away from water, perfume and sweat, then store them separately in a pouch. Wipe with a soft dry cloth after wearing. Cash on Delivery is available throughout Pakistan, and free delivery takes 3–5 working days.</p>",
+      "faq": [
+        {
+          "q": "What chain styles do you sell?",
+          "a": "Choose from stainless steel rope, snake and foxtail chains."
+        },
+        {
+          "q": "Can I pay when my order arrives?",
+          "a": "Yes. Cash on Delivery is available all over Pakistan, so you pay in cash when your order is delivered."
+        },
+        {
+          "q": "Can I return a chain?",
+          "a": "Unused, unworn chains in original packaging may be returned within seven days of delivery."
+        }
+      ]
     },
     "bracelets": {
       "title": "Bracelets Pakistan | Gen Z Jewellery",
       "meta": "Shop bracelets for women and men Pakistan at Gen Z Jewellery: chain, tennis-style and leather options. Cash on Delivery and free delivery today.",
       "h1": "Bracelets for women and men Pakistan",
       "intro": "Find a wrist detail for everyday wear, gifting or occasion styling, with chain, tennis-style and brown leather braided options.",
-      "body_html": "<h2>Find a bracelet that fits your look</h2><p>Bracelets give you an easy styling option whether you dress simply or enjoy extra detail. Explore chain bracelets, a tennis-style bracelet and a brown leather braided bracelet. Gold-tone and silver-tone fashion styles offer different ways to complement an outfit.</p><h2>Style it your way</h2><p>A chain bracelet works as a light everyday accent, while a tennis-style bracelet can make a more polished statement. The brown leather braided bracelet has a casual texture that can pair well with a watch. Wear one piece alone or keep a balanced mix across both wrists.</p><h2>For occasions and presents</h2><p>Choose a bracelet for Eid, a birthday, mehndi or nikkah gifting. At checkout, you can add a velvet pouch, gift box or premium box. The included free note card makes it easier to turn a selected piece into a ready-to-give present.</p><h2>Ordering made straightforward</h2><p>Keep bracelets away from water, perfume and sweat. Store each separately in a pouch and wipe with a soft dry cloth. Pay through Cash on Delivery all over Pakistan or EasyPaisa. Delivery is free and generally takes 3–5 working days.</p>",
-      "faq": [{"q":"What bracelet types are available?","a":"The selection includes chain bracelets, a tennis-style bracelet and a brown leather braided bracelet."},{"q":"How should I store a bracelet?","a":"Store it separately in a pouch after wiping it with a soft dry cloth."},{"q":"Is delivery free?","a":"Yes, delivery is free throughout Pakistan."}]
+      "body_html": "<h2>Find a bracelet that fits your look</h2><p>Bracelets give you an easy styling option whether you dress simply or enjoy extra detail. Explore chain bracelets, a tennis-style bracelet and a brown leather braided bracelet. Gold-tone and silver-tone fashion styles offer different ways to complement an outfit.</p><h2>Style it your way</h2><p>A chain bracelet works as a light everyday accent, while a tennis-style bracelet can make a more polished statement. The brown leather braided bracelet has a casual texture that can pair well with a watch. Wear one piece alone or keep a balanced mix across both wrists.</p><h2>For occasions and presents</h2><p>Choose a bracelet for Eid, a birthday, mehndi or nikkah gifting. At checkout, you can add a velvet pouch, gift box or premium box. The included free note card makes it easier to turn a selected piece into a ready-to-give present.</p><h2>Ordering made straightforward</h2><p>Keep bracelets away from water, perfume and sweat. Store each separately in a pouch and wipe with a soft dry cloth. Pay through Cash on Delivery all over Pakistan. Delivery is free and generally takes 3–5 working days.</p>",
+      "faq": [
+        {
+          "q": "What bracelet types are available?",
+          "a": "The selection includes chain bracelets, a tennis-style bracelet and a brown leather braided bracelet."
+        },
+        {
+          "q": "How should I store a bracelet?",
+          "a": "Store it separately in a pouch after wiping it with a soft dry cloth."
+        },
+        {
+          "q": "Is delivery free?",
+          "a": "Yes, delivery is free throughout Pakistan."
+        }
+      ]
     },
     "bangles": {
       "title": "Bangles Online Pakistan | Gen Z Jewellery",
       "meta": "Buy bangles online Pakistan at Gen Z Jewellery. Explore Roman numeral and swan bangle styles with Cash on Delivery and free delivery nationwide.",
       "h1": "Bangles online Pakistan",
       "intro": "Explore Roman numeral and swan bangle designs for a simple wrist statement, gifting or finishing an occasion outfit.",
-      "body_html": "<h2>A defined wrist detail</h2><p>Bangles offer a clean, structured way to finish your look. At Gen Z Jewellery, Roman numeral and swan bangle designs give you two distinct directions: one more graphic and one more decorative, available among our gold-tone and silver-tone fashion pieces.</p><h2>Choose for your outfit</h2><p>A Roman numeral bangle can complement a minimal shirt, top or kurta when you prefer a neat detail. A swan bangle works when you want something softer for an Eid gathering, dinner, mehndi or nikkah. Let the bangle stand alone, or pair it with simple studs.</p><h2>Ready for gifting</h2><p>If you are choosing a bangle as a present, use the checkout packaging options to make it feel complete. Pick a velvet pouch, gift box or premium box, and include the free note card. Sale prices across the store run from Rs 400 to Rs 1,380.</p><h2>Care for your bangle</h2><p>Keep it away from water, perfume and sweat. Wipe with a soft dry cloth after wear and store it separately in a pouch. Cash on Delivery is available nationwide, EasyPaisa is accepted, and free delivery takes 3–5 working days.</p>",
-      "faq": [{"q":"Which bangle designs are available?","a":"You can choose from Roman numeral and swan bangle designs."},{"q":"Can I add a gift box?","a":"Yes. Velvet pouch, gift box and premium box options are available at checkout."},{"q":"What if I receive a wrong item?","a":"Report a wrong item within 48 hours for a replacement or refund."}]
+      "body_html": "<h2>A defined wrist detail</h2><p>Bangles offer a clean, structured way to finish your look. At Gen Z Jewellery, Roman numeral and swan bangle designs give you two distinct directions: one more graphic and one more decorative, available among our gold-tone and silver-tone fashion pieces.</p><h2>Choose for your outfit</h2><p>A Roman numeral bangle can complement a minimal shirt, top or kurta when you prefer a neat detail. A swan bangle works when you want something softer for an Eid gathering, dinner, mehndi or nikkah. Let the bangle stand alone, or pair it with simple studs.</p><h2>Ready for gifting</h2><p>If you are choosing a bangle as a present, use the checkout packaging options to make it feel complete. Pick a velvet pouch, gift box or premium box, and include the free note card. Sale prices across the store run from Rs 400 to Rs 1,380.</p><h2>Care for your bangle</h2><p>Keep it away from water, perfume and sweat. Wipe with a soft dry cloth after wear and store it separately in a pouch. Cash on Delivery is available nationwide, and free delivery takes 3–5 working days.</p>",
+      "faq": [
+        {
+          "q": "Which bangle designs are available?",
+          "a": "You can choose from Roman numeral and swan bangle designs."
+        },
+        {
+          "q": "Can I add a gift box?",
+          "a": "Yes. Velvet pouch, gift box and premium box options are available at checkout."
+        },
+        {
+          "q": "What if I receive a wrong item?",
+          "a": "Report a wrong item within 48 hours for a replacement or refund."
+        }
+      ]
     },
     "earrings": {
       "title": "Stud Earrings Pakistan | Gen Z Jewellery",
       "meta": "Shop stud earrings Pakistan at Gen Z Jewellery, including onyx square and round styles. Cash on Delivery and free delivery nationwide today.",
       "h1": "Stud earrings Pakistan",
       "intro": "Choose an easy pair of studs for an everyday detail, a more polished outfit or a small but thoughtful gift.",
-      "body_html": "<h2>Small details, clear impact</h2><p>Stud earrings are an uncomplicated way to add interest without changing the rest of your outfit. Choose onyx square studs for a bolder geometric look or round studs for a softer, classic shape in gold-tone or silver-tone fashion styles.</p><h2>Wear them from day to evening</h2><p>Round studs can work with a casual top, shirt or kurta when you want a neat finish. Onyx square studs create contrast with a simple neckline and can take you into dinner, Eid or mehndi plans. Pair them with a pendant or bangle, but keep the look balanced.</p><h2>A little gift with a lot of thought</h2><p>Studs are a useful gift choice when you are unsure of someone's preferred necklace or bracelet style. Add a velvet pouch, gift box or premium box at checkout and write a message on the free note card. Many items are offered at sale prices.</p><h2>Care and payment</h2><p>Keep earrings away from water, perfume and sweat. Wipe them with a soft dry cloth and store them separately in a pouch. Cash on Delivery is available across Pakistan, EasyPaisa is accepted and delivery is free in 3–5 working days.</p>",
-      "faq": [{"q":"Which stud styles are available?","a":"The collection includes onyx square studs and round studs."},{"q":"How do I care for stud earrings?","a":"Keep them away from water, perfume and sweat; wipe with a soft dry cloth and store separately."},{"q":"Can I use Cash on Delivery?","a":"Yes, Cash on Delivery is available all over Pakistan."}]
+      "body_html": "<h2>Small details, clear impact</h2><p>Stud earrings are an uncomplicated way to add interest without changing the rest of your outfit. Choose onyx square studs for a bolder geometric look or round studs for a softer, classic shape in gold-tone or silver-tone fashion styles.</p><h2>Wear them from day to evening</h2><p>Round studs can work with a casual top, shirt or kurta when you want a neat finish. Onyx square studs create contrast with a simple neckline and can take you into dinner, Eid or mehndi plans. Pair them with a pendant or bangle, but keep the look balanced.</p><h2>A little gift with a lot of thought</h2><p>Studs are a useful gift choice when you are unsure of someone's preferred necklace or bracelet style. Add a velvet pouch, gift box or premium box at checkout and write a message on the free note card. Many items are offered at sale prices.</p><h2>Care and payment</h2><p>Keep earrings away from water, perfume and sweat. Wipe them with a soft dry cloth and store them separately in a pouch. Cash on Delivery is available across Pakistan, and delivery is free in 3–5 working days.</p>",
+      "faq": [
+        {
+          "q": "Which stud styles are available?",
+          "a": "The collection includes onyx square studs and round studs."
+        },
+        {
+          "q": "How do I care for stud earrings?",
+          "a": "Keep them away from water, perfume and sweat; wipe with a soft dry cloth and store separately."
+        },
+        {
+          "q": "Can I use Cash on Delivery?",
+          "a": "Yes, Cash on Delivery is available all over Pakistan."
+        }
+      ]
     },
     "gemstone": {
       "title": "Gemstone-Style Jewellery | Gen Z Jewellery",
       "meta": "Shop gemstone-style jewellery at Gen Z Jewellery with onyx and emerald-colour stone pieces. Cash on Delivery and free delivery in Pakistan today.",
       "h1": "Gemstone-style jewellery",
       "intro": "Explore stone-look fashion pieces with black onyx and green emerald-colour details for a bolder necklace or earring accent.",
-      "body_html": "<h2>Colour-led jewellery choices</h2><p>Gemstone-style jewellery is a simple way to bring depth and contrast to an outfit. Explore black onyx and green emerald-colour stone pieces across pendant and stud looks. These are described as stone designs, without any claim that the stones are genuine gems.</p><h2>Style around the stone detail</h2><p>A black onyx pendant or square studs can give a plain outfit a sharper finish. Green emerald-colour stone designs bring a richer colour note to a neutral top, dress or kurta. Let one stone piece be the focus, then add a plain bangle or chain bracelet if you want another detail.</p><h2>Choose a gift with colour</h2><p>A stone-look accessory can be a thoughtful choice for Eid, birthdays, dinner plans, mehndi or nikkah gifting. At checkout, choose from a velvet pouch, gift box or premium box. A free note card is available so you can add your own message.</p><h2>Looking after fashion stones</h2><p>Keep pieces away from water, perfume and sweat. Store them separately in a pouch and wipe them carefully with a soft dry cloth. Cash on Delivery and EasyPaisa are available, while free delivery across Pakistan takes 3–5 working days.</p>",
-      "faq": [{"q":"Are these genuine gemstones?","a":"No claim is made that these are genuine gems; they are described as stone pieces and gemstone-style jewellery."},{"q":"Which stone colours are available?","a":"The collection includes black onyx and green emerald-colour stone looks."},{"q":"Can I return a stone piece?","a":"Unused, unworn items in original packaging can be returned within seven days of delivery."}]
+      "body_html": "<h2>Colour-led jewellery choices</h2><p>Gemstone-style jewellery is a simple way to bring depth and contrast to an outfit. Explore black onyx and green emerald-colour stone pieces across pendant and stud looks. These are described as stone designs, without any claim that the stones are genuine gems.</p><h2>Style around the stone detail</h2><p>A black onyx pendant or square studs can give a plain outfit a sharper finish. Green emerald-colour stone designs bring a richer colour note to a neutral top, dress or kurta. Let one stone piece be the focus, then add a plain bangle or chain bracelet if you want another detail.</p><h2>Choose a gift with colour</h2><p>A stone-look accessory can be a thoughtful choice for Eid, birthdays, dinner plans, mehndi or nikkah gifting. At checkout, choose from a velvet pouch, gift box or premium box. A free note card is available so you can add your own message.</p><h2>Looking after fashion stones</h2><p>Keep pieces away from water, perfume and sweat. Store them separately in a pouch and wipe them carefully with a soft dry cloth. Cash on Delivery is available, while free delivery across Pakistan takes 3–5 working days.</p>",
+      "faq": [
+        {
+          "q": "Are these genuine gemstones?",
+          "a": "No claim is made that these are genuine gems; they are described as stone pieces and gemstone-style jewellery."
+        },
+        {
+          "q": "Which stone colours are available?",
+          "a": "The collection includes black onyx and green emerald-colour stone looks."
+        },
+        {
+          "q": "Can I return a stone piece?",
+          "a": "Unused, unworn items in original packaging can be returned within seven days of delivery."
+        }
+      ]
     },
     "under999": {
       "title": "Jewellery Under Rs 1,000 | Gen Z Jewellery",
       "meta": "Shop jewellery under Rs 1,000 at Gen Z Jewellery in Pakistan. Affordable fashion pieces with Cash on Delivery and free delivery nationwide today.",
       "h1": "Jewellery under Rs 1,000",
       "intro": "Find affordable fashion jewellery for everyday styling and gifting while keeping your choice within a Rs 1,000 budget.",
-      "body_html": "<h2>Affordable details for your wardrobe</h2><p>Shopping jewellery under Rs 1,000 makes it easier to try a different accessory mood without stretching your plan. Browse sale-priced fashion pieces across necklaces, studs, bracelets and bangles, then choose the detail that you will genuinely reach for.</p><h2>Make a smart pick</h2><p>For daily wear, consider round studs, a simple pendant or a chain bracelet. When you want more visual detail for dinner, Eid, mehndi or nikkah, a swan bangle, onyx square studs or stone-look pendant can work well. Decide whether the piece should blend in or be the focal point.</p><h2>Budget-friendly gifting</h2><p>A lower price point can still feel considered with the right presentation. Add a velvet pouch, gift box or premium box at checkout, and use the free note card for your message. Store sale prices range from Rs 400 to Rs 1,380, so check each product price before ordering.</p><h2>Pay and care simply</h2><p>Cash on Delivery is available nationwide and EasyPaisa is accepted. Delivery is free in 3–5 working days. Keep jewellery away from water, perfume and sweat; wipe with a soft dry cloth and store separately in a pouch.</p>",
-      "faq": [{"q":"What is the lowest sale price?","a":"Sale prices start at Rs 400."},{"q":"Are all products under Rs 1,000?","a":"No. Store sale prices range from Rs 400 to Rs 1,380; check the product price before ordering."},{"q":"Is free delivery included?","a":"Yes, delivery is free across Pakistan and takes 3–5 working days."}]
+      "body_html": "<h2>Affordable details for your wardrobe</h2><p>Shopping jewellery under Rs 1,000 makes it easier to try a different accessory mood without stretching your plan. Browse sale-priced fashion pieces across necklaces, studs, bracelets and bangles, then choose the detail that you will genuinely reach for.</p><h2>Make a smart pick</h2><p>For daily wear, consider round studs, a simple pendant or a chain bracelet. When you want more visual detail for dinner, Eid, mehndi or nikkah, a swan bangle, onyx square studs or stone-look pendant can work well. Decide whether the piece should blend in or be the focal point.</p><h2>Budget-friendly gifting</h2><p>A lower price point can still feel considered with the right presentation. Add a velvet pouch, gift box or premium box at checkout, and use the free note card for your message. Store sale prices range from Rs 400 to Rs 1,380, so check each product price before ordering.</p><h2>Pay and care simply</h2><p>Cash on Delivery is available nationwide. Delivery is free in 3–5 working days. Keep jewellery away from water, perfume and sweat; wipe with a soft dry cloth and store separately in a pouch.</p>",
+      "faq": [
+        {
+          "q": "What is the lowest sale price?",
+          "a": "Sale prices start at Rs 400."
+        },
+        {
+          "q": "Are all products under Rs 1,000?",
+          "a": "No. Store sale prices range from Rs 400 to Rs 1,380; check the product price before ordering."
+        },
+        {
+          "q": "Is free delivery included?",
+          "a": "Yes, delivery is free across Pakistan and takes 3–5 working days."
+        }
+      ]
     },
     "sale": {
       "title": "Jewellery Sale Pakistan | Gen Z Jewellery",
-      "meta": "Shop jewellery sale Pakistan at Gen Z Jewellery: affordable fashion pieces with Cash on Delivery, EasyPaisa and free delivery nationwide today.",
+      "meta": "Shop jewellery sale Pakistan at Gen Z Jewellery: affordable fashion pieces with Cash on Delivery and free delivery nationwide today.",
       "h1": "Jewellery sale Pakistan",
       "intro": "Explore sale-priced fashion jewellery for women and men, with many pieces reduced by 10%–60% from their original price.",
-      "body_html": "<h2>More ways to refresh your look</h2><p>The jewellery sale brings together affordable fashion pieces for different styles and occasions. Sale prices range from Rs 400 to Rs 1,380, and many items are reduced by 10%–60%. Browse with an outfit or gifting moment in mind, then choose the detail you will wear.</p><h2>What you can find on sale</h2><p>Explore pendant necklaces, onyx square and round studs, chain bracelets, tennis-style bracelets, Roman numeral and swan bangles. Men's choices include stainless steel rope, snake and foxtail chains, chain bracelets and a brown leather braided bracelet. Respectful faith-inspired pendants are also available.</p><h2>Make your order gift-ready</h2><p>Sale shopping can still feel special for a birthday, Eid, mehndi or nikkah. Add a velvet pouch, gift box or premium box at checkout, and include the free note card. Choose early enough to allow the stated 3–5 working day delivery window.</p><h2>Support after checkout</h2><p>Pay by Cash on Delivery anywhere in Pakistan or EasyPaisa, with free delivery. Unused, unworn items in original packaging can be returned within seven days of delivery. Report damaged or wrong items within 48 hours for a replacement or refund.</p>",
-      "faq": [{"q":"How much are sale discounts?","a":"Many items are on sale at 10%–60% off."},{"q":"What are the sale prices?","a":"Sale prices range from Rs 400 to Rs 1,380."},{"q":"Can sale items be returned?","a":"Unused, unworn items in original packaging may be returned within seven days of delivery."}]
+      "body_html": "<h2>More ways to refresh your look</h2><p>The jewellery sale brings together affordable fashion pieces for different styles and occasions. Sale prices range from Rs 400 to Rs 1,380, and many items are reduced by 10%–60%. Browse with an outfit or gifting moment in mind, then choose the detail you will wear.</p><h2>What you can find on sale</h2><p>Explore pendant necklaces, onyx square and round studs, chain bracelets, tennis-style bracelets, Roman numeral and swan bangles. Men's choices include stainless steel rope, snake and foxtail chains, chain bracelets and a brown leather braided bracelet. Respectful faith-inspired pendants are also available.</p><h2>Make your order gift-ready</h2><p>Sale shopping can still feel special for a birthday, Eid, mehndi or nikkah. Add a velvet pouch, gift box or premium box at checkout, and include the free note card. Choose early enough to allow the stated 3–5 working day delivery window.</p><h2>Support after checkout</h2><p>Pay by Cash on Delivery anywhere in Pakistan, with free delivery. Unused, unworn items in original packaging can be returned within seven days of delivery. Report damaged or wrong items within 48 hours for a replacement or refund.</p>",
+      "faq": [
+        {
+          "q": "How much are sale discounts?",
+          "a": "Many items are on sale at 10%–60% off."
+        },
+        {
+          "q": "What are the sale prices?",
+          "a": "Sale prices range from Rs 400 to Rs 1,380."
+        },
+        {
+          "q": "Can sale items be returned?",
+          "a": "Unused, unworn items in original packaging may be returned within seven days of delivery."
+        }
+      ]
     }
   },
   "care": {

@@ -146,7 +146,7 @@ def home_ld(ctx, hs):
            "telephone": STORE["phone_intl"], "email": STORE["email"],
            "address": {"@type": "PostalAddress", "addressLocality": "Karachi", "addressCountry": "PK"},
            "sameAs": [STORE["instagram"], STORE["tiktok"], STORE["facebook"]],
-           "paymentAccepted": "Cash on Delivery, EasyPaisa", "currenciesAccepted": "PKR"}
+           "paymentAccepted": "Cash on Delivery", "currenciesAccepted": "PKR"}
     site = {"@context": "https://schema.org", "@type": "WebSite", "name": STORE["name"], "url": ctx.abs_root,
             "potentialAction": {"@type": "SearchAction", "target": ctx.abs_root + "shop/?q={search_term_string}",
                                 "query-input": "required name=search_term_string"}}
@@ -294,7 +294,7 @@ def product(T, ctx, pid, care=None):
           <details open><summary>Description {I["down"]}</summary><div class="acc-body">{p["desc"]}</div></details>
           <details><summary>Delivery &amp; payment {I["down"]}</summary><div class="acc-body">
             <p>Free delivery all over Pakistan. Orders reach you in {STORE["delivery_days"]}.</p>
-            <p>Pay with Cash on Delivery when your order arrives, or with EasyPaisa.</p></div></details>
+            <p>Pay with Cash on Delivery when your order arrives.</p></div></details>
           {f'<details><summary>Care tips {I["down"]}</summary><div class="acc-body"><p>{e((care or {}).get(p["tone"] + "-tone" if p["tone"] in ("gold", "silver") else p["tone"], ""))}</p></div></details>' if (care or {}).get(p["tone"] + "-tone" if p["tone"] in ("gold", "silver") else p["tone"]) else ""}
           <details><summary>Returns &amp; exchange {I["down"]}</summary><div class="acc-body">
             <p>Not happy? Request a return within {STORE["return_days"]} days of delivery. The item must be unused, unworn and in its original packaging.</p>
@@ -410,8 +410,6 @@ def checkout(T, ctx):
           <div class="pay-opts" role="radiogroup" aria-label="Payment method">
             <label class="pay-opt"><input type="radio" name="payment" value="cod" checked>
               <span class="po-box"><span class="po-ic po-cod">{I["cod"]}</span><span><strong>Cash on Delivery</strong><small>Pay in cash when your order arrives</small></span></span></label>
-            <label class="pay-opt"><input type="radio" name="payment" value="easypaisa">
-              <span class="po-box"><span class="po-ic po-ep">{I["mwallet"]}</span><span><strong>EasyPaisa</strong><small>Pay from your EasyPaisa account</small></span></span></label>
           </div>
         </section>
         <button class="{T.btn["primary"]} btn-block place" type="submit" id="place-order">Place order · <span data-sum="total">Rs 0</span></button>
