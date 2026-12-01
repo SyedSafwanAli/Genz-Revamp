@@ -5,6 +5,7 @@ import json
 import re
 from urllib.parse import quote
 from .gift import gift_ui, SUM_ROW
+from .urls import CATS as CAT_SLUG
 from .common import (PRODUCTS, BY_NEWEST, FILTERS, FILTER_LABEL, STORE, PK_CITIES, I, e, rs, related, content)
 
 
@@ -41,11 +42,11 @@ FILTER_ICON = ('<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strok
 # group, option key, label, sub label  (tests live in app.js: FILTER_TESTS)
 FILTER_GROUPS = [
     ("disc", "Discount", "tiles", [("d60", "60%+", "and above"), ("d40", "40%", "up to 59%"), ("d20", "20%", "up to 39%"), ("d10", "10%", "up to 19%")]),
-    ("price", "Price", "tiles", [("p1", "Under Rs 1,000", ""), ("p2", "Rs 1,000 – 1,249", ""), ("p3", "Rs 1,250 – 1,499", ""), ("p4", "Rs 1,500+", "")]),
+    ("price", "Price", "pills", [("p1", "Under Rs 1,000", ""), ("p2", "Rs 1,000 – 1,249", ""), ("p3", "Rs 1,250 – 1,499", ""), ("p4", "Rs 1,500+", "")]),
     ("cat", "Category", "cards", [("necklaces", "Necklaces", 243), ("chains", "Chains", 232), ("bracelets", "Bracelets", 250), ("bangles", "Bangles", 249),
                                   ("earrings", "Earrings", 244), ("gemstone", "Gemstone", 240), ("islamic", "Islamic", 237)]),
     ("who", "Shop for", "pills", [("women", "Women", ""), ("men", "Men", "")]),
-    ("tone", "Colour", "pills", [("gold", "Gold tone", ""), ("silver", "Silver tone", ""), ("leather", "Leather", "")]),
+    ("tone", "Colour", "swatch", [("gold", "Gold", ""), ("silver", "Silver", ""), ("leather", "Leather", "")]),
 ]
 
 
@@ -62,6 +63,8 @@ def filter_drawer(T, ctx):
             elif kind == "cards":
                 btns.append(f'<button {base}><img src="{ctx.img(PRODUCTS[o[2]]["img"])}" alt="" width="44" height="44" loading="lazy">'
                             f'<span>{e(label)}</span><i class="fo-n" data-fn="{gk}:{key}">0</i></button>')
+            elif kind == "swatch":
+                btns.append(f'<button {base}><span class="fo-sw sw-{key}" aria-hidden="true"></span><span>{e(label)}</span><i class="fo-n" data-fn="{gk}:{key}">0</i></button>')
             else:
                 btns.append(f'<button {base}><span>{e(label)}</span><i class="fo-n" data-fn="{gk}:{key}">0</i></button>')
         secs.append(f'''<details class="fsec" open><summary>{e(title)} {I["down"]}</summary>
@@ -76,25 +79,95 @@ def filter_drawer(T, ctx):
       <div class="fd-body">{"".join(secs)}</div>
       <div class="fd-foot">
         <button class="fd-clear" type="button" data-fclear>Clear all</button>
-        <button class="{T.btn["primary"]} fd-show" type="button" data-close>Show <span data-fmatch>0</span> products</button>
+        <button class="{T.btn["primary"]} fd-show" type="button" data-close>Show&nbsp;<span data-fmatch>0</span>&nbsp;products</button>
       </div>
     </aside>
   </div>'''
 
 
-def shop(T, ctx):
-    chips = [("all", "All")] + [("new", "New in")] + [(k, l) for k, l, _ in FILTERS] + [("under999", "Under Rs 999"), ("sale", "Sale")]
-    chip_html = "".join(f'<button class="chip-filter" type="button" data-filter="{k}" aria-pressed="false">{e(l)}</button>' for k, l in chips)
+CAT_LABEL = {"all": "All jewellery", "new": "New arrivals", "women": "Women's jewellery", "men": "Men's jewellery",
+             "islamic": "Islamic jewellery", "necklaces": "Necklaces", "chains": "Chains", "bracelets": "Bracelets",
+             "bangles": "Bangles", "earrings": "Earrings", "gemstone": "Stone jewellery", "under999": "Under Rs 1,000", "sale": "Sale"}
+
+
+def ld(obj):
+    return '<script type="application/ld+json">' + json.dumps(obj, ensure_ascii=False).replace("</", "<\\/") + '</script>'
+
+
+def faq_ld(faq):
+    return ld({"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
+        {"@type": "Question", "name": f["q"], "acceptedAnswer": {"@type": "Answer", "text": f["a"]}} for f in faq]}) if faq else ""
+
+
+def faq_html(faq):
+    return "".join(f'<details><summary>{e(f["q"])}</summary><p>{e(f["a"])}</p></details>' for f in faq)
+
+
+def seo_block(T, ctx, s, home=False):
+    """Readable SEO copy + FAQ under the products (or at the end of the home page)."""
+    if not s:
+        return ""
+    links = ""
+    if home:
+        cats = [("new", "New arrivals"), ("women", "Women"), ("men", "Men"), ("islamic", "Islamic"), ("necklaces", "Necklaces"),
+                ("chains", "Chains"), ("bracelets", "Bracelets"), ("bangles", "Bangles"), ("earrings", "Earrings"), ("under999", "Under Rs 1,000"), ("sale", "Sale")]
+        links = '<nav class="seo-links" aria-label="Shop by category">' + "".join(
+            f'<a href="{ctx.R}shop.html?c={k}">{e(l)}</a>' for k, l in cats) + '</nav>'
+    h2 = f'<h2 class="pg-title sm">{e(s["h2"])}</h2>' if s.get("h2") else ""
+    faq = f'<div class="seo-faq"><h2 class="pg-title sm">Frequently asked questions</h2>{faq_html(s.get("faq", []))}</div>' if s.get("faq") else ""
+    return f'''
+    <section class="seo-block">
+      <div class="wrap">
+        <div class="seo-grid">
+          <div class="seo-text prose">{h2}{s.get("body_html", "")}{links}</div>
+          {faq}
+        </div>
+      </div>
+    </section>'''
+
+
+def home_ld(ctx, hs):
+    org = {"@context": "https://schema.org", "@type": "OnlineStore", "name": STORE["name"], "url": ctx.abs_root,
+           "telephone": STORE["phone_intl"], "email": STORE["email"],
+           "address": {"@type": "PostalAddress", "addressLocality": "Karachi", "addressCountry": "PK"},
+           "sameAs": [STORE["instagram"], STORE["tiktok"], STORE["facebook"]],
+           "paymentAccepted": "Cash on Delivery, EasyPaisa", "currenciesAccepted": "PKR"}
+    site = {"@context": "https://schema.org", "@type": "WebSite", "name": STORE["name"], "url": ctx.abs_root,
+            "potentialAction": {"@type": "SearchAction", "target": ctx.abs_root + "shop/?q={search_term_string}",
+                                "query-input": "required name=search_term_string"}}
+    return ld(org) + "\n  " + ld(site) + "\n  " + faq_ld(hs.get("faq", []))
+
+
+def shop(T, ctx, c=None, seo=None):
+    seo = seo or {}
+    key = c or "all"
     cards = []
     for rank, pid in enumerate(BY_NEWEST):
         p = PRODUCTS[pid]
         attrs = (f'data-id="{pid}" data-price="{p["price"]}" data-off="{p["off"]}" data-rank="{rank}" data-tone="{p["tone"]}" '
                  f'data-filters="{" ".join(p["filters"])}" data-name="{e(p["name"].lower())}"')
         cards.append(f'<div class="shop-item" {attrs}>{T.card(pid, ctx)}</div>')
+    h1 = seo.get("h1") or CAT_LABEL.get(key, "All jewellery")
+    intro = seo.get("intro") or "Trendy gold & silver-tone jewellery for Gen Z. Cash on Delivery all over Pakistan."
+    crumb = [("Shop", f"{ctx.R}shop.html"), (h1, None)] if c else [("Shop", None)]
+    page_url = ctx.abs_root + (CAT_SLUG.get(c, "shop/") if c else "shop/")
+    ld_items = [{"@type": "ListItem", "position": i + 1, "url": ctx.abs_root + "product/" + PRODUCTS[pid]["slug"] + "/", "name": PRODUCTS[pid]["name"]}
+                for i, pid in enumerate(BY_NEWEST)]
+    head = (ld({"@context": "https://schema.org", "@type": "CollectionPage", "name": h1, "url": page_url, "description": seo.get("meta", intro),
+                "mainEntity": {"@type": "ItemList", "itemListElement": ld_items}})
+            + "\n  " + ld({"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+                {"@type": "ListItem", "position": 1, "name": "Home", "item": ctx.abs_root},
+                {"@type": "ListItem", "position": 2, "name": "Shop", "item": ctx.abs_root + "shop/"}]
+                + ([{"@type": "ListItem", "position": 3, "name": h1, "item": page_url}] if c else [])})
+            + "\n  " + faq_ld(seo.get("faq", [])))
     body = f'''
   <div class="wrap pg">
-    {crumbs(ctx, [("Shop", None)])}
-    {page_head(T, '<span id="shop-title">All jewellery</span>', '<span id="shop-count">{len(PRODUCTS)}</span> pieces · Cash on Delivery all over Pakistan')}
+    {crumbs(ctx, crumb)}
+    <header class="pg-head">
+      <h1 class="pg-title" id="shop-title" data-h1="{e(h1)}">{e(h1)}</h1>
+      <p class="pg-sub shop-intro">{e(intro)}</p>
+      <p class="pg-sub"><span id="shop-count">{len(PRODUCTS)}</span> pieces · Cash on Delivery all over Pakistan</p>
+    </header>
     <div class="shop-bar">
       <button class="filter-btn" type="button" aria-controls="filters" aria-expanded="false" data-open="filters">{FILTER_ICON} Filter <span class="fb-count" data-fcount hidden>0</span></button>
       <span class="shop-bar-gap"></span>
@@ -109,7 +182,7 @@ def shop(T, ctx):
     </div>
     <div class="active-filters" id="active-filters" hidden></div>
     <p class="search-note" id="search-note" hidden></p>
-    <div class="shop-grid" id="shop-grid">
+    <div class="shop-grid" id="shop-grid" data-preset="{key}">
 {chr(10).join(cards)}
     </div>
     <div class="empty" id="shop-empty" hidden>
@@ -117,13 +190,15 @@ def shop(T, ctx):
       <button class="{T.btn["secondary"]}" type="button" data-fclear>Clear filters</button>
     </div>
   </div>
+{seo_block(T, ctx, seo)}
 {filter_drawer(T, ctx)}'''
-    return dict(title="Shop all jewellery | Gen Z Jewellery", desc="Shop trendy gold & silver-tone necklaces, bracelets, earrings and Islamic pendants. Cash on delivery all over Pakistan.",
-                body=body, cls="page-shop")
+    title = seo.get("title") or (f"{h1} | Gen Z Jewellery" if c else "Shop all jewellery | Gen Z Jewellery")
+    desc = seo.get("meta") or "Shop trendy gold & silver-tone necklaces, bracelets, earrings and Islamic pendants. Cash on delivery all over Pakistan."
+    return dict(title=title, desc=desc, body=body, head=head, cls="page-shop")
 
 
 # ---------------------------------------------------------------- Product
-def product(T, ctx, pid):
+def product(T, ctx, pid, care=None):
     p = PRODUCTS[pid]
     gallery = [(ctx.img(p["img"]), p["name"])]
     labels = {"model": " worn by a model", "close": " worn, close-up"}
@@ -205,6 +280,7 @@ def product(T, ctx, pid):
           <details><summary>Delivery &amp; payment {I["down"]}</summary><div class="acc-body">
             <p>Free delivery all over Pakistan. Orders reach you in {STORE["delivery_days"]}.</p>
             <p>Pay with Cash on Delivery when your order arrives, or with EasyPaisa.</p></div></details>
+          {f'<details><summary>Care tips {I["down"]}</summary><div class="acc-body"><p>{e((care or {}).get(p["tone"] + "-tone" if p["tone"] in ("gold", "silver") else p["tone"], ""))}</p></div></details>' if (care or {}).get(p["tone"] + "-tone" if p["tone"] in ("gold", "silver") else p["tone"]) else ""}
           <details><summary>Returns &amp; exchange {I["down"]}</summary><div class="acc-body">
             <p>Not happy? Request a return within {STORE["return_days"]} days of delivery. The item must be unused, unworn and in its original packaging.</p>
             <p>Received a damaged or wrong item? Tell us within 48 hours with photos and we'll replace or refund it. <a href="{ctx.R}refund-policy.html">Read the full policy</a>.</p></div></details>

@@ -16,3 +16,6 @@ frontend/assets/img/worn/*.png
 *.log
 
 frontend/assets/img/gift/*.png
+
+# local test pages
+frontend/_*.html

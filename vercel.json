@@ -2,5 +2,376 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "buildCommand": "",
   "outputDirectory": "frontend",
-  "cleanUrls": true
+  "cleanUrls": true,
+  "trailingSlash": true,
+  "redirects": [
+    {
+      "source": "/about/?",
+      "destination": "/about-us/",
+      "permanent": true
+    },
+    {
+      "source": "/contact/?",
+      "destination": "/contact-us/",
+      "permanent": true
+    },
+    {
+      "source": "/account/?",
+      "destination": "/my-account/",
+      "permanent": true
+    },
+    {
+      "source": "/track-order/?",
+      "destination": "/track-your-orders/",
+      "permanent": true
+    },
+    {
+      "source": "/shop/?",
+      "has": [
+        {
+          "type": "query",
+          "key": "c",
+          "value": "new"
+        }
+      ],
+      "destination": "/new-arrivals/",
+      "permanent": true
+    },
+    {
+      "source": "/shop/?",
+      "has": [
+        {
+          "type": "query",
+          "key": "c",
+          "value": "women"
+        }
+      ],
+      "destination": "/women/",
+      "permanent": true
+    },
+    {
+      "source": "/shop/?",
+      "has": [
+        {
+          "type": "query",
+          "key": "c",
+          "value": "men"
+        }
+      ],
+      "destination": "/men/",
+      "permanent": true
+    },
+    {
+      "source": "/shop/?",
+      "has": [
+        {
+          "type": "query",
+          "key": "c",
+          "value": "islamic"
+        }
+      ],
+      "destination": "/islamic/",
+      "permanent": true
+    },
+    {
+      "source": "/shop/?",
+      "has": [
+        {
+          "type": "query",
+          "key": "c",
+          "value": "necklaces"
+        }
+      ],
+      "destination": "/necklaces/",
+      "permanent": true
+    },
+    {
+      "source": "/shop/?",
+      "has": [
+        {
+          "type": "query",
+          "key": "c",
+          "value": "chains"
+        }
+      ],
+      "destination": "/chains/",
+      "permanent": true
+    },
+    {
+      "source": "/shop/?",
+      "has": [
+        {
+          "type": "query",
+          "key": "c",
+          "value": "bracelets"
+        }
+      ],
+      "destination": "/bracelets/",
+      "permanent": true
+    },
+    {
+      "source": "/shop/?",
+      "has": [
+        {
+          "type": "query",
+          "key": "c",
+          "value": "bangles"
+        }
+      ],
+      "destination": "/bangles/",
+      "permanent": true
+    },
+    {
+      "source": "/shop/?",
+      "has": [
+        {
+          "type": "query",
+          "key": "c",
+          "value": "earrings"
+        }
+      ],
+      "destination": "/earrings/",
+      "permanent": true
+    },
+    {
+      "source": "/shop/?",
+      "has": [
+        {
+          "type": "query",
+          "key": "c",
+          "value": "gemstone"
+        }
+      ],
+      "destination": "/gemstone/",
+      "permanent": true
+    },
+    {
+      "source": "/shop/?",
+      "has": [
+        {
+          "type": "query",
+          "key": "c",
+          "value": "under999"
+        }
+      ],
+      "destination": "/under-999/",
+      "permanent": true
+    },
+    {
+      "source": "/shop/?",
+      "has": [
+        {
+          "type": "query",
+          "key": "c",
+          "value": "sale"
+        }
+      ],
+      "destination": "/sale/",
+      "permanent": true
+    },
+    {
+      "source": "/v3/about/?",
+      "destination": "/v3/about-us/",
+      "permanent": true
+    },
+    {
+      "source": "/v3/contact/?",
+      "destination": "/v3/contact-us/",
+      "permanent": true
+    },
+    {
+      "source": "/v3/account/?",
+      "destination": "/v3/my-account/",
+      "permanent": true
+    },
+    {
+      "source": "/v3/track-order/?",
+      "destination": "/v3/track-your-orders/",
+      "permanent": true
+    },
+    {
+      "source": "/v3/shop/?",
+      "has": [
+        {
+          "type": "query",
+          "key": "c",
+          "value": "new"
+        }
+      ],
+      "destination": "/v3/new-arrivals/",
+      "permanent": true
+    },
+    {
+      "source": "/v3/shop/?",
+      "has": [
+        {
+          "type": "query",
+          "key": "c",
+          "value": "women"
+        }
+      ],
+      "destination": "/v3/women/",
+      "permanent": true
+    },
+    {
+      "source": "/v3/shop/?",
+      "has": [
+        {
+          "type": "query",
+          "key": "c",
+          "value": "men"
+        }
+      ],
+      "destination": "/v3/men/",
+      "permanent": true
+    },
+    {
+      "source": "/v3/shop/?",
+      "has": [
+        {
+          "type": "query",
+          "key": "c",
+          "value": "islamic"
+        }
+      ],
+      "destination": "/v3/islamic/",
+      "permanent": true
+    },
+    {
+      "source": "/v3/shop/?",
+      "has": [
+        {
+          "type": "query",
+          "key": "c",
+          "value": "necklaces"
+        }
+      ],
+      "destination": "/v3/necklaces/",
+      "permanent": true
+    },
+    {
+      "source": "/v3/shop/?",
+      "has": [
+        {
+          "type": "query",
+          "key": "c",
+          "value": "chains"
+        }
+      ],
+      "destination": "/v3/chains/",
+      "permanent": true
+    },
+    {
+      "source": "/v3/shop/?",
+      "has": [
+        {
+          "type": "query",
+          "key": "c",
+          "value": "bracelets"
+        }
+      ],
+      "destination": "/v3/bracelets/",
+      "permanent": true
+    },
+    {
+      "source": "/v3/shop/?",
+      "has": [
+        {
+          "type": "query",
+          "key": "c",
+          "value": "bangles"
+        }
+      ],
+      "destination": "/v3/bangles/",
+      "permanent": true
+    },
+    {
+      "source": "/v3/shop/?",
+      "has": [
+        {
+          "type": "query",
+          "key": "c",
+          "value": "earrings"
+        }
+      ],
+      "destination": "/v3/earrings/",
+      "permanent": true
+    },
+    {
+      "source": "/v3/shop/?",
+      "has": [
+        {
+          "type": "query",
+          "key": "c",
+          "value": "gemstone"
+        }
+      ],
+      "destination": "/v3/gemstone/",
+      "permanent": true
+    },
+    {
+      "source": "/v3/shop/?",
+      "has": [
+        {
+          "type": "query",
+          "key": "c",
+          "value": "under999"
+        }
+      ],
+      "destination": "/v3/under-999/",
+      "permanent": true
+    },
+    {
+      "source": "/v3/shop/?",
+      "has": [
+        {
+          "type": "query",
+          "key": "c",
+          "value": "sale"
+        }
+      ],
+      "destination": "/v3/sale/",
+      "permanent": true
+    },
+    {
+      "source": "/product-category/mens-jewellery/?",
+      "destination": "/men/",
+      "permanent": true
+    },
+    {
+      "source": "/product-category/womens-jewellery/?",
+      "destination": "/women/",
+      "permanent": true
+    },
+    {
+      "source": "/product-category/islamic-jewellery/?",
+      "destination": "/islamic/",
+      "permanent": true
+    },
+    {
+      "source": "/product-category/necklaces/?",
+      "destination": "/necklaces/",
+      "permanent": true
+    },
+    {
+      "source": "/product-category/bracelets/?",
+      "destination": "/bracelets/",
+      "permanent": true
+    },
+    {
+      "source": "/product-category/earrings/?",
+      "destination": "/earrings/",
+      "permanent": true
+    },
+    {
+      "source": "/product-category/chains/?",
+      "destination": "/chains/",
+      "permanent": true
+    },
+    {
+      "source": "/product-category/bracelets/bangles/?",
+      "destination": "/bangles/",
+      "permanent": true
+    }
+  ]
 }

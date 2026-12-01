@@ -23,7 +23,7 @@
   function load(k, fb) { try { var v = JSON.parse(localStorage.getItem(k)); return v == null ? fb : v; } catch (e) { return fb; } }
   function save(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
   function img(p) { return ASSETS + p.img; }
-  function purl(id) { return ROOT + "product/" + P[id].slug + ".html"; }
+  function purl(id) { return ROOT + "product/" + P[id].slug + "/"; }
   function params() { return new URLSearchParams(location.search); }
 
   /* ======================= Bag & wishlist state ======================= */
@@ -180,7 +180,7 @@
     $$("[data-bag-count]").forEach(function (el) { el.textContent = t.count; el.setAttribute("data-count", t.count); });
     $$("[data-wish-count]").forEach(function (el) { el.textContent = wish.length; el.setAttribute("data-count", wish.length); });
     $$("[data-bag-items]").forEach(function (el) {
-      var gp = bag.length ? '<a class="gift-link" href="' + ROOT + 'cart.html#gift"><span aria-hidden="true">🎁</span><span>' +
+      var gp = bag.length ? '<a class="gift-link" href="' + ROOT + 'cart/#gift"><span aria-hidden="true">🎁</span><span>' +
         (giftSummary() ? 'Gift: <b>' + esc(giftSummary()) + '</b> · Edit' : 'Sending a gift? Add packaging &amp; a note card') + '</span></a>' : "";
       el.innerHTML = (bag.length ? bag.map(function (i) { return lineHTML(i, false); }).join("") : '<p class="bag-empty">Your bag is empty.</p>') + gp + suggestHTML();
     });
@@ -268,7 +268,9 @@
     current = el; el.classList.add("open"); el.setAttribute("aria-hidden", "false"); setExpanded(id, true);
     document.body.style.overflow = "hidden";
     var t = $("#toast"); if (t) t.classList.remove("show");
-    var c = $(".sheet [data-close], .sv-box [data-close]", el); if (c) c.focus();
+    // move focus into the dialog itself (not onto the close button, which would show a focus ring)
+    var box = $(".sheet, .sv-box", el);
+    if (box) { box.setAttribute("tabindex", "-1"); box.focus({ preventScroll: true }); }
   }
   function closePanel(keep) {
     if (current && current.id === "story") stopStory();
@@ -344,7 +346,7 @@
       var pid = t.getAttribute("data-add-pdp") || t.getAttribute("data-buy-now");
       var q = parseInt(($("#pdp-qty") || {}).value, 10) || 1;
       addToBag(pid, q); announce(P[pid].name + " added to bag.");
-      if (t.hasAttribute("data-buy-now")) { location.href = ROOT + "checkout.html"; return; }
+      if (t.hasAttribute("data-buy-now")) { location.href = ROOT + "checkout/"; return; }
       return openPanel("bag");
     }
     if (t.hasAttribute("data-pqty")) {
@@ -463,15 +465,15 @@
       "price-desc": function (x) { return -x.getAttribute("data-price"); }, off: function (x) { return -x.getAttribute("data-off"); } }[shopState.sort];
     items.sort(function (a, b) { return key(a) - key(b) || (+a.getAttribute("data-rank")) - (+b.getAttribute("data-rank")); }).forEach(function (x) { grid.appendChild(x); });
     $$("[data-filter]").forEach(function (b) { var on = b.getAttribute("data-filter") === c; b.classList.toggle("on", on); b.setAttribute("aria-pressed", on ? "true" : "false"); });
-    $("#shop-title").textContent = q ? "Search results" : LABELS[c];
+    var h1 = $("#shop-title"); h1.textContent = q ? "Search results" : (c === shopState.preset ? h1.getAttribute("data-h1") : LABELS[c]);
     $("#shop-count").textContent = shown;
-    var sn = $("#search-note"); sn.hidden = !q; if (q) sn.innerHTML = 'Showing results for “' + esc(shopState.q) + '” · <a href="shop.html">Clear search</a>';
+    var sn = $("#search-note"); sn.hidden = !q; if (q) sn.innerHTML = 'Showing results for “' + esc(shopState.q) + '” · <a href="' + ROOT + 'shop/">Clear search</a>';
     $("#shop-empty").hidden = shown > 0;
     if (q) $$('input[name="q"]').forEach(function (i) { i.value = shopState.q; });
     if (push) {
       try {
         var u = new URL(location.href); u.searchParams.delete("q");
-        if (c === "all") u.searchParams.delete("c"); else u.searchParams.set("c", c);
+        if (c === "all" || c === shopState.preset) u.searchParams.delete("c"); else u.searchParams.set("c", c);
         history.replaceState(null, "", u.pathname + u.search);
       } catch (err) { /* file:// in some browsers */ }
     }
@@ -504,7 +506,7 @@
   document.addEventListener("click", function (e) {
     var t = e.target.closest("[data-fopt],[data-fclear],[data-cclear]");
     if (!t || !$("#shop-grid")) return;
-    if (t.hasAttribute("data-cclear")) { shopState.c = "all"; applyShop(true); return; }
+    if (t.hasAttribute("data-cclear")) { if (shopState.preset && shopState.preset !== "all") { location.href = ROOT + "shop/"; return; } shopState.c = "all"; applyShop(true); return; }
     if (t.hasAttribute("data-fclear")) { Object.keys(fsel).forEach(function (g) { fsel[g] = []; }); shopState.c = "all"; applyShop(true); try { sessionStorage.setItem("genz_shop_filters", JSON.stringify(fsel)); } catch (err) {} return; }
     else {
       var kv = t.getAttribute("data-fopt").split(":"), list = fsel[kv[0]], i = list.indexOf(kv[1]);
@@ -515,7 +517,9 @@
   });
 
   if ($("#shop-grid")) {
-    var sp0 = params(); shopState.c = sp0.get("c") || "all"; shopState.q = sp0.get("q") || "";
+    var sp0 = params(), preset = $("#shop-grid").getAttribute("data-preset") || "all";
+    shopState.c = preset !== "all" ? preset : (sp0.get("c") || "all"); shopState.q = sp0.get("q") || "";
+    shopState.preset = preset;
     $("#shop-sort").addEventListener("change", function () { shopState.sort = this.value; applyShop(false); });
     applyShop(false);
   }
@@ -580,7 +584,7 @@
       save("genz_last_order", order);
       form.dataset.placed = "1"; bag = []; save(BAG, bag);
       save("genz_gift", { pack: "none", noteOn: false, to: "", note: "", from: "" });
-      location.href = "thank-you.html";
+      location.href = ROOT + "thank-you/";
     });
   }
 
@@ -631,7 +635,7 @@
     } else {
       $("#ty").innerHTML = '<div class="empty big"><h1 class="pg-title">No recent order</h1>' +
         '<p>We couldn\'t find an order placed from this browser.</p>' +
-        '<a class="btn btn-dark" href="shop.html">Shop jewellery</a></div>';
+        '<a class="btn btn-dark" href="' + ROOT + 'shop/">Shop jewellery</a></div>';
     }
   }
   document.addEventListener("click", function (e) { if (e.target.closest("[data-print]")) window.print(); });
@@ -657,7 +661,7 @@
     if (o && box) {
       box.innerHTML = '<div class="dash-order"><b>#' + esc(o.number) + '</b><span>' + new Date(o.date).toLocaleDateString("en-PK", { day: "numeric", month: "short", year: "numeric" }) +
         '</span><span class="dash-status">Order placed</span><b>' + rs(o.total) + '</b></div>' +
-        '<a class="dash-receipt" href="thank-you.html">View receipt</a>';
+        '<a class="dash-receipt" href="' + ROOT + 'thank-you/">View receipt</a>';
       setText2("[data-dash-addr]", o.name + " · " + o.address + ", " + o.city + " · " + o.phone);
       var a = $("[data-dash-addr]"); if (a) a.classList.remove("muted");
     }

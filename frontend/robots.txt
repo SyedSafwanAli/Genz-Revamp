@@ -1,0 +1,9 @@
+# Prototype on vercel.app — not for indexing. On the real domain use:
+#   User-agent: *
+#   Allow: /
+#   Disallow: /cart/
+#   Disallow: /checkout/
+#   Disallow: /my-account/
+#   Sitemap: https://genzjewellery.com/sitemap.xml
+User-agent: *
+Disallow: /
