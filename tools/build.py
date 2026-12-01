@@ -99,7 +99,7 @@ def build_theme(key):
     hs = SEO.get("home", {})
     emit("", dict(title=hs.get("title", "Gen Z Jewellery | Trendy Jewellery Online in Pakistan"),
                   desc=hs.get("meta", "Trendy gold & silver-tone jewellery for Gen Z from Rs 400. Cash on delivery all over Pakistan."),
-                  body=T.home(c0) + pages.seo_block(T, c0, hs, home=True), head=pages.home_ld(c0, hs), cls="page-home", nav="home"), c0)
+                  body=T.home(c0), head=pages.home_ld(c0, {**hs, "faq": []}), cls="page-home", nav="home"), c0)
 
     P = urls.PAGES
     emit(P["shop"], {**pages.shop(T, c1, seo=SEO.get("shop")), "nav": "shop"}, c1)
