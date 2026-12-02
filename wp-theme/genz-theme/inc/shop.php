@@ -328,3 +328,13 @@ function genz_seo_block( $ctx ) {
 	</section>
 	<?php
 }
+
+add_action( 'init', 'genz_allow_category_html' );
+/**
+ * Category descriptions hold the buying-guide text (headings, paragraphs, lists).
+ * WordPress strips almost all HTML from term descriptions; allow the same safe HTML as post content.
+ */
+function genz_allow_category_html() {
+	remove_filter( 'pre_term_description', 'wp_filter_kses' );
+	add_filter( 'pre_term_description', 'wp_filter_post_kses' );
+}

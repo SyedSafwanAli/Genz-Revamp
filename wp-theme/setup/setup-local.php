@@ -31,6 +31,7 @@ require_once ABSPATH . 'wp-admin/includes/plugin.php';
 require_once ABSPATH . 'wp-admin/includes/image.php';
 require_once ABSPATH . 'wp-admin/includes/file.php';
 require_once ABSPATH . 'wp-admin/includes/media.php';
+wp_set_current_user( 1 ); // Run as the admin so HTML in category descriptions is kept.
 
 function genz_log( $msg ) {
 	echo $msg . "\n";
