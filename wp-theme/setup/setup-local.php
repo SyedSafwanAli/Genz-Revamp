@@ -142,6 +142,18 @@ foreach ( genz_main_categories() as $slug => $label ) {
 }
 genz_log( 'Categories: ' . implode( ', ', array_keys( $genz_cat_ids ) ) );
 
+// Colour (metal tone) attribute: Gold / Silver / Leather. Used by the shop filter.
+$genz_attr_id = wc_attribute_taxonomy_id_by_name( 'colour' );
+if ( ! $genz_attr_id ) {
+	$genz_attr_id = wc_create_attribute( array( 'name' => 'Colour', 'slug' => 'colour', 'type' => 'select', 'order_by' => 'menu_order', 'has_archives' => false ) );
+	register_taxonomy( 'pa_colour', array( 'product' ) ); // Available in this run too.
+}
+foreach ( array( 'gold' => 'Gold', 'silver' => 'Silver', 'leather' => 'Leather' ) as $slug => $name ) {
+	if ( ! term_exists( $slug, 'pa_colour' ) ) {
+		wp_insert_term( $name, 'pa_colour', array( 'slug' => $slug ) );
+	}
+}
+
 /**
  * Import one image file into the media library (reuses it if already imported).
  */
@@ -205,6 +217,15 @@ foreach ( $genz_items as $item ) {
 	$product->set_description( $item['desc'] );
 	$product->set_category_ids( array_values( array_intersect_key( $genz_cat_ids, array_flip( $item['cats'] ) ) ) );
 	$product->set_manage_stock( false );
+	if ( ! empty( $item['tone'] ) ) {
+		$genz_tone = get_term_by( 'slug', $item['tone'], 'pa_colour' );
+		$attr      = new WC_Product_Attribute();
+		$attr->set_id( $genz_attr_id );
+		$attr->set_name( 'pa_colour' );
+		$attr->set_options( $genz_tone ? array( (int) $genz_tone->term_id ) : array() );
+		$attr->set_visible( true );
+		$product->set_attributes( array( $attr ) );
+	}
 	$product->set_stock_status( $item['in_stock'] ? 'instock' : 'outofstock' );
 	// Newest first = highest live ID first (the live store added them in ID order).
 	$product->set_date_created( strtotime( '2026-03-01' ) + $item['id'] * HOUR_IN_SECONDS );
@@ -222,6 +243,27 @@ foreach ( $genz_items as $item ) {
 	}
 	genz_log( sprintf( '  #%d %s (%d photos)', $product->get_id(), $item['name'], count( $imgs ) ) );
 }
+
+// Listing page text (from the prototype's SEO copy): categories keep it in their own fields,
+// the shop and the three views in the genz_listing_seo option.
+$genz_seo  = json_decode( file_get_contents( __DIR__ . '/listing-seo.json' ), true );
+$genz_opts = array();
+foreach ( $genz_seo as $key => $data ) {
+	if ( isset( $genz_cat_ids[ $key ] ) ) {
+		$tid = $genz_cat_ids[ $key ];
+		wp_update_term( $tid, 'product_cat', array( 'description' => isset( $data['body_html'] ) ? $data['body_html'] : '' ) );
+		update_term_meta( $tid, 'genz_h1', isset( $data['h1'] ) ? $data['h1'] : '' );
+		update_term_meta( $tid, 'genz_intro', isset( $data['intro'] ) ? $data['intro'] : '' );
+		update_term_meta( $tid, 'genz_faq', wp_json_encode( isset( $data['faq'] ) ? $data['faq'] : array() ) );
+		update_term_meta( $tid, 'genz_seo_title', isset( $data['title'] ) ? $data['title'] : '' );
+		update_term_meta( $tid, 'genz_seo_desc', isset( $data['meta'] ) ? $data['meta'] : '' );
+	} else {
+		$genz_opts[ $key ] = $data;
+	}
+}
+update_option( 'genz_listing_seo', $genz_opts );
+update_option( 'woocommerce_default_catalog_orderby', 'date' );
+genz_log( 'Listing text saved for ' . count( $genz_seo ) . ' pages.' );
 
 delete_transient( 'genz_products_js' );
 genz_rewrite_rules();

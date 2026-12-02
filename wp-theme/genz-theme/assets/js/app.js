@@ -656,7 +656,7 @@
     var t = e.target.closest("[data-fopt],[data-fclear],[data-cclear]");
     if (!t || !$("#shop-grid")) return;
     if (t.hasAttribute("data-cclear")) { if (shopState.preset && shopState.preset !== "all") { location.href = ROOT + "shop/"; return; } shopState.c = "all"; applyShop(true); return; }
-    if (t.hasAttribute("data-fclear")) { Object.keys(fsel).forEach(function (g) { fsel[g] = []; }); shopState.c = "all"; applyShop(true); try { sessionStorage.setItem("genz_shop_filters", JSON.stringify(fsel)); } catch (err) {} return; }
+    if (t.hasAttribute("data-fclear")) { Object.keys(fsel).forEach(function (g) { fsel[g] = []; }); shopState.c = shopState.preset || "all"; applyShop(true); try { sessionStorage.setItem("genz_shop_filters", JSON.stringify(fsel)); } catch (err) {} return; }
     else {
       var kv = t.getAttribute("data-fopt").split(":"), list = fsel[kv[0]], i = list.indexOf(kv[1]);
       if (i > -1) list.splice(i, 1); else list.push(kv[1]);

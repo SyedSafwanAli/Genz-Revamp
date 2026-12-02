@@ -19,6 +19,7 @@ foreach ( array(
 	'catalog',        // Category keys, shop URLs, product data for the browser.
 	'template-tags',  // Small HTML helpers: logo, search form, product card.
 	'home',           // Home page sections (hero slider, stories, look builder).
+	'shop',           // Shop, category and search pages + filter drawer.
 ) as $genz_file ) {
 	require_once GENZ_DIR . '/inc/' . $genz_file . '.php';
 }
