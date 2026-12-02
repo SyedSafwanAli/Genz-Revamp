@@ -18,6 +18,12 @@ $genz_page    = function ( $slug ) {
 ?>
 </main>
 
+<?php if ( genz_is_checkout_form() ) : ?>
+<footer class="footer footer-min"><div class="wrap footer-bottom">
+	<span>© <?php echo esc_html( gmdate( 'Y' ) ); ?> Gen Z Jewellery · Developed by <a href="https://www.thetechio.com/" rel="noopener" target="_blank">The Tech IO</a></span>
+	<span><a href="<?php echo esc_url( genz_wa_url() ); ?>">WhatsApp <?php echo esc_html( genz_opt( 'phone' ) ); ?></a></span>
+</div></footer>
+<?php else : ?>
 <footer class="footer">
 	<div class="wrap">
 		<div class="footer-grid">
@@ -78,6 +84,7 @@ $genz_page    = function ( $slug ) {
 	<a<?php echo is_account_page() ? ' class="current" aria-current="page"' : ''; ?> href="<?php echo esc_url( $genz_account ); ?>"><?php echo genz_icon( 'user' ); // phpcs:ignore WordPress.Security.EscapeOutput ?><?php esc_html_e( 'Account', 'genz' ); ?></a>
 	<button class="bag-btn" type="button" aria-controls="bag" aria-expanded="false" data-open="bag"><span class="count-wrap"><?php echo genz_icon( 'bag' ); // phpcs:ignore WordPress.Security.EscapeOutput ?><span class="count" data-bag-count data-count="0">0</span></span><?php esc_html_e( 'Bag', 'genz' ); ?></button>
 </nav>
+<?php endif; ?>
 
 <div class="panel" id="menu" aria-hidden="true">
 	<div class="backdrop" data-close></div>

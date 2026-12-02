@@ -266,6 +266,27 @@ update_option( 'genz_listing_seo', $genz_opts );
 update_option( 'woocommerce_default_catalog_orderby', 'date' );
 genz_log( 'Listing text saved for ' . count( $genz_seo ) . ' pages.' );
 
+// Cart / checkout / account pages use WooCommerce's shortcodes (the theme styles those templates; the block versions are not used).
+foreach ( array( 'cart' => '[woocommerce_cart]', 'checkout' => '[woocommerce_checkout]', 'myaccount' => '[woocommerce_my_account]' ) as $page => $code ) {
+	$pid = wc_get_page_id( $page );
+	if ( $pid > 0 ) {
+		wp_update_post( array( 'ID' => $pid, 'post_content' => $code ) );
+	}
+}
+
+// Care tips per colour (shown on the product page; editable under Products → Attributes → Colour).
+$genz_care = array(
+	'gold'    => 'Keep gold-tone jewellery away from water, perfume and sweat. Wipe it with a soft dry cloth after use and store it separately in a pouch.',
+	'silver'  => 'Keep silver-tone jewellery away from water, perfume and sweat. Wipe it with a soft dry cloth after use and store it separately in a pouch.',
+	'leather' => 'Keep leather jewellery away from water, perfume and sweat. Wipe it gently with a soft dry cloth and store it separately in a pouch.',
+);
+foreach ( $genz_care as $slug => $text ) {
+	$t = get_term_by( 'slug', $slug, 'pa_colour' );
+	if ( $t ) {
+		wp_update_term( $t->term_id, 'pa_colour', array( 'description' => $text ) );
+	}
+}
+
 delete_transient( 'genz_products_js' );
 genz_rewrite_rules();
 flush_rewrite_rules();

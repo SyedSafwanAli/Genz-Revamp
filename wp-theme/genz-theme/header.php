@@ -17,6 +17,15 @@ defined( 'ABSPATH' ) || exit;
 <body <?php body_class(); ?>>
 <?php wp_body_open(); ?>
 <a class="sr-only" href="#main"><?php esc_html_e( 'Skip to content', 'genz' ); ?></a>
+<?php if ( genz_is_checkout_form() ) : ?>
+<header class="header header-min">
+	<div class="wrap header-row">
+		<div class="h-left"><a class="hbtn" href="<?php echo esc_url( wc_get_cart_url() ); ?>"><?php echo genz_icon( 'left' ); // phpcs:ignore WordPress.Security.EscapeOutput ?><span><?php esc_html_e( 'Bag', 'genz' ); ?></span></a></div>
+		<?php genz_logo(); ?>
+		<div class="h-right"><span class="secure"><?php echo genz_icon( 'lock' ); // phpcs:ignore WordPress.Security.EscapeOutput ?><span><?php esc_html_e( 'Secure checkout', 'genz' ); ?></span></span></div>
+	</div>
+</header>
+<?php else : ?>
 
 <div class="announce" aria-live="off">
 	<p class="on"><?php esc_html_e( 'Cash on Delivery', 'genz' ); ?> <b><?php esc_html_e( 'all over Pakistan', 'genz' ); ?></b></p>
@@ -43,5 +52,6 @@ defined( 'ABSPATH' ) || exit;
 	</div>
 	<div class="search-bar mob wrap"><?php genz_search_form( 'q-mob', __( 'Search chains, earrings, bangles…', 'genz' ) ); ?></div>
 </header>
+<?php endif; ?>
 
 <main id="main">

@@ -21,7 +21,10 @@
     });
   }
   function load(k, fb) { try { var v = JSON.parse(localStorage.getItem(k)); return v == null ? fb : v; } catch (e) { return fb; } }
-  function save(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+  function save(k, v) {
+    try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {}
+    if (k === "genz_bag" || k === "genz_gift") queueSync();
+  }
   function asset(u) { return /^(https?:)?\/\//.test(u) || u.charAt(0) === "/" ? u : ASSETS + u; }
   function img(p) { return asset(p.img); }
   function purl(id) { return ROOT + "product/" + P[id].slug + "/"; }
@@ -236,6 +239,53 @@
     announce(P[id].name + (i > -1 ? " removed from wishlist." : " saved to wishlist."));
   }
 
+  /* ======================= Bag <-> WooCommerce cart ======================= */
+  // The bag in this browser updates instantly; every change is also sent to WooCommerce
+  // (/?wc-ajax=genz_bag), which answers with the cart as it really is (stock checked).
+  var SYNC_URL = ROOT + "?wc-ajax=genz_bag", syncTimer = null, syncing = null, dirty = load("genz_bag_dirty", false);
+  function queueSync() {
+    dirty = true; try { localStorage.setItem("genz_bag_dirty", "true"); } catch (e) {}
+    clearTimeout(syncTimer); syncTimer = setTimeout(pushBag, 250);
+  }
+  function adopt(state) {
+    if (!state) return;
+    var b = (state.bag || []).filter(validLine).map(normLine);
+    if (JSON.stringify(b) !== JSON.stringify(bag)) { bag = b; try { localStorage.setItem(BAG, JSON.stringify(bag)); } catch (e) {} }
+    if (state.gift) { gift = state.gift; if (!GIFT_BY[gift.pack]) gift.pack = "none"; try { localStorage.setItem("genz_gift", JSON.stringify(gift)); } catch (e) {} }
+    renderAll();
+  }
+  function pushBag() {
+    clearTimeout(syncTimer);
+    var body = JSON.stringify({ bag: bag, gift: gift });
+    syncing = fetch(SYNC_URL, { method: "POST", credentials: "same-origin", headers: { "Content-Type": "application/json" }, body: body })
+      .then(function (r) { return r.json(); })
+      .then(function (j) {
+        if (j && j.success) {
+          dirty = false; try { localStorage.removeItem("genz_bag_dirty"); } catch (e) {}
+          if (JSON.stringify({ bag: bag, gift: gift }) === body) adopt(j.data); // ignore if the user changed it meanwhile
+        }
+      })
+      .catch(function () {})
+      .then(function () { syncing = null; });
+    return syncing;
+  }
+  function flushBag() {
+    if (syncTimer) { clearTimeout(syncTimer); syncTimer = null; return pushBag(); }
+    return syncing || Promise.resolve();
+  }
+  // On load: send unsent changes, otherwise take the server's bag (it is empty again after an order).
+  function pullBag() {
+    if (dirty) return pushBag();
+    return fetch(SYNC_URL, { credentials: "same-origin" }).then(function (r) { return r.json(); })
+      .then(function (j) { if (j && j.success) adopt(j.data); }).catch(function () {});
+  }
+  // Wait for the last change to reach the server before opening the bag or checkout pages.
+  document.addEventListener("click", function (e) {
+    var a = e.target.closest('a[href*="/checkout"], a[href*="/cart"]');
+    if (!a || (!syncTimer && !syncing) || e.metaKey || e.ctrlKey) return;
+    e.preventDefault(); flushBag().then(function () { location.href = a.href; });
+  });
+
   /* ======================= Feedback (toast / button flash) ======================= */
   var toastTimer;
   function toast(msg) {
@@ -347,7 +397,7 @@
       var pid = t.getAttribute("data-add-pdp") || t.getAttribute("data-buy-now");
       var q = parseInt(($("#pdp-qty") || {}).value, 10) || 1;
       addToBag(pid, q); announce(P[pid].name + " added to bag.");
-      if (t.hasAttribute("data-buy-now")) { location.href = ROOT + "checkout/"; return; }
+      if (t.hasAttribute("data-buy-now")) { flushBag().then(function () { location.href = ROOT + "checkout/"; }); return; }
       return openPanel("bag");
     }
     if (t.hasAttribute("data-pqty")) {
@@ -701,6 +751,7 @@
   /* ======================= Checkout ======================= */
   var form = $("#co-form");
   if (form) {
+    var FIELD = { phone: "billing_phone", email: "billing_email", name: "billing_first_name", city: "billing_city", address: "billing_address_1" };
     var rules = {
       phone: function (v) { return /^(\+92|0092|0)?3\d{2}[ -]?\d{7}$/.test(v.replace(/\s+/g, " ").trim()); },
       email: function (v) { return !v || /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v); },
@@ -708,38 +759,49 @@
       city: function (v) { return v.trim().length >= 2; },
       address: function (v) { return v.trim().length >= 8; }
     };
+    var el = function (f) { return form.elements[FIELD[f]]; };
     function check(field) {
-      var el = form.elements[field], ok = rules[field](el.value);
-      el.closest(".field").classList.toggle("invalid", !ok);
-      el.setAttribute("aria-invalid", ok ? "false" : "true");
+      var x = el(field), ok = rules[field](x.value);
+      x.closest(".field").classList.toggle("invalid", !ok);
+      x.setAttribute("aria-invalid", ok ? "false" : "true");
       return ok;
     }
     Object.keys(rules).forEach(function (f) {
-      form.elements[f].addEventListener("blur", function () { if (this.value) check(f); });
-      form.elements[f].addEventListener("input", function () { if (this.closest(".field").classList.contains("invalid")) check(f); });
+      el(f).addEventListener("blur", function () { if (this.value) check(f); });
+      el(f).addEventListener("input", function () { if (this.closest(".field").classList.contains("invalid")) check(f); });
     });
+    var errBox = $("#co-error"), btn = $("#place-order");
+    function showError(html) {
+      errBox.innerHTML = html; errBox.hidden = false;
+      errBox.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "center" });
+    }
     form.addEventListener("submit", function (e) {
       e.preventDefault();
       var bad = Object.keys(rules).filter(function (f) { return !check(f); });
-      if (bad.length) { form.elements[bad[0]].focus(); return; }
-      if (!bag.length) return;
-      var t = totals(), num = String(Date.now()).slice(-6);
-      var order = {
-        number: num, name: form.elements.name.value.trim(), phone: form.elements.phone.value.trim(), email: form.elements.email.value.trim(),
-        city: form.elements.city.value.trim(), address: form.elements.address.value.trim(), notes: form.elements.notes.value.trim(),
-        payment: form.elements.payment.value, items: bag.slice(), total: t.total, date: new Date().toISOString(),
-        gift: { pack: gift.pack, label: giftSummary(), price: t.gift, to: gift.noteOn ? gift.to : "", note: gift.noteOn ? gift.note : "", from: gift.noteOn ? gift.from : "" }
-      };
-      save("genz_last_order", order);
-      form.dataset.placed = "1"; bag = []; save(BAG, bag);
-      save("genz_gift", { pack: "none", noteOn: false, to: "", note: "", from: "" });
-      location.href = ROOT + "thank-you/";
+      if (bad.length) { el(bad[0]).focus(); return; }
+      if (!bag.length || btn.disabled) return;
+      btn.disabled = true; btn.classList.add("busy"); errBox.hidden = true;
+      flushBag().then(function () {
+        return fetch(ROOT + "?wc-ajax=checkout", { method: "POST", credentials: "same-origin", body: new FormData(form) });
+      }).then(function (r) { return r.json(); }).then(function (j) {
+        if (j && j.result === "success" && j.redirect) {
+          form.dataset.placed = "1";
+          try { localStorage.removeItem(BAG); localStorage.removeItem("genz_gift"); localStorage.removeItem("genz_bag_dirty"); } catch (err) {}
+          location.href = j.redirect; return;
+        }
+        if (j && (j.reload || j.refresh)) pullBag();
+        showError((j && j.messages) || "Something went wrong. Please try again or WhatsApp us.");
+        btn.disabled = false; btn.classList.remove("busy");
+      }).catch(function () {
+        showError("We couldn't reach the store. Check your internet and try again.");
+        btn.disabled = false; btn.classList.remove("busy");
+      });
     });
   }
 
   /* ======================= Thank you / receipt ======================= */
   function setText(sel, v) { var el = $(sel); if (el) el.textContent = v; }
-  if ($("#ty")) {
+  if ($("#ty") && !$("#ty").hasAttribute("data-server")) {
     var o = load("genz_last_order", null);
     if (o) {
       var items = (o.items || []).filter(validLine).map(normLine);
@@ -794,70 +856,11 @@
     $$("[data-tab]").forEach(function (b) { var on = b.getAttribute("data-tab") === k; b.classList.toggle("on", on); b.setAttribute("aria-selected", on ? "true" : "false"); });
     $$(".tab-panel").forEach(function (p) { p.hidden = p.id !== "tab-" + k; });
   }
-  /* Account (prototype): demo login stored in this browser */
-  var USER = "genz_user";
-  function paintAccount() {
-    var auth = $("#acct-auth"), dash = $("#acct-dash");
-    if (!auth) return;
-    var u = load(USER, null);
-    auth.hidden = !!u; dash.hidden = !u;
-    if (!u) return;
-    setText2("[data-user-name]", (u.name || "there").split(" ")[0]);
-    setText2("[data-user-phone]", u.phone || "");
-    setText2("[data-dash-wish]", wish.length);
-    var bc = totals().count; setText2("[data-dash-bag]", bc); setText2("[data-dash-bag-word]", bc === 1 ? "item" : "items");
-    var o = load("genz_last_order", null), box = $("[data-dash-order]");
-    if (o && box) {
-      box.innerHTML = '<div class="dash-order"><b>#' + esc(o.number) + '</b><span>' + new Date(o.date).toLocaleDateString("en-PK", { day: "numeric", month: "short", year: "numeric" }) +
-        '</span><span class="dash-status">Order placed</span><b>' + rs(o.total) + '</b></div>' +
-        '<a class="dash-receipt" href="' + ROOT + 'thank-you/">View receipt</a>';
-      setText2("[data-dash-addr]", o.name + " · " + o.address + ", " + o.city + " · " + o.phone);
-      var a = $("[data-dash-addr]"); if (a) a.classList.remove("muted");
-    }
-  }
-  function setText2(sel, v) { $$(sel).forEach(function (el) { el.textContent = v; }); }
-  $$("[data-acct-form]").forEach(function (f) {
-    f.addEventListener("submit", function (e) {
-      e.preventDefault();
-      var err = $("[data-acct-err]", f), kind = f.getAttribute("data-acct-form"), msg = "";
-      var phoneRe = /^(\+92|0092|0)?3\d{2}[ -]?\d{7}$/, emailRe = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
-      if (kind === "login") {
-        var user = $("#l-user").value.trim(), pass = $("#l-pass").value;
-        if (!phoneRe.test(user) && !emailRe.test(user)) msg = "Enter your mobile number (03XX XXXXXXX) or email.";
-        else if (pass.length < 6) msg = "Password must be at least 6 characters.";
-        if (!msg) { var last = load("genz_last_order", null); save(USER, { name: last && last.name || "", phone: user }); }
-      } else {
-        var nm = $("#r-name").value.trim(), ph = $("#r-phone").value.trim(), em = $("#r-email").value.trim(), pw2 = $("#r-pass").value;
-        if (nm.length < 3) msg = "Please enter your full name.";
-        else if (!phoneRe.test(ph)) msg = "Enter a valid mobile number, e.g. 0335 3210988.";
-        else if (em && !emailRe.test(em)) msg = "Enter a valid email or leave it empty.";
-        else if (pw2.length < 6) msg = "Password must be at least 6 characters.";
-        if (!msg) save(USER, { name: nm, phone: ph, email: em });
-      }
-      err.hidden = !msg; err.textContent = msg;
-      if (!msg) { paintAccount(); window.scrollTo(0, 0); }
-    });
-  });
   document.addEventListener("click", function (e) {
-    var t = e.target.closest("[data-pw-toggle],[data-forgot],[data-logout]");
+    var t = e.target.closest("[data-pw-toggle]");
     if (!t) return;
-    if (t.hasAttribute("data-pw-toggle")) {
-      var inp = document.getElementById(t.getAttribute("data-pw-toggle")), show = inp.type === "password";
-      inp.type = show ? "text" : "password"; t.setAttribute("aria-pressed", show); t.setAttribute("aria-label", show ? "Hide password" : "Show password");
-    } else if (t.hasAttribute("data-forgot")) {
-      var n = $("[data-demo-notice]"); n.hidden = false;
-      n.innerHTML = 'Forgot your password? WhatsApp us at <b>0335 3210988</b> and we\'ll help you reset it. (Prototype: automatic reset comes with WordPress.)';
-    } else if (t.hasAttribute("data-logout")) {
-      try { localStorage.removeItem(USER); } catch (err) {}
-      paintAccount();
-    }
-  });
-  paintAccount();
-  var tf = $("#track-form");
-  if (tf) tf.addEventListener("submit", function (e) {
-    e.preventDefault();
-    var r = $("#track-result"); r.hidden = false;
-    r.textContent = "Prototype: live order tracking will connect to WooCommerce after launch. For now, WhatsApp us your order number and we'll update you.";
+    var inp = document.getElementById(t.getAttribute("data-pw-toggle")), show = inp.type === "password";
+    inp.type = show ? "text" : "password"; t.setAttribute("aria-pressed", show); t.setAttribute("aria-label", show ? "Hide password" : "Show password");
   });
   var cfm = $("#contact-form");
   if (cfm) cfm.addEventListener("submit", function (e) {
@@ -865,7 +868,7 @@
     var n = $("#c-name").value.trim(), m = $("#c-msg").value.trim(), ph = $("#c-phone").value.trim();
     if (!n || !m) { (n ? $("#c-msg") : $("#c-name")).focus(); return; }
     var text = "Hi Gen Z! I'm " + n + (ph ? " (" + ph + ")" : "") + ".\n" + m;
-    window.open("https://wa.me/923353210988?text=" + encodeURIComponent(text), "_blank", "noopener");
+    window.open("https://wa.me/" + (cfm.getAttribute("data-wa") || "") + "?text=" + encodeURIComponent(text), "_blank", "noopener");
   });
 
   /* ======================= Look builder (design B home) ======================= */
@@ -955,4 +958,5 @@
   } else rev.forEach(function (el) { el.classList.add("in"); });
 
   renderAll();
+  pullBag();
 })();

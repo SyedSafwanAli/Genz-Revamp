@@ -20,6 +20,10 @@ foreach ( array(
 	'template-tags',  // Small HTML helpers: logo, search form, product card.
 	'home',           // Home page sections (hero slider, stories, look builder).
 	'shop',           // Shop, category and search pages + filter drawer.
+	'pages',          // Content pages: track order lookup, contact, wishlist.
+	'product',        // Product page helpers (gallery, care tips, trust list).
+	'cart',           // Bag: browser bag <-> WooCommerce cart, gift packaging fees.
+	'checkout',       // One-page Cash on Delivery checkout.
 ) as $genz_file ) {
 	require_once GENZ_DIR . '/inc/' . $genz_file . '.php';
 }
