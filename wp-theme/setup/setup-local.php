@@ -1,0 +1,229 @@
+<?php
+/**
+ * Local development setup for the Gen Z Jewellery WordPress site. Safe to run more than once.
+ *
+ * Usage (from the repo root):
+ *   php wp-theme/setup/setup-local.php <path to WordPress> <path to frontend/assets>
+ *
+ * What it does:
+ *  1. Activates WooCommerce and creates its pages (Shop, Cart, Checkout, My account).
+ *  2. Store settings: PKR, Pakistan, no decimals, guest checkout, Cash on Delivery only, free delivery.
+ *  3. Pretty permalinks and the Gen Z theme.
+ *  4. The main product categories and the 21 products (same IDs as the live store) with their photos.
+ *
+ * Not for the live site: products there are migrated, not re-created.
+ */
+
+if ( PHP_SAPI !== 'cli' ) {
+	exit( 1 );
+}
+if ( $argc < 3 ) {
+	fwrite( STDERR, "Usage: php setup-local.php <wp root> <frontend/assets dir>\n" );
+	exit( 1 );
+}
+$genz_wp     = rtrim( $argv[1], '/\\' );
+$genz_assets = rtrim( $argv[2], '/\\' );
+
+$_SERVER['HTTP_HOST']   = 'localhost';
+$_SERVER['REQUEST_URI'] = '/';
+require $genz_wp . '/wp-load.php';
+require_once ABSPATH . 'wp-admin/includes/plugin.php';
+require_once ABSPATH . 'wp-admin/includes/image.php';
+require_once ABSPATH . 'wp-admin/includes/file.php';
+require_once ABSPATH . 'wp-admin/includes/media.php';
+
+function genz_log( $msg ) {
+	echo $msg . "\n";
+}
+
+// 1. Theme (its functions load from the next run on), then WooCommerce.
+if ( 'genz-theme' !== get_option( 'stylesheet' ) ) {
+	switch_theme( 'genz-theme' );
+	genz_log( 'Theme activated: genz-theme' );
+}
+if ( ! is_plugin_active( 'woocommerce/woocommerce.php' ) ) {
+	$r = activate_plugin( 'woocommerce/woocommerce.php' );
+	if ( is_wp_error( $r ) ) {
+		genz_log( 'WooCommerce activation failed: ' . $r->get_error_message() );
+		exit( 1 );
+	}
+	genz_log( 'WooCommerce activated. Run this script again to finish the setup.' );
+	exit( 0 ); // WooCommerce classes load on the next run.
+}
+if ( ! class_exists( 'WC_Install' ) || ! function_exists( 'genz_main_categories' ) ) {
+	genz_log( 'WooCommerce or the theme is not loaded yet. Run the script again.' );
+	exit( 1 );
+}
+WC_Install::install();
+WC_Install::create_pages();
+
+// 2. Store settings.
+$genz_options = array(
+	'blogname'                               => 'Gen Z Jewellery',
+	'blogdescription'                        => 'Trendy jewellery, Cash on Delivery all over Pakistan',
+	'timezone_string'                        => 'Asia/Karachi',
+	'date_format'                            => 'j M Y',
+	'permalink_structure'                    => '/%postname%/',
+	'woocommerce_default_country'            => 'PK:SD',
+	'woocommerce_store_city'                 => 'Karachi',
+	'woocommerce_allowed_countries'          => 'specific',
+	'woocommerce_specific_allowed_countries' => array( 'PK' ),
+	'woocommerce_ship_to_countries'          => 'specific',
+	'woocommerce_specific_ship_to_countries' => array( 'PK' ),
+	'woocommerce_currency'                   => 'PKR',
+	'woocommerce_currency_pos'               => 'left_space',
+	'woocommerce_price_thousand_sep'         => ',',
+	'woocommerce_price_decimal_sep'          => '.',
+	'woocommerce_price_num_decimals'         => 0,
+	'woocommerce_calc_taxes'                 => 'no',
+	'woocommerce_enable_guest_checkout'      => 'yes',
+	'woocommerce_enable_checkout_login_reminder' => 'no',
+	'woocommerce_enable_signup_and_login_from_checkout' => 'no',
+	'woocommerce_enable_myaccount_registration' => 'yes',
+	'woocommerce_registration_generate_password' => 'yes',
+	'woocommerce_enable_reviews'             => 'yes',
+	'woocommerce_review_rating_verification_required' => 'yes',
+	'woocommerce_manage_stock'               => 'yes',
+	'woocommerce_weight_unit'                => 'g',
+	'woocommerce_task_list_hidden'           => 'yes',
+	'woocommerce_show_marketplace_suggestions' => 'no',
+	'woocommerce_allow_tracking'             => 'no',
+	'woocommerce_coming_soon'                => 'no',
+	'woocommerce_cod_settings'               => array(
+		'enabled'            => 'yes',
+		'title'              => 'Cash on Delivery',
+		'description'        => 'Pay in cash when your order arrives.',
+		'instructions'       => 'Pay in cash when your order arrives.',
+		'enable_for_methods' => array(),
+		'enable_for_virtual' => 'yes',
+	),
+	'woocommerce_bacs_settings'              => array( 'enabled' => 'no' ),
+	'woocommerce_cheque_settings'            => array( 'enabled' => 'no' ),
+	'woocommerce_permalinks'                 => array(
+		'product_base'           => 'product',
+		'category_base'          => 'product-category',
+		'tag_base'               => 'product-tag',
+		'attribute_base'         => '',
+		'use_verbose_page_rules' => false,
+	),
+);
+foreach ( $genz_options as $k => $v ) {
+	update_option( $k, $v );
+}
+genz_log( 'Store settings saved.' );
+
+// Free delivery all over Pakistan.
+$genz_zones = WC_Shipping_Zones::get_zones();
+if ( ! array_filter( $genz_zones, fn( $z ) => 'Pakistan' === $z['zone_name'] ) ) {
+	$zone = new WC_Shipping_Zone();
+	$zone->set_zone_name( 'Pakistan' );
+	$zone->add_location( 'PK', 'country' );
+	$zone->save();
+	$zone->add_shipping_method( 'free_shipping' );
+	genz_log( 'Shipping zone: Pakistan, free delivery.' );
+}
+
+// Remove the sample content of a fresh install.
+foreach ( array( 'hello-world' => 'post', 'sample-page' => 'page' ) as $slug => $type ) {
+	$p = get_page_by_path( $slug, OBJECT, $type );
+	if ( $p ) {
+		wp_delete_post( $p->ID, true );
+	}
+}
+
+// 4. Categories.
+$genz_cat_ids = array();
+foreach ( genz_main_categories() as $slug => $label ) {
+	$t = get_term_by( 'slug', $slug, 'product_cat' );
+	if ( ! $t ) {
+		$t = (object) wp_insert_term( $label, 'product_cat', array( 'slug' => $slug ) );
+	}
+	$genz_cat_ids[ $slug ] = (int) $t->term_id;
+}
+genz_log( 'Categories: ' . implode( ', ', array_keys( $genz_cat_ids ) ) );
+
+/**
+ * Import one image file into the media library (reuses it if already imported).
+ */
+function genz_import_image( $file, $alt, $parent ) {
+	$found = get_posts( array( 'post_type' => 'attachment', 'meta_key' => '_genz_src', 'meta_value' => basename( $file ), 'fields' => 'ids', 'numberposts' => 1 ) );
+	if ( $found ) {
+		return (int) $found[0];
+	}
+	$up = wp_upload_bits( basename( $file ), null, file_get_contents( $file ) );
+	if ( ! empty( $up['error'] ) ) {
+		genz_log( '  image failed: ' . basename( $file ) . ' ' . $up['error'] );
+		return 0;
+	}
+	$id = wp_insert_attachment(
+		array(
+			'post_mime_type' => wp_check_filetype( $up['file'] )['type'],
+			'post_title'     => $alt,
+			'post_status'    => 'inherit',
+		),
+		$up['file'],
+		$parent
+	);
+	wp_update_attachment_metadata( $id, wp_generate_attachment_metadata( $id, $up['file'] ) );
+	update_post_meta( $id, '_wp_attachment_image_alt', $alt );
+	update_post_meta( $id, '_genz_src', basename( $file ) );
+	return (int) $id;
+}
+
+// 5. Products (same IDs as the live store, so look-builder sets and later order migration line up).
+$genz_items = json_decode( file_get_contents( __DIR__ . '/products-import.json' ), true );
+// Pass 1: reserve every live ID before any photo is imported (photos take new IDs too).
+foreach ( $genz_items as $item ) {
+	if ( ! get_post( $item['id'] ) ) {
+		wp_insert_post(
+			array(
+				'import_id'   => $item['id'],
+				'post_type'   => 'product',
+				'post_status' => 'publish',
+				'post_title'  => $item['name'],
+				'post_name'   => $item['slug'],
+			)
+		);
+	}
+}
+// Pass 2: fill in each product and its photos.
+foreach ( $genz_items as $item ) {
+	$existing = get_post( $item['id'] );
+	if ( ! $existing || 'product' !== $existing->post_type ) {
+		genz_log( "  ID {$item['id']} is taken by something else; skipping {$item['name']}" );
+		continue;
+	}
+	wp_set_object_terms( $item['id'], 'simple', 'product_type' );
+	$product = new WC_Product_Simple( $item['id'] );
+	$product->set_name( $item['name'] );
+	$product->set_slug( $item['slug'] );
+	$product->set_status( 'publish' );
+	$product->set_sku( $item['sku'] );
+	$product->set_regular_price( (string) $item['regular'] );
+	$product->set_sale_price( $item['price'] < $item['regular'] ? (string) $item['price'] : '' );
+	$product->set_short_description( $item['short'] );
+	$product->set_description( $item['desc'] );
+	$product->set_category_ids( array_values( array_intersect_key( $genz_cat_ids, array_flip( $item['cats'] ) ) ) );
+	$product->set_manage_stock( false );
+	$product->set_stock_status( $item['in_stock'] ? 'instock' : 'outofstock' );
+	// Newest first = highest live ID first (the live store added them in ID order).
+	$product->set_date_created( strtotime( '2026-03-01' ) + $item['id'] * HOUR_IN_SECONDS );
+	$product->save();
+
+	$imgs = array();
+	foreach ( $item['images'] as $i => $rel ) {
+		$imgs[] = genz_import_image( $genz_assets . '/' . $rel, 0 === $i ? $item['alt'] : $item['name'] . ' worn', $product->get_id() );
+	}
+	$imgs = array_values( array_filter( $imgs ) );
+	if ( $imgs ) {
+		$product->set_image_id( $imgs[0] );
+		$product->set_gallery_image_ids( array_slice( $imgs, 1 ) );
+		$product->save();
+	}
+	genz_log( sprintf( '  #%d %s (%d photos)', $product->get_id(), $item['name'], count( $imgs ) ) );
+}
+
+delete_transient( 'genz_products_js' );
+genz_rewrite_rules();
+flush_rewrite_rules();
+genz_log( 'Done.' );

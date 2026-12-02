@@ -1,0 +1,467 @@
+[
+ {
+  "id": 228,
+  "name": "Foxtail Chain Necklace",
+  "slug": "foxtail-chain-necklace",
+  "sku": "10001",
+  "price": 1040,
+  "regular": 2600,
+  "short": "<p>Premium foxtail chain necklace with intricate woven links. Durable, stylish &amp; perfect for everyday wear or layering.</p>",
+  "desc": "<p>Elevate your style with this handcrafted Foxtail Chain Necklace featuring tightly woven interlocking links that create a smooth, flexible rope-like texture. Made from high-quality metal with a lasting finish, this chain sits beautifully on the neckline and pairs effortlessly with pendants or worn solo. Ideal for men and women who appreciate bold yet refined jewellery. Hypoallergenic and tarnish-resistant for everyday comfort.</p>",
+  "cats": [
+   "chains",
+   "men",
+   "necklaces"
+  ],
+  "in_stock": true,
+  "images": [
+   "img/products/p228.webp",
+   "img/worn/p228-model.webp",
+   "img/worn/p228-close.webp"
+  ],
+  "alt": "Foxtail chain necklace gold Pakistan"
+ },
+ {
+  "id": 229,
+  "name": "Foxtail Chain Bracelet",
+  "slug": "foxtail-chain-bracelet",
+  "sku": "10002",
+  "price": 1040,
+  "regular": 2600,
+  "short": "<p>Sleek foxtail chain bracelet with detailed woven links. A versatile everyday accessory for men &amp; women.</p>",
+  "desc": "<p>Add a touch of sophistication to your wrist with this Foxtail Chain Bracelet. Crafted with precision-woven interlocking links, this bracelet delivers a smooth, flexible feel with a bold visual impact. The secure clasp ensures a comfortable fit throughout the day. Whether you&#8217;re dressing up for a formal occasion or keeping it casual, this bracelet complements every look. Tarnish-resistant and built to last.</p>",
+  "cats": [
+   "bracelets",
+   "men"
+  ],
+  "in_stock": true,
+  "images": [
+   "img/products/p229.webp",
+   "img/worn/p229-model.webp",
+   "img/worn/p229-close.webp"
+  ],
+  "alt": "Foxtail gold bracelet Pakistan"
+ },
+ {
+  "id": 230,
+  "name": "Snake Chain Necklace",
+  "slug": "snake-chain-necklace",
+  "sku": "10003",
+  "price": 960,
+  "regular": 2400,
+  "short": "<p>Sleek snake chain necklace with a smooth, fluid silhouette. Lightweight &amp; perfect for pendants or solo wear.</p>",
+  "desc": "<p>Make a statement with this elegant Snake Chain Necklace, featuring tightly linked flat segments that create a smooth, liquid-like drape around your neck. The seamless design catches light beautifully and adds instant polish to any outfit. Lightweight yet sturdy, this chain works perfectly on its own or as a base for your favourite pendant. Crafted with a premium finish that resists tarnishing for long-lasting shine.</p>",
+  "cats": [
+   "chains",
+   "men",
+   "necklaces"
+  ],
+  "in_stock": true,
+  "images": [
+   "img/products/p230.webp",
+   "img/products/p230-2.webp",
+   "img/worn/p230-model.webp",
+   "img/worn/p230-close.webp"
+  ],
+  "alt": "Snake chain necklace gold Pakistan"
+ },
+ {
+  "id": 231,
+  "name": "Snake Chain Bracelet",
+  "slug": "snake-chain-bracelet",
+  "sku": "10004",
+  "price": 1040,
+  "regular": 2600,
+  "short": "<p>Smooth snake chain bracelet with a sleek, modern profile. Lightweight comfort for everyday styling.</p>",
+  "desc": "<p>Wrap your wrist in effortless elegance with this Snake Chain Bracelet. Its flat, tightly woven segments glide smoothly against the skin, creating a polished, contemporary look. The flexible construction ensures all-day comfort while the secure clasp keeps it firmly in place. Perfect for stacking with other bracelets or wearing alone as a minimalist statement piece. Built with a premium tarnish-resistant finish.</p>",
+  "cats": [
+   "bracelets",
+   "men"
+  ],
+  "in_stock": true,
+  "images": [
+   "img/products/p231.webp",
+   "img/products/p231-2.webp",
+   "img/worn/p231-model.webp",
+   "img/worn/p231-close.webp"
+  ],
+  "alt": "Snake chain bracelet gold Pakistan"
+ },
+ {
+  "id": 232,
+  "name": "Rope Chain Necklace",
+  "slug": "rope-chain-necklace",
+  "sku": "10005",
+  "price": 800,
+  "regular": 2000,
+  "short": "<p>Classic rope chain necklace with twisted spiral links. A timeless piece that adds texture to any outfit.</p>",
+  "desc": "<p>This Rope Chain Necklace features intertwined spiral links that create a bold, textured finish with brilliant light reflection. A timeless jewellery staple, the rope chain adds depth and dimension to your neckline. Crafted from durable metal with a premium finish, it&#8217;s designed to withstand daily wear while maintaining its lustre. Versatile enough to pair with pendants or wear solo for a classic, refined look.</p>",
+  "cats": [
+   "chains",
+   "men",
+   "necklaces"
+  ],
+  "in_stock": true,
+  "images": [
+   "img/products/p232.webp",
+   "img/worn/p232-model.webp",
+   "img/worn/p232-close.webp"
+  ],
+  "alt": "Rope chain necklace gold Pakistan"
+ },
+ {
+  "id": 233,
+  "name": "Braided Chain Bracelet",
+  "slug": "braided-chain-bracelet",
+  "sku": "10006",
+  "price": 1200,
+  "regular": 3000,
+  "short": "<p>Handcrafted braided chain bracelet with interwoven links. A bold statement piece for your wrist.</p>",
+  "desc": "<p>Stand out with this Braided Chain Bracelet featuring expertly interwoven metal links that create a rich, textured pattern. The braided design adds visual depth and a premium feel to your wrist game. Engineered for durability with a comfortable fit, this bracelet transitions seamlessly from casual to formal occasions. The tarnish-resistant finish ensures it stays looking fresh and polished through everyday wear.</p>",
+  "cats": [
+   "bracelets",
+   "men"
+  ],
+  "in_stock": true,
+  "images": [
+   "img/products/p233.webp",
+   "img/worn/p233-model.webp",
+   "img/worn/p233-close.webp"
+  ],
+  "alt": "Braided chain gold bracelet Pakistan"
+ },
+ {
+  "id": 234,
+  "name": "Zulfiqar Sword Pendant Chain",
+  "slug": "zulfiqar-sword-pendant-chain",
+  "sku": "10007",
+  "price": 1000,
+  "regular": 2500,
+  "short": "<p>Iconic Zulfiqar sword pendant on a premium chain. A meaningful piece of Islamic-inspired jewellery.</p>",
+  "desc": "<p>Carry a symbol of faith and strength with this Zulfiqar Sword Pendant Chain. The pendant features the iconic double-bladed sword of Hazrat Ali (R.A.), rendered in fine detail on a sturdy chain. This piece holds deep spiritual significance and serves as a daily reminder of courage and devotion. Crafted with care using quality materials and a lasting finish, it makes a meaningful gift for anyone who values Islamic heritage and bold style.</p>",
+  "cats": [
+   "chains",
+   "islamic",
+   "men",
+   "necklaces"
+  ],
+  "in_stock": true,
+  "images": [
+   "img/products/p234.webp",
+   "img/products/p234-2.webp",
+   "img/worn/p234-model.webp",
+   "img/worn/p234-close.webp"
+  ],
+  "alt": "Zulfiqar chain necklace gold Pakistan"
+ },
+ {
+  "id": 236,
+  "name": "Ya Hussain / Naad-e-Ali Pendant Necklace",
+  "slug": "ya-hussain-naad-e-ali-pendant-necklace",
+  "sku": "10009",
+  "price": 800,
+  "regular": 2000,
+  "short": "<p>Sacred Ya Hussain &amp; Naad-e-Ali engraved pendant on a premium chain. A beautiful expression of faith.</p>",
+  "desc": "<p>Wear your devotion proudly with this Ya Hussain / Naad-e-Ali Pendant Necklace. The pendant features beautifully engraved sacred calligraphy on both sides, making it a deeply personal and spiritual accessory. Suspended on a quality chain that drapes elegantly, this piece is perfect for daily wear or special religious occasions. Crafted with attention to detail and finished to resist tarnishing, it serves as a meaningful gift for loved ones or a personal reminder of faith.</p>",
+  "cats": [
+   "islamic",
+   "men",
+   "necklaces"
+  ],
+  "in_stock": true,
+  "images": [
+   "img/products/p236.webp",
+   "img/worn/p236-model.webp"
+  ],
+  "alt": "nad e ali"
+ },
+ {
+  "id": 237,
+  "name": "Allah / Ayatul Kursi Pendant Necklace",
+  "slug": "allah-ayatul-kursi-pendant-necklace",
+  "sku": "10010",
+  "price": 800,
+  "regular": 2000,
+  "short": "<p>Beautifully engraved Allah &amp; Ayatul Kursi pendant on a quality chain. A timeless Islamic keepsake.</p>",
+  "desc": "<p>This Allah / Ayatul Kursi Pendant Necklace is a stunning blend of faith and fashion. One side features the name of Allah in elegant calligraphy, while the reverse showcases the powerful Ayatul Kursi verse. Hung on a premium chain with a secure clasp, this pendant sits perfectly against the chest for a refined look. Ideal as a gift for Eid, birthdays, or any occasion celebrating Islamic faith. Tarnish-resistant and crafted for lasting beauty.</p>",
+  "cats": [
+   "islamic",
+   "men",
+   "necklaces"
+  ],
+  "in_stock": true,
+  "images": [
+   "img/products/p237.webp",
+   "img/worn/p237-model.webp",
+   "img/worn/p237-close.webp"
+  ],
+  "alt": "ayatulkursi"
+ },
+ {
+  "id": 239,
+  "name": "Brown Leather Braided Bracelet",
+  "slug": "brown-braided-bracelet",
+  "sku": "10012",
+  "price": 400,
+  "regular": 1000,
+  "short": "<p>Natural lava rock bead bracelet with grounding energy. A rugged, earthy accessory for mindful living.</p>",
+  "desc": "<p>Connect with nature through this Lava Rock Beaded Bracelet, featuring genuine volcanic lava stone beads with a naturally porous texture. Each bead is unique, giving your bracelet a one-of-a-kind character. Lava rock is known for its grounding properties and can also be used as an essential oil diffuser — simply add a drop to the beads. The elastic band provides a comfortable, adjustable fit for any wrist size. A perfect blend of natural beauty and everyday functionality.</p>",
+  "cats": [
+   "bracelets",
+   "gemstone",
+   "men"
+  ],
+  "in_stock": true,
+  "images": [
+   "img/products/p239.webp",
+   "img/worn/p239-model.webp",
+   "img/worn/p239-close.webp"
+  ],
+  "alt": "rope band"
+ },
+ {
+  "id": 240,
+  "name": "Green Emerald Square Pendant Necklace",
+  "slug": "green-emerald-square-pendant-necklace",
+  "sku": "20001",
+  "price": 1380,
+  "regular": 2300,
+  "short": "<p>Stunning green emerald-cut square pendant necklace with gold-tone setting. Elegant &amp; eye-catching.</p>",
+  "desc": "<p>Turn heads with this Green Emerald Square Pendant Necklace, featuring a richly coloured emerald-cut stone set in a sleek gold-tone frame. The geometric square design adds a modern edge to the classic pendant silhouette, while the deep green hue radiates luxury and sophistication. Suspended on a delicate chain with a secure clasp, this necklace sits beautifully at the collarbone. Perfect for evening occasions, celebrations, or adding a pop of colour to everyday outfits.</p>",
+  "cats": [
+   "gemstone",
+   "necklaces",
+   "women"
+  ],
+  "in_stock": true,
+  "images": [
+   "img/products/p240.webp",
+   "img/worn/p240-model.webp",
+   "img/worn/p240-close.webp"
+  ],
+  "alt": "Green emerald square necklace Pakistan"
+ },
+ {
+  "id": 241,
+  "name": "Black Swan Pendant Necklace",
+  "slug": "black-swan-pendant-necklace",
+  "sku": "20002",
+  "price": 750,
+  "regular": 1250,
+  "short": "<p>Graceful black swan pendant necklace with crystal detailing. A symbol of elegance &amp; transformation.</p>",
+  "desc": "<p>Embrace timeless grace with this Black Swan Pendant Necklace. The beautifully crafted swan motif is adorned with sparkling crystal accents that catch the light with every movement. The black finish adds a dramatic, sophisticated touch that sets this piece apart from ordinary pendants. Hung on a fine chain with an adjustable length, it sits perfectly whether you&#8217;re wearing a casual top or a formal dress. A meaningful gift symbolising beauty, transformation, and strength.</p>",
+  "cats": [
+   "necklaces",
+   "women"
+  ],
+  "in_stock": true,
+  "images": [
+   "img/products/p241.webp",
+   "img/products/p241-2.webp",
+   "img/worn/p241-model.webp",
+   "img/worn/p241-close.webp"
+  ],
+  "alt": "Black swan pendant necklace Pakistan"
+ },
+ {
+  "id": 242,
+  "name": "Ethereal Glow Pendant Necklace",
+  "slug": "ethereal-glow-pendant-necklace",
+  "sku": "20003",
+  "price": 1150,
+  "regular": 2300,
+  "short": "<p>Luminous ethereal glow pendant necklace with a dreamy, iridescent finish. Unique &amp; captivating.</p>",
+  "desc": "<p>Step into the spotlight with this Ethereal Glow Pendant Necklace, featuring a mesmerising iridescent stone that shifts colours as it catches light. The dreamy, otherworldly glow makes this piece a true conversation starter. Set in a polished frame and suspended on a delicate chain, it adds an enchanting touch to both daytime and evening looks. Whether you&#8217;re treating yourself or gifting someone special, this pendant delivers a magical, one-of-a-kind aesthetic that stands out in any jewellery collection.</p>",
+  "cats": [
+   "necklaces",
+   "women"
+  ],
+  "in_stock": true,
+  "images": [
+   "img/products/p242.webp",
+   "img/products/p242-2.webp",
+   "img/worn/p242-model.webp",
+   "img/worn/p242-close.webp"
+  ],
+  "alt": "Ethereal glow gold pendant necklace Pakistan"
+ },
+ {
+  "id": 243,
+  "name": "Black Onyx Pendant Necklace",
+  "slug": "black-onyx-pendant-necklace",
+  "sku": "20004",
+  "price": 1250,
+  "regular": 2500,
+  "short": "<p>Bold black onyx pendant necklace with a polished stone setting. Sleek, powerful &amp; refined.</p>",
+  "desc": "<p>Command attention with this Black Onyx Pendant Necklace. The deep, glossy black onyx stone is beautifully set in a polished metal frame, creating a striking contrast that exudes confidence and sophistication. Onyx is traditionally associated with protection and inner strength, making this piece both stylish and meaningful. The pendant hangs from a sturdy chain with an adjustable clasp for the perfect fit. Ideal for formal events, office wear, or elevating a casual outfit.</p>",
+  "cats": [
+   "gemstone",
+   "men",
+   "necklaces",
+   "women"
+  ],
+  "in_stock": true,
+  "images": [
+   "img/products/p243.webp",
+   "img/products/p243-2.webp",
+   "img/worn/p243-model.webp",
+   "img/worn/p243-close.webp"
+  ],
+  "alt": "Black onyx pendant necklace Pakistan"
+ },
+ {
+  "id": 244,
+  "name": "Gold Onyx Square Stud Earrings",
+  "slug": "gold-onyx-square-stud-earrings",
+  "sku": "20005",
+  "price": 750,
+  "regular": 1250,
+  "short": "<p>Sleek gold-tone stud earrings with black onyx square stone. Minimalist luxury for everyday wear.</p>",
+  "desc": "<p>Add a refined finishing touch to any look with these Gold Onyx Square Stud Earrings. The combination of a rich gold-tone setting and a deep black onyx stone creates a striking, modern contrast. The geometric square shape keeps things clean and contemporary, while the push-back closure ensures a secure, comfortable fit all day long. Perfect for the office, dinner dates, or casual outings. Hypoallergenic and lightweight for sensitive ears.</p>",
+  "cats": [
+   "earrings",
+   "gemstone",
+   "women"
+  ],
+  "in_stock": true,
+  "images": [
+   "img/products/p244.webp",
+   "img/products/p244-2.webp",
+   "img/worn/p244-model.webp",
+   "img/worn/p244-close.webp"
+  ],
+  "alt": "Black gold onyx stud earrings Pakistan"
+ },
+ {
+  "id": 245,
+  "name": "Tory Stud Earrings",
+  "slug": "tory-stud-earrings",
+  "sku": "20006",
+  "price": 720,
+  "regular": 1200,
+  "short": "<p>Tory stud earrings with a polished finish. A wardrobe essential for effortless style.</p>",
+  "desc": "<p>These Classic Circle Hoop Earrings are the definition of timeless elegance. Featuring a perfectly round silhouette with a smooth, polished finish, they catch the light beautifully and complement every face shape. The lightweight design ensures comfortable wear from morning to night, while the secure latch-back closure keeps them firmly in place. From boardrooms to brunch, these versatile hoops are the go-to accessory for effortless, everyday glamour.</p>",
+  "cats": [
+   "earrings",
+   "men",
+   "women"
+  ],
+  "in_stock": false,
+  "images": [
+   "img/products/p245.webp",
+   "img/worn/p245-model.webp",
+   "img/worn/p245-close.webp"
+  ],
+  "alt": "Tory stud earrings gold Pakistan"
+ },
+ {
+  "id": 246,
+  "name": "Sleek Tory Bracelet",
+  "slug": "sleek-tory-bracelet",
+  "sku": "20007",
+  "price": 750,
+  "regular": 1250,
+  "short": "<p>Elegant Sleek Tory bracelet with interconnected round links. Clean, modern &amp; endlessly versatile.</p>",
+  "desc": "<p>This Sleek Tory Bracelet features a series of perfectly rounded links connected in a fluid, graceful pattern. The open circle design creates a light, airy feel on the wrist while maintaining a strong, polished look. The secure lobster clasp ensures a confident fit throughout the day. Whether layered with other bracelets or worn alone, this piece brings understated elegance to any outfit. Tarnish-resistant and built for daily wear.</p>",
+  "cats": [
+   "bracelets",
+   "men",
+   "women"
+  ],
+  "in_stock": true,
+  "images": [
+   "img/products/p246.webp",
+   "img/worn/p246-model.webp",
+   "img/worn/p246-close.webp"
+  ],
+  "alt": "Sleek tory gold bracelet Pakistan"
+ },
+ {
+  "id": 247,
+  "name": "Violet Solitaire Gold Bracelet",
+  "slug": "violet-solitaire-gold-bracelet",
+  "sku": "20008",
+  "price": 1250,
+  "regular": 2500,
+  "short": "<p>Stunning violet solitaire stone bracelet in a gold-tone setting. A luxurious pop of colour for your wrist.</p>",
+  "desc": "<p>Make a sophisticated statement with this Violet Solitaire Gold Bracelet. A brilliant violet stone sits at the centre of a sleek gold-tone band, creating a captivating focal point that draws the eye. The solitaire setting allows the stone to shine from every angle, while the adjustable chain ensures a perfect fit. Whether paired with a watch or stacked with other bracelets, this piece adds a luxurious pop of colour to any ensemble. Ideal for gifting or treating yourself.</p>",
+  "cats": [
+   "bracelets",
+   "gemstone",
+   "women"
+  ],
+  "in_stock": true,
+  "images": [
+   "img/products/p247.webp",
+   "img/worn/p247-model.webp",
+   "img/worn/p247-close.webp"
+  ],
+  "alt": "Violet solitaire gold bracelet Pakistan"
+ },
+ {
+  "id": 248,
+  "name": "Midnight Swan Bangle",
+  "slug": "midnight-swan-bangle",
+  "sku": "20009",
+  "price": 1200,
+  "regular": 2400,
+  "short": "<p>Elegant midnight-black swan bangle with crystal accents. A bold, artistic statement for your wrist.</p>",
+  "desc": "<p>This Midnight Swan Bangle combines artistic design with wearable elegance. The sleek black finish and graceful swan motif adorned with sparkling crystals create a bold yet refined look. The rigid bangle construction provides a structured silhouette that stands out on any wrist. Perfect for evening events, formal gatherings, or adding drama to an everyday outfit. The interior is smooth and comfortable, designed for extended wear without irritation. A truly unique piece for jewellery lovers.</p>",
+  "cats": [
+   "bangles",
+   "bracelets",
+   "women"
+  ],
+  "in_stock": true,
+  "images": [
+   "img/products/p248.webp",
+   "img/worn/p248-model.webp",
+   "img/worn/p248-close.webp"
+  ],
+  "alt": "Midnight swan bangle gold Pakistan"
+ },
+ {
+  "id": 249,
+  "name": "Timeless Roman Numeral Bangle",
+  "slug": "timeless-roman-numeral-bangle",
+  "sku": "20010",
+  "price": 1375,
+  "regular": 2500,
+  "short": "<p>Classic Roman numeral engraved bangle with a polished finish. Sophisticated, timeless &amp; elegant.</p>",
+  "desc": "<p>Channel classic sophistication with this Timeless Roman Numeral Bangle. The engraved Roman numerals around the band add an iconic, luxurious detail inspired by legendary design houses. The polished metal finish reflects light beautifully, while the open cuff design allows for easy wear and adjustability. Perfect for stacking with watches or other bangles, this piece transitions effortlessly from professional settings to evening occasions. A must-have for anyone who appreciates refined, heritage-inspired jewellery.</p>",
+  "cats": [
+   "bangles",
+   "bracelets",
+   "men",
+   "women"
+  ],
+  "in_stock": true,
+  "images": [
+   "img/products/p249.webp",
+   "img/worn/p249-model.webp",
+   "img/worn/p249-close.webp"
+  ],
+  "alt": "Timeless roman numeral bangle gold Pakistan"
+ },
+ {
+  "id": 250,
+  "name": "Golden Radiance Chain Bracelet",
+  "slug": "golden-radiance-chain-bracelet",
+  "sku": "20011",
+  "price": 1000,
+  "regular": 2500,
+  "short": "<p>Radiant gold-tone chain bracelet with a warm, lustrous finish. Effortless luxury for your wrist.</p>",
+  "desc": "<p>Let your wrist glow with this Golden Radiance Chain Bracelet. The warm gold-tone links catch and reflect light beautifully, creating a radiant, sun-kissed effect. Each link is carefully crafted for a seamless, fluid drape that feels as good as it looks. The adjustable clasp accommodates different wrist sizes for a secure, customised fit. Perfect for pairing with formal attire, casual outfits, or layering with your existing bracelet stack. A versatile staple for every jewellery box.</p>",
+  "cats": [
+   "bracelets",
+   "women"
+  ],
+  "in_stock": true,
+  "images": [
+   "img/products/p250.webp",
+   "img/worn/p250-model.webp",
+   "img/worn/p250-close.webp"
+  ],
+  "alt": "Golden radiance bracelet Pakistan"
+ }
+]
