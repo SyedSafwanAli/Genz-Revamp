@@ -26,6 +26,7 @@ foreach ( array(
 	'checkout',       // One-page Cash on Delivery checkout.
 	'account',        // Customer accounts: register with mobile, log in with mobile or email.
 	'admin-settings', // "Gen Z Settings" admin page.
+	'admin-reviews',  // Products → Add review (reviews customers sent on WhatsApp etc.).
 ) as $genz_file ) {
 	require_once GENZ_DIR . '/inc/' . $genz_file . '.php';
 }

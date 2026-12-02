@@ -155,7 +155,7 @@ function genz_shop_item( $p, $rank ) {
 	$price   = (float) $p->get_price();
 	$regular = (float) $p->get_regular_price();
 	$off     = ( $regular > $price && $regular > 0 ) ? (int) round( ( $regular - $price ) * 100 / $regular ) : 0;
-	$cats    = array_intersect( wp_get_post_terms( $p->get_id(), 'product_cat', array( 'fields' => 'slugs' ) ), array_keys( genz_main_categories() ) );
+	$cats    = wp_get_post_terms( $p->get_id(), 'product_cat', array( 'fields' => 'slugs' ) ); // All categories, so new ones filter too.
 	printf(
 		'<div class="shop-item" data-id="%d" data-price="%s" data-off="%d" data-rank="%d" data-tone="%s" data-filters="%s" data-name="%s">',
 		(int) $p->get_id(),
@@ -185,10 +185,48 @@ function genz_filter_groups() {
 	return array(
 		array( 'disc', 'Discount', 'tiles', array( array( 'd60', '60%+', 'and above' ), array( 'd40', '40%', 'up to 59%' ), array( 'd20', '20%', 'up to 39%' ), array( 'd10', '10%', 'up to 19%' ) ) ),
 		array( 'price', 'Price', 'pills', array( array( 'p1', 'Under Rs 1,000', '' ), array( 'p2', 'Rs 1,000 – 1,249', '' ), array( 'p3', 'Rs 1,250 – 1,499', '' ), array( 'p4', 'Rs 1,500+', '' ) ) ),
-		array( 'cat', 'Category', 'cards', array( array( 'necklaces', 'Necklaces', '' ), array( 'chains', 'Chains', '' ), array( 'bracelets', 'Bracelets', '' ), array( 'bangles', 'Bangles', '' ), array( 'earrings', 'Earrings', '' ), array( 'gemstone', 'Gemstone', '' ), array( 'islamic', 'Islamic', '' ) ) ),
+		array( 'cat', 'Category', 'cards', genz_filter_categories() ),
 		array( 'who', 'Shop for', 'pills', array( array( 'women', 'Women', '' ), array( 'men', 'Men', '' ) ) ),
 		array( 'tone', 'Colour', 'swatch', $tones ),
 	);
+}
+
+/**
+ * Category options for the filter drawer: every top-level category that has products
+ * (except Women / Men, which have their own "Shop for" group). New categories appear by themselves.
+ *
+ * @return array
+ */
+function genz_filter_categories() {
+	$first = array( 'necklaces', 'chains', 'bracelets', 'bangles', 'earrings', 'gemstone', 'islamic' );
+	$terms = get_terms(
+		array(
+			'taxonomy'   => 'product_cat',
+			'parent'     => 0,
+			'hide_empty' => true,
+		)
+	);
+	if ( is_wp_error( $terms ) ) {
+		return array();
+	}
+	usort(
+		$terms,
+		function ( $a, $b ) use ( $first ) {
+			$ia = array_search( $a->slug, $first, true );
+			$ib = array_search( $b->slug, $first, true );
+			$ia = false === $ia ? 99 : $ia;
+			$ib = false === $ib ? 99 : $ib;
+			return $ia === $ib ? strcmp( $a->name, $b->name ) : $ia - $ib;
+		}
+	);
+	$out = array();
+	foreach ( $terms as $t ) {
+		if ( in_array( $t->slug, array( 'women', 'men', 'uncategorized' ), true ) ) {
+			continue;
+		}
+		$out[] = array( $t->slug, $t->name, '' );
+	}
+	return $out;
 }
 
 /**

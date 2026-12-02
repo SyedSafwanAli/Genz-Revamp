@@ -120,6 +120,7 @@ function genz_save_settings() {
 				'desc'  => sanitize_text_field( isset( $g['desc'] ) ? $g['desc'] : '' ),
 				'price' => max( 0, (int) ( isset( $g['price'] ) ? $g['price'] : 0 ) ),
 				'on'    => ! empty( $g['on'] ),
+				'img'   => absint( isset( $g['img'] ) ? $g['img'] : 0 ),
 			);
 		}
 	}
@@ -282,7 +283,11 @@ function genz_settings_page() {
 						<label><input type="checkbox" name="genz[gift][<?php echo esc_attr( $g['key'] ); ?>][on]" value="1" <?php checked( ! empty( $g['on'] ) ); ?>> Offer this option</label><br>
 						<input class="regular-text" name="genz[gift][<?php echo esc_attr( $g['key'] ); ?>][label]" value="<?php echo esc_attr( $g['label'] ); ?>" placeholder="Name"><br>
 						<input class="regular-text" name="genz[gift][<?php echo esc_attr( $g['key'] ); ?>][desc]" value="<?php echo esc_attr( $g['desc'] ); ?>" placeholder="Short description"><br>
-						Rs <input type="number" min="0" step="1" name="genz[gift][<?php echo esc_attr( $g['key'] ); ?>][price]" value="<?php echo esc_attr( $g['price'] ); ?>">
+						Rs <input type="number" min="0" step="1" name="genz[gift][<?php echo esc_attr( $g['key'] ); ?>][price]" value="<?php echo esc_attr( $g['price'] ); ?>"><br><br>
+						<?php $genz_gid = 'genz-gift-' . $g['key'] . '-img'; ?>
+						<input type="hidden" id="<?php echo esc_attr( $genz_gid ); ?>" name="genz[gift][<?php echo esc_attr( $g['key'] ); ?>][img]" value="<?php echo esc_attr( $g['img_id'] ? $g['img_id'] : '' ); ?>">
+						<img id="<?php echo esc_attr( $genz_gid ); ?>-prev" src="<?php echo esc_url( $g['img'] ); ?>" alt="" style="width:80px;height:80px;object-fit:cover;display:block;margin:0 0 6px">
+						<button class="button" data-genz-media="<?php echo esc_attr( $genz_gid ); ?>">Change photo</button> <span class="description">Square photo, about 400×400.</span>
 					</td></tr>
 				<?php endforeach; ?>
 			</table>

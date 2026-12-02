@@ -220,7 +220,8 @@ function genz_gift_options( $all = false ) {
 			'label' => $g['label'] ? $g['label'] : $d['label'],
 			'desc'  => $g['desc'],
 			'price' => (int) $g['price'],
-			'img'   => $img . $key . '.webp',
+			'img'   => ! empty( $g['img'] ) && wp_get_attachment_image_url( (int) $g['img'], 'thumbnail' ) ? wp_get_attachment_image_url( (int) $g['img'], 'thumbnail' ) : $img . $key . '.webp',
+			'img_id' => ! empty( $g['img'] ) ? (int) $g['img'] : 0,
 			'on'    => ! empty( $g['on'] ),
 		);
 	}

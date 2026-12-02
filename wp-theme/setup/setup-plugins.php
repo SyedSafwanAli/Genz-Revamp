@@ -8,6 +8,7 @@
  * Not activated here on purpose:
  *  - A cache plugin: pick it on the live host (LiteSpeed Cache on LiteSpeed servers, otherwise WP Super Cache).
  *  - The courier plugin: depends on the courier company the store uses.
+ *  - LiteSpeed Cache: the live host is Hostinger (LiteSpeed), install it there; it does nothing on local Apache.
  *  - Wordfence: installed but left off. Measured locally it made every page about 4x slower
  *    (0.25 s → 1.2 s of server time). Prefer the host's firewall + Cloudflare; turn Wordfence on
  *    only if the live host has no firewall.
@@ -28,7 +29,7 @@ $genz_plugins = array(
 	'facebook-for-woocommerce/facebook-for-woocommerce.php'           => 'Meta for WooCommerce: Pixel + Conversions API + catalog',
 	'woo-cart-abandonment-recovery/woo-cart-abandonment-recovery.php' => 'Cart Abandonment Recovery: unfinished checkouts',
 	'google-site-kit/google-site-kit.php'                             => 'Site Kit: Google Analytics + Search Console',
-	'fluent-smtp/fluent-smtp.php'                                     => 'FluentSMTP: order emails reach the inbox',
+	'wp-mail-smtp/wp_mail_smtp.php'                                   => 'WP Mail SMTP: order emails reach the inbox (the owner adds the mail settings)',
 	'updraftplus/updraftplus.php'                                     => 'UpdraftPlus: daily backups',
 	'redirection/redirection.php'                                     => 'Redirection: old URLs → new URLs (301)',
 	'webp-converter-for-media/webp-converter-for-media.php'           => 'Converter for Media: uploads served as WebP',
@@ -46,8 +47,8 @@ foreach ( $genz_plugins as $file => $why ) {
 	echo is_wp_error( $r ) ? "FAILED:  $file " . $r->get_error_message() . "\n" : "on:      $why\n";
 }
 
-// WordPress's sample plugins are not used.
-$genz_unused = array_filter( array( 'hello.php', 'akismet/akismet.php' ), fn( $f ) => file_exists( WP_PLUGIN_DIR . '/' . $f ) );
+// Not used: WordPress's sample plugins, and FluentSMTP (replaced by WP Mail SMTP).
+$genz_unused = array_filter( array( 'hello.php', 'akismet/akismet.php', 'fluent-smtp/fluent-smtp.php' ), fn( $f ) => file_exists( WP_PLUGIN_DIR . '/' . $f ) );
 if ( $genz_unused ) {
 	deactivate_plugins( $genz_unused, true );
 	$r = delete_plugins( array_values( $genz_unused ) );
