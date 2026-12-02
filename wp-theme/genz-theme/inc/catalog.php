@@ -185,12 +185,14 @@ function genz_products_js() {
 					'img'     => genz_img_url( $p->get_image_id() ),
 					'filters' => $cats,
 					'worn'    => $gallery,
+					'out'     => ! $p->is_in_stock(),
 				);
 			}
 		}
 		set_transient( 'genz_products_js', $data, DAY_IN_SECONDS );
 	}
-	return 'window.GENZ_PRODUCTS=' . wp_json_encode( (object) $data ) . ';window.GENZ_GIFT=' . wp_json_encode( genz_gift_options() ) . ';';
+	$flags = JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT; // Safe inside <script>.
+	return 'window.GENZ_PRODUCTS=' . wp_json_encode( (object) $data, $flags ) . ';window.GENZ_GIFT=' . wp_json_encode( genz_gift_options(), $flags ) . ';';
 }
 
 /**

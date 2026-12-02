@@ -75,12 +75,15 @@
     t.saved = t.regular - t.subtotal; t.delivery = bag.length ? DELIVERY : 0;
     t.gift = bag.length && GIFT_BY[gift.pack] ? GIFT_BY[gift.pack].price : 0;
     t.total = t.subtotal + t.delivery + t.gift;
+    // Once the server has the bag, show WooCommerce's own total (prices, fees) instead of the browser's sum.
+    if (!dirty && serverTotal !== null && bag.length) t.total = serverTotal;
     return t;
   }
 
   function addToBag(id, qty) {
     id = String(id); qty = Math.max(1, Math.min(9, parseInt(qty, 10) || 1));
     if (!P[id]) return;
+    if (P[id].out) { toast("Sorry, " + P[id].name + " is out of stock"); return; }
     var it = bag.find(function (i) { return i.id === id; });
     if (it) it.qty = Math.min(9, it.qty + qty); else bag.push({ id: id, qty: Math.min(9, qty) });
     save(BAG, bag); renderAll(); bump();
@@ -242,36 +245,40 @@
   /* ======================= Bag <-> WooCommerce cart ======================= */
   // The bag in this browser updates instantly; every change is also sent to WooCommerce
   // (/?wc-ajax=genz_bag), which answers with the cart as it really is (stock checked).
-  var SYNC_URL = ROOT + "?wc-ajax=genz_bag", syncTimer = null, syncing = null, dirty = load("genz_bag_dirty", false);
+  var SYNC_URL = ROOT + "?wc-ajax=genz_bag", syncTimer = null, syncing = null, dirty = load("genz_bag_dirty", false), serverTotal = null;
   function queueSync() {
-    dirty = true; try { localStorage.setItem("genz_bag_dirty", "true"); } catch (e) {}
+    dirty = true; serverTotal = null; try { localStorage.setItem("genz_bag_dirty", "true"); } catch (e) {}
     clearTimeout(syncTimer); syncTimer = setTimeout(pushBag, 250);
   }
   function adopt(state) {
     if (!state) return;
     var b = (state.bag || []).filter(validLine).map(normLine);
     if (JSON.stringify(b) !== JSON.stringify(bag)) { bag = b; try { localStorage.setItem(BAG, JSON.stringify(bag)); } catch (e) {} }
+    serverTotal = typeof state.total === "number" ? state.total : null;
     if (state.gift) { gift = state.gift; if (!GIFT_BY[gift.pack]) gift.pack = "none"; try { localStorage.setItem("genz_gift", JSON.stringify(gift)); } catch (e) {} }
     renderAll();
   }
   function pushBag() {
     clearTimeout(syncTimer);
     var body = JSON.stringify({ bag: bag, gift: gift });
-    syncing = fetch(SYNC_URL, { method: "POST", credentials: "same-origin", headers: { "Content-Type": "application/json" }, body: body })
+    syncing = fetch(SYNC_URL, { method: "POST", credentials: "same-origin", headers: { "Content-Type": "application/json", "X-Genz-Bag": "1" }, body: body })
       .then(function (r) { return r.json(); })
       .then(function (j) {
-        if (j && j.success) {
-          dirty = false; try { localStorage.removeItem("genz_bag_dirty"); } catch (e) {}
-          if (JSON.stringify({ bag: bag, gift: gift }) === body) adopt(j.data); // ignore if the user changed it meanwhile
-        }
+        if (!j || !j.success) return false;
+        if (JSON.stringify({ bag: bag, gift: gift }) !== body) return false; // changed meanwhile: the next sync covers it
+        dirty = false; try { localStorage.removeItem("genz_bag_dirty"); } catch (e) {}
+        adopt(j.data);
+        return true;
       })
-      .catch(function () {})
-      .then(function () { syncing = null; });
+      .catch(function () { return false; })
+      .then(function (ok) { syncing = null; return ok; });
     return syncing;
   }
+  // Resolves true once the server has exactly this bag (retries a failed sync).
   function flushBag() {
-    if (syncTimer) { clearTimeout(syncTimer); syncTimer = null; return pushBag(); }
-    return syncing || Promise.resolve();
+    if (syncTimer) { clearTimeout(syncTimer); syncTimer = null; }
+    var p = syncing ? syncing.then(function () { return dirty ? pushBag() : true; }) : (dirty ? pushBag() : Promise.resolve(true));
+    return p.then(function (ok) { return ok && !dirty ? true : (dirty ? pushBag() : ok); });
   }
   // On load: send unsent changes, otherwise take the server's bag (it is empty again after an order).
   function pullBag() {
@@ -781,7 +788,8 @@
       if (bad.length) { el(bad[0]).focus(); return; }
       if (!bag.length || btn.disabled) return;
       btn.disabled = true; btn.classList.add("busy"); errBox.hidden = true;
-      flushBag().then(function () {
+      flushBag().then(function (ok) {
+        if (!ok) throw new Error("sync");
         return fetch(ROOT + "?wc-ajax=checkout", { method: "POST", credentials: "same-origin", body: new FormData(form) });
       }).then(function (r) { return r.json(); }).then(function (j) {
         if (j && j.result === "success" && j.redirect) {

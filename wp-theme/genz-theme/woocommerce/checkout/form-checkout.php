@@ -94,6 +94,7 @@ $genz_priv   = get_privacy_policy_url();
 			<input type="hidden" name="billing_country" value="PK">
 			<?php wp_nonce_field( 'woocommerce-process_checkout', 'woocommerce-process-checkout-nonce' ); ?>
 			<?php do_action( 'woocommerce_review_order_before_submit' ); ?>
+			<?php wc_get_template( 'checkout/terms.php' ); // Shows the terms checkbox only if a terms page is set. ?>
 			<button class="btn btn-dark btn-block place" type="submit" id="place-order"><?php esc_html_e( 'Place order', 'genz' ); ?> · <span data-sum="total">Rs 0</span></button>
 			<p class="co-legal"><?php esc_html_e( 'By placing your order you agree to our', 'genz' ); ?>
 				<?php if ( $genz_refund ) : ?><a href="<?php echo esc_url( get_permalink( $genz_refund ) ); ?>"><?php esc_html_e( 'refund policy', 'genz' ); ?></a><?php endif; ?>

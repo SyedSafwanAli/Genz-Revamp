@@ -138,7 +138,12 @@ $genz_cat_ids = array();
 foreach ( genz_main_categories() as $slug => $label ) {
 	$t = get_term_by( 'slug', $slug, 'product_cat' );
 	if ( ! $t ) {
-		$t = (object) wp_insert_term( $label, 'product_cat', array( 'slug' => $slug ) );
+		$r = wp_insert_term( $label, 'product_cat', array( 'slug' => $slug ) );
+		if ( is_wp_error( $r ) ) {
+			genz_log( "Could not create category $slug: " . $r->get_error_message() );
+			exit( 1 );
+		}
+		$t = (object) $r;
 	}
 	$genz_cat_ids[ $slug ] = (int) $t->term_id;
 }

@@ -1,0 +1,45 @@
+Findings, ordered by severity:
+
+1. **High — stored XSS through product or gift data injected into an inline script**  
+   **[inc/catalog.php:193](C:/xampp/htdocs/Genz-Revamp/wp-theme/genz-theme/inc/catalog.php:193)**  
+   `wp_json_encode()` is used without JSON hex-escaping while its result is placed directly inside a `<script>` created by `wp_add_inline_script`. A product name, slug, image URL, or admin-configured gift label containing `</script><script>…</script>` can break out of the script and execute for storefront visitors.  
+   Scenario: a compromised Shop Manager account edits a product title to a script payload; every page loading the product catalog executes it.  
+   Fix: encode both payloads with `JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT` (or safely serialize through `wp_json_encode` with those flags before inline output).
+
+2. **High — cart changes can be silently lost before checkout, producing an order for the wrong cart**  
+   **[assets/js/app.js:272-275](C:/xampp/htdocs/Genz-Revamp/wp-theme/genz-theme/assets/js/app.js:272)** and **[assets/js/app.js:778-786](C:/xampp/htdocs/Genz-Revamp/wp-theme/genz-theme/assets/js/app.js:778)**  
+   `flushBag()` returns success when no timer/request is active, even if a prior cart-sync request failed and `dirty` remains true. Checkout then posts to WooCommerce using the old server-side cart.  
+   Scenario: a customer adds/removes items while briefly offline; the sync fails, then connectivity returns and they click Place order. The visible local bag can differ from the WooCommerce cart used for the order.  
+   Fix: if `dirty` is true, `flushBag()` must retry `pushBag()` and reject/disable checkout unless a successful server response is received.
+
+3. **Medium — displayed cart/checkout totals are client-calculated and discard WooCommerce’s authoritative total**  
+   **[inc/cart.php:141-147](C:/xampp/htdocs/Genz-Revamp/wp-theme/genz-theme/inc/cart.php:141)** and **[assets/js/app.js:250-255](C:/xampp/htdocs/Genz-Revamp/wp-theme/genz-theme/assets/js/app.js:250)**  
+   The endpoint returns the server-calculated `total`, but `adopt()` ignores it. UI totals instead use cached `GENZ_PRODUCTS` prices and local gift data. This can disagree with WooCommerce pricing, fees, taxes, scheduled-price changes, or other pricing plugins.  
+   Scenario: a price changes after the product-data transient was generated; the customer sees the old total, while WooCommerce creates the order using the current total.  
+   Fix: return authoritative per-line amounts, fees, and total from WooCommerce, retain them in `adopt()`, and render checkout totals from that server state.
+
+4. **Medium — checkout will fail when WooCommerce terms are enabled**  
+   **[woocommerce/checkout/form-checkout.php:92-100](C:/xampp/htdocs/Genz-Revamp/wp-theme/genz-theme/woocommerce/checkout/form-checkout.php:92)**  
+   The override omits `woocommerce_checkout_terms_and_conditions()` and the `terms` checkbox. WooCommerce validates acceptance whenever a terms page is configured.  
+   Scenario: the store later enables Terms and Conditions; all checkout AJAX submissions are rejected with the terms validation error.  
+   Fix: render the standard WooCommerce terms action/checkbox, or deliberately disable that WooCommerce setting and document the dependency.
+
+5. **Medium — saved account phone is not actually kept in sync after checkout**  
+   **[inc/account.php:108-112](C:/xampp/htdocs/Genz-Revamp/wp-theme/genz-theme/inc/account.php:108)**  
+   Despite the function comment, `genz_phone` updates only when it is currently empty. A logged-in customer who changes their checkout phone updates `billing_phone` but continues to authenticate with the old `genz_phone`.  
+   Scenario: the customer replaces an old mobile number during checkout, later tries phone login with the new number, and cannot sign in that way.  
+   Fix: normalize the posted/current billing phone and update `genz_phone` when it differs, while rejecting a value already assigned to another account.
+
+6. **Low — cart mutation endpoint has no request token**  
+   **[inc/cart.php:159-171](C:/xampp/htdocs/Genz-Revamp/wp-theme/genz-theme/inc/cart.php:159)**  
+   The endpoint intentionally accepts unauthenticated state-changing POSTs and replaces the entire session cart. JSON content type reduces ordinary form-CSRF exposure, but this lacks the normal WooCommerce nonce/Store API token protection and makes session-cart integrity dependent on browser cookie/CORS policy.  
+   Scenario: if same-origin script execution is obtained, or cookie/CORS policy changes, an attacker can replace the victim’s cart and gift message immediately before checkout.  
+   Fix: localize a nonce and require `check_ajax_referer()` for POST mutations; retain GET as read-only if needed.
+
+7. **Low — setup can emit PHP warnings after a failed category insertion**  
+   **[setup/setup-local.php:139-143](C:/xampp/htdocs/Genz-Revamp/wp-theme/setup/setup-local.php:139)**  
+   `wp_insert_term()` can return `WP_Error`, but the result is cast to object and `$t->term_id` is accessed regardless. PHP 8.4 will log an undefined-property warning and setup continues with an invalid category ID.  
+   Scenario: a taxonomy/database validation failure occurs during setup; debug.log receives warnings and products may be imported without intended categories.  
+   Fix: test `is_wp_error( $t )`, log/abort clearly, and access `term_id` only for a successful result.
+
+Overall verdict: the server-side checkout uses WooCommerce’s own handler and correctly recomputes cart product prices, so I did not find a direct visitor-controlled price override or cross-customer order access path. The key release blockers are the inline-script stored XSS and the cart-sync reliability gap, which can lead to an order that does not match the customer’s visible bag.

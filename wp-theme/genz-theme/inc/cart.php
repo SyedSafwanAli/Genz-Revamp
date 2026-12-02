@@ -157,7 +157,10 @@ function genz_ajax_bag() {
 	}
 	nocache_headers();
 	if ( 'POST' === $_SERVER['REQUEST_METHOD'] ) { // phpcs:ignore WordPress.Security.ValidatedSanitizedInput -- method name only.
-		// Cart changes need no nonce, like WooCommerce's own add-to-cart; nothing here is sensitive.
+		// No nonce (pages may be cached), but a custom header: browsers only send it from this site's own scripts.
+		if ( empty( $_SERVER['HTTP_X_GENZ_BAG'] ) ) {
+			wp_send_json_error( null, 403 );
+		}
 		$body = json_decode( (string) file_get_contents( 'php://input' ), true );
 		$body = is_array( $body ) ? $body : array();
 		if ( ! WC()->session->has_session() ) {

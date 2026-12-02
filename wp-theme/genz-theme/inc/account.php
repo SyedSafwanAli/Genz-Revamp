@@ -107,7 +107,11 @@ add_action( 'woocommerce_checkout_update_user_meta', 'genz_sync_phone_after_chec
  */
 function genz_sync_phone_after_checkout( $customer_id ) {
 	$phone = genz_norm_phone( get_user_meta( $customer_id, 'billing_phone', true ) );
-	if ( $phone && ! get_user_meta( $customer_id, 'genz_phone', true ) ) {
+	if ( ! $phone || get_user_meta( $customer_id, 'genz_phone', true ) === $phone ) {
+		return;
+	}
+	$taken = get_users( array( 'meta_key' => 'genz_phone', 'meta_value' => $phone, 'number' => 1, 'fields' => 'ID', 'exclude' => array( $customer_id ) ) ); // phpcs:ignore WordPress.DB.SlowDBQuery
+	if ( ! $taken ) {
 		update_user_meta( $customer_id, 'genz_phone', $phone );
 	}
 }

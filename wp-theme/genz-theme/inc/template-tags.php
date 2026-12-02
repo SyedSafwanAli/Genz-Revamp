@@ -101,7 +101,11 @@ function genz_product_card( $product ) {
 		<div class="card-body">
 			<h3 class="card-title"><a href="<?php echo esc_url( $url ); ?>"><?php echo esc_html( $name ); ?></a></h3>
 			<p class="price"><?php if ( $off ) : ?><del><?php echo esc_html( genz_rs( $regular ) ); ?></del><?php endif; ?><ins><?php echo esc_html( genz_rs( $price ) ); ?></ins></p>
-			<button class="add" type="button" data-add="<?php echo esc_attr( $id ); ?>"><?php echo genz_icon( 'bag' ); // phpcs:ignore WordPress.Security.EscapeOutput ?> <?php esc_html_e( 'Add to bag', 'genz' ); ?></button>
+			<?php if ( $product->is_in_stock() ) : ?>
+				<button class="add" type="button" data-add="<?php echo esc_attr( $id ); ?>"><?php echo genz_icon( 'bag' ); // phpcs:ignore WordPress.Security.EscapeOutput ?> <?php esc_html_e( 'Add to bag', 'genz' ); ?></button>
+			<?php else : ?>
+				<button class="add" type="button" disabled><?php esc_html_e( 'Out of stock', 'genz' ); ?></button>
+			<?php endif; ?>
 		</div>
 	</article>
 	<?php
