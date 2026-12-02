@@ -1,6 +1,6 @@
 <?php
 /**
- * Store settings. Stored in one option ("genz_settings"); the admin page comes later.
+ * Store settings, edited on the "Gen Z Settings" admin page (inc/admin-settings.php) and stored in the "genz_settings" option.
  * Every value has a default so the theme works on a fresh install.
  *
  * @package GenZ

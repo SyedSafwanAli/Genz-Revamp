@@ -8,43 +8,44 @@
 defined( 'ABSPATH' ) || exit;
 
 /**
- * Hero slides. Images live in the theme; the settings page will make these editable later.
+ * Default banner slides (theme images), used until slides are saved in Gen Z Settings.
  *
  * @return array
  */
-function genz_hero_slides() {
+function genz_default_slides() {
+	$img = GENZ_URI . '/assets/img/generated/';
 	return array(
-		array(
-			'img'    => 'hero-v3',
-			'alt'    => 'Two models wearing Gen Z gold and silver jewellery',
-			'kicker' => 'New collection',
-			'line1'  => 'Made for',
-			'line2'  => 'Gen Z',
-			'text'   => 'Trendy gold & silver jewellery from Rs 400. Cash on delivery all over Pakistan.',
-			'button' => 'Shop now',
-			'link'   => genz_cat_url( 'new' ),
-		),
-		array(
-			'img'    => 'hero-v3-2',
-			'alt'    => 'Model wearing a green emerald pendant necklace and gold stud earrings',
-			'kicker' => 'For her',
-			'line1'  => 'Shine',
-			'line2'  => 'every day',
-			'text'   => 'Necklaces, earrings and bangles that go with everything. Cash on delivery all over Pakistan.',
-			'button' => 'Shop women',
-			'link'   => genz_cat_url( 'women' ),
-		),
-		array(
-			'img'    => 'hero-v3-3',
-			'alt'    => 'Model wearing layered silver chains and a silver chain bracelet',
-			'kicker' => 'For him',
-			'line1'  => 'Bold in',
-			'line2'  => 'silver',
-			'text'   => 'Chains and bracelets for men, made to layer. Free delivery all over Pakistan.',
-			'button' => 'Shop men',
-			'link'   => genz_cat_url( 'men' ),
-		),
+		array( 'desktop_url' => $img . 'hero-v3-desktop.webp', 'mobile_url' => $img . 'hero-v3-mobile.webp', 'alt' => 'Two models wearing Gen Z gold and silver jewellery', 'kicker' => 'New collection', 'line1' => 'Made for', 'line2' => 'Gen Z', 'text' => 'Trendy gold & silver jewellery from Rs 400. Cash on delivery all over Pakistan.', 'button' => 'Shop now', 'link' => genz_cat_url( 'new' ) ),
+		array( 'desktop_url' => $img . 'hero-v3-2-desktop.webp', 'mobile_url' => $img . 'hero-v3-2-mobile.webp', 'alt' => 'Model wearing a green emerald pendant necklace and gold stud earrings', 'kicker' => 'For her', 'line1' => 'Shine', 'line2' => 'every day', 'text' => 'Necklaces, earrings and bangles that go with everything. Cash on delivery all over Pakistan.', 'button' => 'Shop women', 'link' => genz_cat_url( 'women' ) ),
+		array( 'desktop_url' => $img . 'hero-v3-3-desktop.webp', 'mobile_url' => $img . 'hero-v3-3-mobile.webp', 'alt' => 'Model wearing layered silver chains and a silver chain bracelet', 'kicker' => 'For him', 'line1' => 'Bold in', 'line2' => 'silver', 'text' => 'Chains and bracelets for men, made to layer. Free delivery all over Pakistan.', 'button' => 'Shop men', 'link' => genz_cat_url( 'men' ) ),
 	);
+}
+
+/**
+ * Banner slides from Gen Z Settings (or the defaults).
+ *
+ * @param bool $raw True = the saved slides as stored (for the settings form).
+ * @return array
+ */
+function genz_hero_slides( $raw = false ) {
+	$s     = get_option( 'genz_settings', array() );
+	$saved = isset( $s['slides'] ) && is_array( $s['slides'] ) ? $s['slides'] : array();
+	if ( $raw ) {
+		return $saved;
+	}
+	if ( ! $saved ) {
+		return genz_default_slides();
+	}
+	$out = array();
+	foreach ( $saved as $sl ) {
+		$desk = wp_get_attachment_image_url( (int) $sl['desktop'], 'full' );
+		if ( ! $desk ) {
+			continue;
+		}
+		$mob   = $sl['mobile'] ? wp_get_attachment_image_url( (int) $sl['mobile'], 'full' ) : '';
+		$out[] = array_merge( $sl, array( 'desktop_url' => $desk, 'mobile_url' => $mob ? $mob : $desk ) );
+	}
+	return $out ? $out : genz_default_slides();
 }
 
 /**
@@ -53,7 +54,6 @@ function genz_hero_slides() {
 function genz_hero_slider() {
 	$slides = genz_hero_slides();
 	$count  = count( $slides );
-	$img    = GENZ_URI . '/assets/img/generated/';
 	?>
 	<section class="hero" data-hero-slider aria-roledescription="carousel" aria-label="<?php esc_attr_e( 'Featured collections', 'genz' ); ?>">
 		<div class="hs-track">
@@ -64,8 +64,8 @@ function genz_hero_slider() {
 				?>
 				<div class="hero-slide" role="group" aria-roledescription="slide" aria-label="<?php echo esc_attr( ( $i + 1 ) . ' of ' . $count ); ?>"<?php echo $first ? '' : ' aria-hidden="true"'; ?>>
 					<picture>
-						<source media="(min-width: 700px)" srcset="<?php echo esc_url( $img . $s['img'] . '-desktop.webp' ); ?>" width="1920" height="823">
-						<img src="<?php echo esc_url( $img . $s['img'] . '-mobile.webp' ); ?>" alt="<?php echo esc_attr( $s['alt'] ); ?>" width="900" height="1125" <?php echo $first ? 'fetchpriority="high"' : 'loading="lazy" decoding="async"'; ?>>
+						<source media="(min-width: 700px)" srcset="<?php echo esc_url( $s['desktop_url'] ); ?>" width="1920" height="823">
+						<img src="<?php echo esc_url( $s['mobile_url'] ); ?>" alt="<?php echo esc_attr( $s['alt'] ); ?>" width="900" height="1125" <?php echo $first ? 'fetchpriority="high"' : 'loading="lazy" decoding="async"'; ?>>
 					</picture>
 					<div class="hero-text">
 						<div>
@@ -73,7 +73,7 @@ function genz_hero_slider() {
 							<span class="hero-kicker"><?php echo esc_html( $s['kicker'] ); ?></span>
 							<<?php echo $tag; // phpcs:ignore WordPress.Security.EscapeOutput -- fixed h1/h2. ?> class="display"><?php echo esc_html( $s['line1'] ); ?><br><em><?php echo esc_html( $s['line2'] ); ?></em></<?php echo $tag; // phpcs:ignore WordPress.Security.EscapeOutput ?>>
 							<p><?php echo esc_html( $s['text'] ); ?></p>
-							<a class="btn btn-accent" href="<?php echo esc_url( $s['link'] ); ?>"<?php echo $first ? '' : ' tabindex="-1"'; ?>><?php echo esc_html( $s['button'] ); ?> <?php echo genz_icon( 'arrow' ); // phpcs:ignore WordPress.Security.EscapeOutput ?></a>
+							<a class="btn btn-accent" href="<?php echo esc_url( $s['link'] ? $s['link'] : genz_cat_url( 'new' ) ); ?>"<?php echo $first ? '' : ' tabindex="-1"'; ?>><?php echo esc_html( $s['button'] ); ?> <?php echo genz_icon( 'arrow' ); // phpcs:ignore WordPress.Security.EscapeOutput ?></a>
 						</div>
 					</div>
 				</div>
@@ -202,21 +202,49 @@ function genz_rail( $id, $title, $sub, $ids, $link, $flush = true ) {
  *
  * @return array
  */
+function genz_look_ids() {
+	$defaults = array(
+		'her_neck'  => '240,242,241,243',
+		'her_ears'  => '244,245',
+		'her_wrist' => '249,247,250,248,246',
+		'his_neck'  => '232,230,228,234,237',
+		'his_wrist' => '233,231,229,239',
+	);
+	$s = get_option( 'genz_settings', array() );
+	return wp_parse_args( isset( $s['looks'] ) && is_array( $s['looks'] ) ? $s['looks'] : array(), $defaults );
+}
+
+/**
+ * Product IDs from a comma list.
+ *
+ * @param string $list Comma-separated IDs.
+ * @return int[]
+ */
+function genz_id_list( $list ) {
+	return array_values( array_filter( array_map( 'absint', explode( ',', (string) $list ) ) ) );
+}
+
+/**
+ * Look builder sets (product IDs per slot), from Gen Z Settings.
+ *
+ * @return array
+ */
 function genz_looks() {
+	$ids   = genz_look_ids();
 	$looks = array(
 		'her' => array(
 			'label' => 'Her look',
 			'slots' => array(
-				array( 'key' => 'neck', 'label' => 'Necklace', 'options' => array( 240, 242, 241, 243 ) ),
-				array( 'key' => 'ears', 'label' => 'Earrings', 'options' => array( 244, 245 ) ),
-				array( 'key' => 'wrist', 'label' => 'Bracelet', 'options' => array( 249, 247, 250, 248, 246 ) ),
+				array( 'key' => 'neck', 'label' => 'Necklace', 'options' => genz_id_list( $ids['her_neck'] ) ),
+				array( 'key' => 'ears', 'label' => 'Earrings', 'options' => genz_id_list( $ids['her_ears'] ) ),
+				array( 'key' => 'wrist', 'label' => 'Bracelet', 'options' => genz_id_list( $ids['her_wrist'] ) ),
 			),
 		),
 		'his' => array(
 			'label' => 'His look',
 			'slots' => array(
-				array( 'key' => 'neck', 'label' => 'Chain', 'options' => array( 232, 230, 228, 234, 237 ) ),
-				array( 'key' => 'wrist', 'label' => 'Bracelet', 'options' => array( 233, 231, 229, 239 ) ),
+				array( 'key' => 'neck', 'label' => 'Chain', 'options' => genz_id_list( $ids['his_neck'] ) ),
+				array( 'key' => 'wrist', 'label' => 'Bracelet', 'options' => genz_id_list( $ids['his_wrist'] ) ),
 			),
 		),
 	);
@@ -348,4 +376,38 @@ function genz_look_builder() {
 		</div></div>
 	</section>
 	<?php
+}
+
+/**
+ * Announcement bar lines from Gen Z Settings (with <b> for the gold words).
+ *
+ * @return string[]
+ */
+function genz_announcements() {
+	$s = get_option( 'genz_settings', array() );
+	if ( ! empty( $s['announce'] ) && is_array( $s['announce'] ) ) {
+		return $s['announce'];
+	}
+	return array(
+		'Cash on Delivery <b>all over Pakistan</b>',
+		'Free delivery · <b>' . (int) genz_opt( 'return_days' ) . '-day returns</b>',
+		'Order on WhatsApp: <b>' . esc_html( genz_opt( 'phone' ) ) . '</b>',
+	);
+}
+
+/**
+ * Latest approved product reviews for the home page (only real ones; the section hides when there are none).
+ *
+ * @param int $n How many.
+ * @return WP_Comment[]
+ */
+function genz_home_reviews( $n = 10 ) {
+	return get_comments(
+		array(
+			'post_type' => 'product',
+			'status'    => 'approve',
+			'type'      => 'review',
+			'number'    => $n,
+		)
+	);
 }

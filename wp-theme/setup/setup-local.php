@@ -288,6 +288,24 @@ foreach ( $genz_care as $slug => $text ) {
 	}
 }
 
+// Banner slides: put the theme's banner photos in the media library and save them as editable slides
+// (Gen Z Settings → Home banner). Only when no slides are saved yet.
+$genz_settings = get_option( 'genz_settings', array() );
+$genz_settings = is_array( $genz_settings ) ? $genz_settings : array();
+if ( empty( $genz_settings['slides'] ) ) {
+	$genz_dir = get_template_directory() . '/assets/img/generated/';
+	$genz_settings['slides'] = array();
+	foreach ( genz_default_slides() as $i => $sl ) {
+		$stem = 0 === $i ? 'hero-v3' : 'hero-v3-' . ( $i + 1 );
+		$sl['desktop'] = genz_import_image( $genz_dir . $stem . '-desktop.webp', $sl['alt'], 0 );
+		$sl['mobile']  = genz_import_image( $genz_dir . $stem . '-mobile.webp', $sl['alt'], 0 );
+		unset( $sl['desktop_url'], $sl['mobile_url'] );
+		$genz_settings['slides'][] = $sl;
+	}
+	update_option( 'genz_settings', $genz_settings );
+	genz_log( 'Banner slides saved: ' . count( $genz_settings['slides'] ) );
+}
+
 delete_transient( 'genz_products_js' );
 genz_rewrite_rules();
 flush_rewrite_rules();

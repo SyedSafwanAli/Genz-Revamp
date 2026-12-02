@@ -47,31 +47,33 @@ genz_rail( 'rail-men', 'Men', 'Stainless steel chains & bracelets.', genz_ids_fo
 genz_rail( 'rail-women', 'Women', 'Pendants, studs & bangles.', genz_ids_for( 'women' ), genz_cat_url( 'women' ) );
 genz_look_builder();
 
-$genz_reviews = array(
-	array( 'A', 'Real customer review goes here — product quality, delivery, packaging.' ),
-	array( 'B', 'Real customer review goes here — how the piece looks after a month.' ),
-	array( 'C', 'Real customer review goes here — WhatsApp feedback text.' ),
-	array( 'D', 'Real customer review goes here — gift for a friend, fast delivery.' ),
-	array( 'E', 'Real customer review goes here — Cash on Delivery experience.' ),
-);
-$genz_rv = function ( $rows ) {
+$genz_reviews = genz_home_reviews( 10 );
+$genz_rv      = function ( $rows ) {
 	$out = '';
 	foreach ( $rows as $r ) {
-		$out .= '<div class="review"><span class="av">' . esc_html( $r[0] ) . '</span><div><b>Customer name</b><span class="stars" aria-label="5 stars">★★★★★</span><p>' . esc_html( $r[1] ) . '</p></div></div>';
+		$rating = (int) get_comment_meta( $r->comment_ID, 'rating', true );
+		$name   = $r->comment_author ? $r->comment_author : 'Customer';
+		$out   .= '<div class="review"><span class="av">' . esc_html( mb_strtoupper( mb_substr( $name, 0, 1 ) ) ) . '</span><div><b>' . esc_html( $name ) . '</b><span class="stars" aria-label="' . esc_attr( max( 1, $rating ) . ' stars' ) . '">' . esc_html( str_repeat( '★', max( 1, min( 5, $rating ? $rating : 5 ) ) ) ) . '</span><p>' . esc_html( wp_trim_words( $r->comment_content, 22 ) ) . '</p><small>' . esc_html( get_the_title( $r->comment_post_ID ) ) . '</small></div></div>';
 	}
 	return $out;
 };
-$genz_row_a = $genz_rv( $genz_reviews );
-$genz_row_b = $genz_rv( array_reverse( $genz_reviews ) );
 ?>
 
+<?php if ( count( $genz_reviews ) >= 3 ) : ?>
+	<?php
+	$genz_half  = (int) ceil( count( $genz_reviews ) / 2 );
+	$genz_row_a = $genz_rv( array_slice( $genz_reviews, 0, $genz_half ) );
+	$genz_row_b = $genz_rv( array_slice( $genz_reviews, $genz_half ) );
+	?>
 <section class="section reviews">
 	<h2 class="display reveal"><?php esc_html_e( 'Our customers love us', 'genz' ); ?></h2>
 	<p class="sub"><?php esc_html_e( 'Real reviews from real customers', 'genz' ); ?></p>
 	<div class="rev-row"><div class="rev-track"><?php echo $genz_row_a . $genz_row_a; // phpcs:ignore WordPress.Security.EscapeOutput -- escaped above. ?></div></div>
-	<div class="rev-row"><div class="rev-track"><?php echo $genz_row_b . $genz_row_b; // phpcs:ignore WordPress.Security.EscapeOutput ?></div></div>
-	<span class="sample"><?php esc_html_e( 'Design sample — real customer reviews will be shown here.', 'genz' ); ?></span>
+	<?php if ( $genz_row_b ) : ?>
+		<div class="rev-row"><div class="rev-track"><?php echo $genz_row_b . $genz_row_b; // phpcs:ignore WordPress.Security.EscapeOutput ?></div></div>
+	<?php endif; ?>
 </section>
+<?php endif; ?>
 
 <?php $genz_islamic = genz_ids_for( 'islamic', 6 ); ?>
 <?php if ( $genz_islamic ) : ?>

@@ -28,9 +28,9 @@ defined( 'ABSPATH' ) || exit;
 <?php else : ?>
 
 <div class="announce" aria-live="off">
-	<p class="on"><?php esc_html_e( 'Cash on Delivery', 'genz' ); ?> <b><?php esc_html_e( 'all over Pakistan', 'genz' ); ?></b></p>
-	<p><?php esc_html_e( 'Free delivery', 'genz' ); ?> · <b><?php echo esc_html( sprintf( /* translators: %d: days */ __( '%d-day returns', 'genz' ), genz_opt( 'return_days' ) ) ); ?></b></p>
-	<p><?php esc_html_e( 'Order on WhatsApp:', 'genz' ); ?> <b><?php echo esc_html( genz_opt( 'phone' ) ); ?></b></p>
+	<?php foreach ( genz_announcements() as $genz_i => $genz_line ) : ?>
+		<p<?php echo 0 === $genz_i ? ' class="on"' : ''; ?>><?php echo wp_kses( $genz_line, array( 'b' => array() ) ); ?></p>
+	<?php endforeach; ?>
 </div>
 
 <header class="header">

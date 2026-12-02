@@ -198,13 +198,31 @@ function genz_products_js() {
  *
  * @return array
  */
-function genz_gift_options() {
-	return array(
-		array( 'key' => 'none', 'label' => 'No gift packaging', 'desc' => 'Our standard safe packaging', 'price' => 0, 'img' => null ),
-		array( 'key' => 'pouch', 'label' => 'Velvet pouch', 'desc' => 'Soft pink drawstring pouch', 'price' => 100, 'img' => GENZ_URI . '/assets/img/gift/pouch.webp' ),
-		array( 'key' => 'box', 'label' => 'Gift box', 'desc' => 'Ivory box with a gold ribbon', 'price' => 200, 'img' => GENZ_URI . '/assets/img/gift/box.webp' ),
-		array( 'key' => 'premium', 'label' => 'Premium box', 'desc' => 'Black hinged box, ribbon & dried flowers', 'price' => 400, 'img' => GENZ_URI . '/assets/img/gift/premium.webp' ),
+function genz_gift_options( $all = false ) {
+	$img      = GENZ_URI . '/assets/img/gift/';
+	$defaults = array(
+		'pouch'   => array( 'label' => 'Velvet pouch', 'desc' => 'Soft pink drawstring pouch', 'price' => 100, 'on' => true ),
+		'box'     => array( 'label' => 'Gift box', 'desc' => 'Ivory box with a gold ribbon', 'price' => 200, 'on' => true ),
+		'premium' => array( 'label' => 'Premium box', 'desc' => 'Black hinged box, ribbon & dried flowers', 'price' => 400, 'on' => true ),
 	);
+	$saved = get_option( 'genz_settings', array() );
+	$saved = isset( $saved['gift'] ) && is_array( $saved['gift'] ) ? $saved['gift'] : array();
+	$out   = array( array( 'key' => 'none', 'label' => 'No gift packaging', 'desc' => 'Our standard safe packaging', 'price' => 0, 'img' => null, 'on' => true ) );
+	foreach ( $defaults as $key => $d ) {
+		$g = wp_parse_args( isset( $saved[ $key ] ) ? $saved[ $key ] : array(), $d );
+		if ( ! $all && empty( $g['on'] ) ) {
+			continue;
+		}
+		$out[] = array(
+			'key'   => $key,
+			'label' => $g['label'] ? $g['label'] : $d['label'],
+			'desc'  => $g['desc'],
+			'price' => (int) $g['price'],
+			'img'   => $img . $key . '.webp',
+			'on'    => ! empty( $g['on'] ),
+		);
+	}
+	return $out;
 }
 
 foreach ( array( 'save_post_product', 'woocommerce_update_product', 'deleted_post', 'edited_product_cat' ) as $genz_hook ) {
