@@ -50,6 +50,9 @@ add_action(
 // WooCommerce's own CSS is replaced by the theme's.
 add_filter( 'woocommerce_enqueue_styles', '__return_empty_array' );
 
+// The store has no sidebar.
+remove_action( 'woocommerce_sidebar', 'woocommerce_get_sidebar', 10 );
+
 add_action( 'init', 'genz_cleanup_head' );
 /**
  * Remove head output the store does not use (emoji script, generator tag, RSD, shortlink...).
